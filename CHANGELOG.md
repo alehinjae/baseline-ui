@@ -3,10 +3,10 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Como o pacote é instalado via `github:alehinjae/baseline-ui` (sem registro
 npm), a "versão" aqui é a de `package.json`/`baseline.manifest.json` — para
-fixar uma exata, use a tag (`npm install github:alehinjae/baseline-ui#v0.10.0`)
+fixar uma exata, use a tag (`npm install github:alehinjae/baseline-ui#v0.11.0`)
 ou, nas versões sem tag, o commit (`#<sha>`).
 
-## [Não publicado]
+## [0.11.0] — 2026-12-18
 
 ### Adicionado
 
@@ -15,7 +15,8 @@ ou, nas versões sem tag, o commit (`#<sha>`).
   `check-manifest` recusa componente sem esse caso (ADR 0017).
 - Button, ButtonLink, Tabs, Accordion, Switch e Card `interactive` mudam de
   aparência ao serem pressionados.
-- Três garantias novas: texto longo, resposta ao toque e letra do campo.
+- Quatro garantias novas: nome, papel e estado; texto longo; resposta ao
+  toque; e letra do campo.
 
 ### Mudou
 
@@ -24,6 +25,8 @@ ou, nas versões sem tag, o commit (`#<sha>`).
 - `Badge` não é mais espremida ao lado de um texto comprido.
 - `Field.Control` tem 16px em telas de toque; com mouse, continua com 14px.
 - A aparência de cursor em cima só vale onde existe cursor.
+- `get_guarantees`, no MCP, diz o título de cada garantia (`title`) e onde ela
+  é verificada (`check`: `build` ou `browser`).
 
 ### Corrigido
 

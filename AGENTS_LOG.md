@@ -28,3 +28,6 @@
 2026-12-18 10:28 [Claude Code] início — corrigir textos longos e toque no celular, com testes e regras para os próximos componentes (branch long-text-and-touch)
 2026-12-18 10:43 [Claude Code] fim — spec 0009 na branch long-text-and-touch, sem commit: textos longos e toque corrigidos, caso .stress.tsx obrigatório por componente, testes em navegador real e regras (ADR 0017). Tudo passa localmente; falta celular de verdade.
 2026-12-18 10:50 [Claude Code] commit e PR da spec 0009 a pedido; a main e o site não mudam até a junção.
+2026-12-18 11:56 [Claude Code] spec 0009 na main (PR #11) e site atualizado sozinho, ainda com acesso fechado. Testes do GitHub passaram. Falta conferir no iPhone e publicar versão nova para os produtos.
+2026-12-18 11:57 [Claude Code] início — preparar a versão 0.11.0 (branch release-0.11.0)
+2026-12-18 12:00 [Claude Code] fim — versão 0.11.0 preparada na branch release-0.11.0, sem commit: build, testes, pacote e instalação num projeto vazio conferidos. Falta publicar (PR, main e tag v0.11.0) e conferir no iPhone.
