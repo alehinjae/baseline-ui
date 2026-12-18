@@ -28,5 +28,5 @@ ensinasse um caminho dentro de `node_modules`.
 - [x] Instalado pelo Git num projeto vazio, com npm e com pnpm, o servidor
       responde e o SDK do MCP não aparece em `node_modules`.
 - [x] `check-package` falha se `examples/` ou `docs/` saírem do pacote.
-- [ ] CI verde num PR real.
+- [x] CI verde num PR real.
 - [ ] Um produto real conectado e usando as regras.

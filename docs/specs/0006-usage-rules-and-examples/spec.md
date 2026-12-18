@@ -1,6 +1,6 @@
 # 0006 — usage-rules-and-examples
 
-Status: active
+Status: done
 Owner: alehinjae
 Related: ADR 0005 (manifest como ponte), ADR 0013 (exemplos como arquivos), spec 0003, spec 0005
 
@@ -44,7 +44,7 @@ recorrentes entre os 21 sistemas estudados.
 - [x] `docs/components/*.md` mostra as regras antes do contrato técnico.
 - [x] `get_component` devolve regras e código dos exemplos;
       `list_components` devolve a finalidade de cada um.
-- [ ] CI verde num PR real.
+- [x] CI verde num PR real.
 
 ## Achados nos componentes
 
