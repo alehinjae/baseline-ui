@@ -31,7 +31,8 @@ acessa a rede ([ADR 0015](../docs/decisions/0015-mcp-embutido-no-pacote.md)).
 
 Outros clientes MCP usam o mesmo comando, na configuração de cada um.
 
-**Com pnpm**, a instalação pelo GitHub precisa de permissão para montar o
+**Com pnpm**, o pacote pronto da versão não precisa de nada. A instalação pelo
+código do GitHub precisa de permissão para montar o
 pacote. No `package.json` do projeto:
 `"pnpm": { "onlyBuiltDependencies": ["baseline-ui"] }`.
 

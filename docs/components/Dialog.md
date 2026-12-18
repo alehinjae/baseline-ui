@@ -200,3 +200,7 @@ Arquivo: [`examples/Dialog/texto-longo.tsx`](../../examples/Dialog/texto-longo.t
 | `font-size.md`         | `tokens/primitives.json`                            |
 | `font-size.lg`         | `tokens/primitives.json`                            |
 | `font-weight.semibold` | `tokens/primitives.json`                            |
+| `layer.dialog`         | `tokens/primitives.json`                            |
+| `duration.base`        | `tokens/primitives.json`                            |
+| `easing.standard`      | `tokens/primitives.json`                            |
+| `size.dialog`          | `tokens/primitives.json`                            |

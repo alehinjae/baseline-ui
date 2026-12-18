@@ -40,8 +40,11 @@ Template em [`_template/`](./_template/).
 | [0007](./0007-mcp-in-the-package/spec.md)                | mcp-in-the-package                | active | Servidor MCP e guias para IA dentro do pacote instalado                         |
 | [0008](./0008-showcase-site/spec.md)                     | showcase-site                     | active | Site do baseline-ui: componentes ao vivo, fundamentos, IA e qualidade           |
 | [0009](./0009-long-text-and-touch/spec.md)               | long-text-and-touch               | active | Texto longo a 320px e resposta ao toque, com teste para todo componente         |
+| [0010](./0010-brand-themes/spec.md)                      | brand-themes                      | active | Arquivo de marca por produto, camadas CSS e cores de categoria                  |
+| [0011](./0011-foundation-tokens/spec.md)                 | foundation-tokens                 | active | Tokens de movimento e tamanho, 44px no toque e `check-css`                      |
+| [0012](./0012-prebuilt-package/spec.md)                  | prebuilt-package                  | active | Pacote pronto anexado a cada versão                                             |
 
-Ordem de execução: 0001 → 0002 → 0003 → 0004 → 0005 → 0006 → 0007 → 0008 → 0009 — cada `spec.md`
+Ordem de execução: 0001 → 0002 → 0003 → 0004 → 0005 → 0006 → 0007 → 0008 → 0009 → 0010 → 0011 → 0012 — cada `spec.md`
 explica o porquê da posição na fila na própria seção "Por que essa
 ordem".
 

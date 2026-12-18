@@ -113,3 +113,4 @@ Arquivo: [`examples/Alert/aviso-fixo.tsx`](../../examples/Alert/aviso-fixo.tsx)
 | `font-size.md`              | `tokens/primitives.json`                            |
 | `font-weight.semibold`      | `tokens/primitives.json`                            |
 | `font-weight.bold`          | `tokens/primitives.json`                            |
+| `line-height.normal`        | `tokens/primitives.json`                            |

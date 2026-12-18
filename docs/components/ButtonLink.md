@@ -107,3 +107,8 @@ Arquivo: [`examples/ButtonLink/navegacao.tsx`](../../examples/ButtonLink/navegac
 | `font-weight.medium`  | `tokens/primitives.json`                            |
 | `focus-ring.width`    | `tokens/primitives.json`                            |
 | `focus-ring.offset`   | `tokens/primitives.json`                            |
+| `duration.fast`       | `tokens/primitives.json`                            |
+| `easing.standard`     | `tokens/primitives.json`                            |
+| `size.control-sm`     | `tokens/primitives.json`                            |
+| `size.control-md`     | `tokens/primitives.json`                            |
+| `size.control-lg`     | `tokens/primitives.json`                            |

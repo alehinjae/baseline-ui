@@ -121,3 +121,7 @@ Arquivo: [`examples/Accordion/perguntas.tsx`](../../examples/Accordion/perguntas
 | `font-weight.semibold` | `tokens/primitives.json`                            |
 | `focus-ring.width`     | `tokens/primitives.json`                            |
 | `focus-ring.offset`    | `tokens/primitives.json`                            |
+| `size.control-lg`      | `tokens/primitives.json`                            |
+| `duration.fast`        | `tokens/primitives.json`                            |
+| `easing.standard`      | `tokens/primitives.json`                            |
+| `duration.base`        | `tokens/primitives.json`                            |

@@ -151,3 +151,6 @@ Arquivo: [`examples/Field/texto-longo.tsx`](../../examples/Field/texto-longo.tsx
 | `font-weight.medium`  | `tokens/primitives.json`                            |
 | `focus-ring.width`    | `tokens/primitives.json`                            |
 | `focus-ring.offset`   | `tokens/primitives.json`                            |
+| `size.control-md`     | `tokens/primitives.json`                            |
+| `duration.fast`       | `tokens/primitives.json`                            |
+| `easing.standard`     | `tokens/primitives.json`                            |

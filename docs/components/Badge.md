@@ -27,6 +27,7 @@ Etiqueta curta que classifica um item.
 - Use uma ou duas palavras, sem ponto final.
 - Mantenha a mesma cor para a mesma categoria no produto inteiro.
 - Evite `red` e `orange` em categorias neutras: parecem erro e aviso.
+- Para categorias do produto, use `category-1` a `category-6`: não têm significado próprio, e cada marca escolhe as cores.
 
 ## Exemplos
 
@@ -38,8 +39,8 @@ import { Badge, Stack } from 'baseline-ui'
 export default function Categorias() {
   return (
     <Stack direction="row" gap={2} wrap>
-      <Badge variant="blue">Vídeo</Badge>
-      <Badge variant="purple">Carrossel</Badge>
+      <Badge variant="category-1">Vídeo</Badge>
+      <Badge variant="category-3">Texto</Badge>
       <Badge>Rascunho</Badge>
     </Stack>
   )
@@ -56,38 +57,56 @@ Arquivo: [`examples/Badge/categorias.tsx`](../../examples/Badge/categorias.tsx)
 
 ### Props
 
-| Nome      | Valores                                                    | Default | Data-attribute    |
-| --------- | ---------------------------------------------------------- | ------- | ----------------- |
-| `variant` | `gray`, `blue`, `green`, `orange`, `red`, `purple`, `pink` | `gray`  | `data-bl-variant` |
+| Nome      | Valores                                                                                                                      | Default | Data-attribute    |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------- | ------- | ----------------- |
+| `variant` | `gray`, `blue`, `green`, `orange`, `red`, `category-1`, `category-2`, `category-3`, `category-4`, `category-5`, `category-6` | `gray`  | `data-bl-variant` |
+
+Nomes antigos, aceitos até a 1.0:
+
+- `variant="purple"` virou `variant="category-1"`
+- `variant="pink"` virou `variant="category-2"`
 
 ### Tokens consumidos
 
-| Token                       | Origem                                              |
-| --------------------------- | --------------------------------------------------- |
-| `color.bg-subtle`           | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `color.text-muted`          | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `color.border`              | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `color.info-soft-bg`        | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `color.info-soft-text`      | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `color.info-soft-border`    | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `color.success-soft-bg`     | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `color.success-soft-text`   | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `color.success-soft-border` | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `color.warning-soft-bg`     | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `color.warning-soft-text`   | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `color.warning-soft-border` | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `color.danger-soft-bg`      | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `color.danger-soft-text`    | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `color.danger-soft-border`  | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `color.purple-soft-bg`      | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `color.purple-soft-text`    | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `color.purple-soft-border`  | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `color.pink-soft-bg`        | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `color.pink-soft-text`      | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `color.pink-soft-border`    | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `space.1`                   | `tokens/primitives.json`                            |
-| `space.2`                   | `tokens/primitives.json`                            |
-| `radius.sm`                 | `tokens/primitives.json`                            |
-| `font.sans`                 | `tokens/primitives.json`                            |
-| `font-size.xs`              | `tokens/primitives.json`                            |
-| `font-weight.medium`        | `tokens/primitives.json`                            |
+| Token                          | Origem                                              |
+| ------------------------------ | --------------------------------------------------- |
+| `color.bg-subtle`              | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.text-muted`             | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.border`                 | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.info-soft-bg`           | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.info-soft-text`         | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.info-soft-border`       | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.success-soft-bg`        | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.success-soft-text`      | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.success-soft-border`    | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.warning-soft-bg`        | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.warning-soft-text`      | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.warning-soft-border`    | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.danger-soft-bg`         | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.danger-soft-text`       | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.danger-soft-border`     | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.category-1-soft-bg`     | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.category-1-soft-text`   | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.category-1-soft-border` | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.category-2-soft-bg`     | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.category-2-soft-text`   | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.category-2-soft-border` | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.category-3-soft-bg`     | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.category-3-soft-text`   | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.category-3-soft-border` | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.category-4-soft-bg`     | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.category-4-soft-text`   | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.category-4-soft-border` | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.category-5-soft-bg`     | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.category-5-soft-text`   | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.category-5-soft-border` | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.category-6-soft-bg`     | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.category-6-soft-text`   | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.category-6-soft-border` | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `space.1`                      | `tokens/primitives.json`                            |
+| `space.2`                      | `tokens/primitives.json`                            |
+| `radius.sm`                    | `tokens/primitives.json`                            |
+| `font.sans`                    | `tokens/primitives.json`                            |
+| `font-size.xs`                 | `tokens/primitives.json`                            |
+| `font-weight.medium`           | `tokens/primitives.json`                            |
+| `line-height.compact`          | `tokens/primitives.json`                            |

@@ -62,11 +62,12 @@ Arquivo: [`examples/Spinner/carregando-lista.tsx`](../../examples/Spinner/carreg
 
 ### Tokens consumidos
 
-| Token          | Origem                                              |
-| -------------- | --------------------------------------------------- |
-| `color.border` | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `color.accent` | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `radius.full`  | `tokens/primitives.json`                            |
-| `space.4`      | `tokens/primitives.json`                            |
-| `space.5`      | `tokens/primitives.json`                            |
-| `space.6`      | `tokens/primitives.json`                            |
+| Token           | Origem                                              |
+| --------------- | --------------------------------------------------- |
+| `color.border`  | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.accent`  | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `radius.full`   | `tokens/primitives.json`                            |
+| `space.4`       | `tokens/primitives.json`                            |
+| `space.5`       | `tokens/primitives.json`                            |
+| `space.6`       | `tokens/primitives.json`                            |
+| `duration.spin` | `tokens/primitives.json`                            |
