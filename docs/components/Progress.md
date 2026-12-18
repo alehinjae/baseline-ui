@@ -38,7 +38,7 @@ export default function EnvioDeArquivos() {
   return (
     <Progress.Root value={60}>
       <Stack gap={2}>
-        <Stack direction="row" justify="between">
+        <Stack direction="row" justify="between" align="baseline">
           <Progress.Label>
             <Text as="span">Enviando arquivos</Text>
           </Progress.Label>

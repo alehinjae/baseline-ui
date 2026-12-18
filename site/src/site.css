@@ -272,7 +272,7 @@ small {
   min-width: 0;
   max-width: 48rem;
 }
-.ficha h1 {
+:is(.ficha, .pagina) h1 {
   font-size: var(--s-titulo-pagina);
   letter-spacing: -0.025em;
 }
@@ -533,6 +533,12 @@ small {
   }
 }
 @media (max-width: 48rem) {
+  .topo nav {
+    order: 1;
+    flex: 0 0 100%;
+    flex-wrap: wrap;
+    gap: 0 var(--bl-space-4);
+  }
   .com-lateral {
     display: block;
     padding-block-start: var(--bl-space-2);
@@ -561,19 +567,6 @@ small {
   }
 }
 @media (max-width: 40rem) {
-  .topo,
-  .topo nav {
-    column-gap: var(--bl-space-4);
-  }
-  .tema-prefixo {
-    position: absolute;
-    width: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  [data-tema-modo] {
-    text-transform: capitalize;
-  }
   .valores li,
   .alternativas li,
   .pares > div {

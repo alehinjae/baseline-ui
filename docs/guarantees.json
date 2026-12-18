@@ -1,23 +1,37 @@
 {
-  "$description": "Garantias de acessibilidade do baseline-ui, mantido à mão (mesmo espírito do baseline.manifest.json — ADR 0005): cada entrada cita o ADR ou script que a comprova. Não é gerado nem inferido — se um componente não aparece aqui além de _global, é porque nenhuma garantia específica além das globais foi verificada e documentada ainda. Consumido por mcp-server/tools/get-guarantees.mjs.",
+  "$description": "Garantias de acessibilidade do baseline-ui, mantido à mão (mesmo espírito do baseline.manifest.json — ADR 0005): cada entrada cita o que a comprova. `check` diz onde: build (npm run build) ou browser (site/tests, navegador real); os dois rodam no CI. Se um componente não aparece aqui além de _global, é porque nenhuma garantia própria foi verificada ainda. Consumido pelo MCP (mcp-server/tools/get-guarantees.mjs) e pelo site.",
   "_global": {
-    "reducedMotion": {
-      "guarantee": "prefers-reduced-motion respeitado globalmente — todas as transições/animações são desativadas quando o usuário pede",
-      "source": "src/reduced-motion.css, testado em src/reduced-motion.test.ts (Spec 0002)"
-    },
     "contrast": {
-      "guarantee": "todos os pares de token cor-de-texto/cor-de-fundo verificados contra WCAG AA (mínimo 4.5:1 texto normal, 3:1 texto grande/UI)",
-      "source": "scripts/check-contrast.mjs, rodado em todo `npm run build` (ADR 0006)"
+      "title": "Contraste das cores",
+      "guarantee": "cada par de cor da lista verificada atende WCAG AA, em claro e escuro: 4.5:1 para texto, 3:1 para bordas de controle, foco e barras",
+      "check": "build",
+      "source": "scripts/check-contrast.mjs (ADR 0006)"
+    },
+    "structure": {
+      "title": "Nome, papel e estado",
+      "guarantee": "o axe não encontra nenhuma violação nos exemplos de todos os componentes, em claro e escuro",
+      "check": "browser",
+      "source": "site/tests/site.e2e.ts; também em jsdom, em src/examples.test.tsx"
     },
     "focusVisible": {
-      "guarantee": "todo componente interativo usa o anel de foco padrão (--bl-focus-ring-width/--bl-focus-ring-offset), visível só via teclado (:focus-visible)",
-      "source": "Spec 0004 — aplica-se aos componentes cujo `states` no manifest inclui \"focus-visible\""
+      "title": "Foco visível",
+      "guarantee": "todo controle dos exemplos mostra um contorno ao receber foco pelo teclado (:focus-visible)",
+      "check": "browser",
+      "source": "site/tests/garantias.e2e.ts (Spec 0004)"
+    },
+    "reducedMotion": {
+      "title": "Menos movimento",
+      "guarantee": "com prefers-reduced-motion, transições e animações dos componentes são desativadas",
+      "check": "browser",
+      "source": "site/tests/garantias.e2e.ts; a regra fica em src/reduced-motion.css (Spec 0002)"
     }
   },
   "Switch": {
     "hitArea": {
-      "guarantee": "44x44px de área de toque mínima (padrão AAA / Apple HIG), mesmo com o thumb visualmente menor",
-      "source": "ADR 0010 — via pseudo-elemento, sem mudar o tamanho visual do controle"
+      "title": "Área de toque",
+      "guarantee": "44x44px de área de toque mínima (padrão AAA / Apple HIG), mesmo com o trilho visualmente menor",
+      "check": "browser",
+      "source": "site/tests/garantias.e2e.ts (ADR 0010)"
     }
   }
 }

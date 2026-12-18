@@ -1,0 +1,57 @@
+---
+import { compiledContent } from '../../../CHANGELOG.md'
+import Base from '../layouts/Base.astro'
+
+const REPOSITORIO = 'https://github.com/alehinjae/baseline-ui/blob/main/'
+
+// Cada <h2> do changelog é uma versão: "[0.10.0] — 2026-12-18 — Título"
+const versoes = (await compiledContent())
+  .split(/<h2[^>]*>/)
+  .slice(1)
+  .map((trecho) => {
+    const [titulo, ...resto] = trecho.split('</h2>')
+    const [numero, data, ...nome] = titulo.split('—').map((parte) => parte.trim())
+    return {
+      numero: numero.replace(/[[\]]/g, ''),
+      data,
+      nome: nome.join(' — '),
+      html: resto.join('</h2>').replaceAll('href="./', `href="${REPOSITORIO}`),
+    }
+  })
+  // o que ainda não foi publicado não tem data
+  .filter(({ data }) => data)
+if (versoes.length === 0) throw new Error('CHANGELOG.md sem versões')
+
+const porExtenso = (data: string) =>
+  new Date(`${data}T12:00:00Z`).toLocaleDateString('pt-BR', { dateStyle: 'long', timeZone: 'UTC' })
+---
+
+<Base
+  titulo="Novidades"
+  descricao="O que mudou em cada versão do baseline-ui."
+  secao="novidades"
+>
+  <article class="pagina">
+    <header class="pagina-topo">
+      <h1>Novidades</h1>
+      <p class="resumo">O que mudou em cada versão, da mais nova para a mais antiga.</p>
+    </header>
+
+    <div class="versoes">
+      {
+        versoes.map(({ numero, data, nome, html }, i) => (
+          <details open={i === 0}>
+            <summary>
+              <h2>{numero}</h2>
+              <span>
+                <time datetime={data}>{porExtenso(data)}</time>
+                {nome && ` · ${nome}`}
+              </span>
+            </summary>
+            <div class="versao-texto" set:html={html} />
+          </details>
+        ))
+      }
+    </div>
+  </article>
+</Base>

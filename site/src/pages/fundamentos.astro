@@ -1,0 +1,165 @@
+---
+import Base from '../layouts/Base.astro'
+import { escalas, grupo, pares, resumoDaTipografia } from '../lib/tokens'
+
+const pesos = grupo('font-weight')
+const tamanhos = grupo('font-size').reverse()
+---
+
+<Base
+  titulo="Fundamentos"
+  descricao="Cores com o contraste medido, espaços, tipografia, cantos e sombras do baseline-ui."
+  secao="fundamentos"
+>
+  <article class="pagina">
+    <header class="pagina-topo">
+      <h1>Fundamentos</h1>
+      <p class="resumo">
+        As decisões visuais que todos os componentes compartilham. Tudo aqui vem dos arquivos de
+        tokens.
+      </p>
+    </header>
+
+    <section>
+      <h2>Contraste</h2>
+      <p class="texto">
+        Cada par abaixo tem um mínimo obrigatório: 4,5 para texto e 3 para bordas, foco e barras. Se
+        uma cor mudar e um par ficar abaixo dele, o build falha.
+      </p>
+      <table class="contraste">
+        <caption class="so-leitor">Contraste de cada par de cores, nos dois temas</caption>
+        <thead>
+          <tr>
+            <th scope="col">Amostra</th>
+            <th scope="col">Uso</th>
+            <th scope="col">Claro</th>
+            <th scope="col">Escuro</th>
+            <th scope="col">Mínimo</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            pares.map((par) => (
+              <tr>
+                <td>
+                  <span
+                    class="amostra-par"
+                    aria-hidden="true"
+                    style={`color:${par.corFrente};background:${par.corFundo}`}
+                  >
+                    {par.ehTexto ? 'Aa' : <span />}
+                  </span>
+                </td>
+                <td>
+                  {par.uso}
+                  <small>
+                    {par.fg.replace('color.', '')} sobre {par.bg.replace('color.', '')}
+                  </small>
+                </td>
+                <td>{par.claro}</td>
+                <td>{par.escuro}</td>
+                <td>{par.minimo}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Paleta</h2>
+      <p class="texto">
+        As cores brutas. Os componentes não usam estas direto: usam nomes de função, como
+        <code>text</code> e <code>accent</code>, que mudam entre claro e escuro.
+      </p>
+      <div class="escalas">
+        {
+          escalas.map(({ matiz, cores }) => (
+            <section>
+              <h3>{matiz}</h3>
+              <ul>
+                {cores.map((cor) => (
+                  <li>
+                    <span class="cor" style={`background:${cor.variavel}`} />
+                    <span>{cor.nome.split('.')[1]}</span>
+                    <code>{cor.valor}</code>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        }
+      </div>
+    </section>
+
+    <section>
+      <h2>Espaço</h2>
+      <ul class="espacos">
+        {
+          grupo('space').map((item) => (
+            <li>
+              <code>{item.token}</code>
+              <span>{item.valor}</span>
+              <span class="barra" style={`inline-size:${item.variavel}`} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
+      <h2>Tipografia</h2>
+      <p class="texto">
+        Usa a fonte do sistema de cada aparelho, sem baixar nada. São {resumoDaTipografia}.
+      </p>
+      <ul class="tamanhos">
+        {
+          tamanhos.map((item) => (
+            <li>
+              <span class="tamanho-nome">
+                <code>{item.token}</code> {item.valor}
+              </span>
+              <span style={`font-size:${item.variavel}`}>Sólido no que importa</span>
+            </li>
+          ))
+        }
+      </ul>
+      <ul class="pesos">
+        {
+          pesos.map((item) => (
+            <li>
+              <span class="peso-amostra" style={`font-weight:${item.variavel}`} aria-hidden="true">
+                Aa
+              </span>
+              <code>{item.token}</code>
+              <span>{item.valor}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
+      <h2>Cantos e sombras</h2>
+      <ul class="formas">
+        {
+          grupo('radius').map((item) => (
+            <li>
+              <span class="forma" style={`border-radius:${item.variavel}`} />
+              <code>{item.token}</code>
+              <span>{item.nome === 'full' ? 'sempre redondo' : item.valor}</span>
+            </li>
+          ))
+        }
+        {
+          grupo('shadow').map((item) => (
+            <li>
+              <span class="forma forma-sombra" style={`box-shadow:${item.variavel}`} />
+              <code>{item.token}</code>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </article>
+</Base>
