@@ -72,6 +72,9 @@ Puros (tokens + CSS, sem motor — não há comportamento a herdar): `Card`,
 `Spinner`, `Stack` e `Grid` (gap só na escala de tokens — sem px
 arbitrário).
 
+Depois da fase 2: `ButtonLink`, um link de verdade com as variantes do
+`Button` ([ADR 0014](./docs/decisions/0014-buttonlink-separado-do-button.md)).
+
 ## Instalação
 
 ```bash
@@ -87,6 +90,24 @@ No layout raiz da aplicação, uma única vez:
 ```tsx
 import 'baseline-ui/styles.css'
 ```
+
+## Usar com IA
+
+O pacote traz um servidor MCP: o agente consulta as regras de uso, os
+exemplos e os tokens da versão instalada. No `.mcp.json` do projeto:
+
+```json
+{
+  "mcpServers": {
+    "baseline-ui": {
+      "command": "node",
+      "args": ["node_modules/baseline-ui/dist/mcp.js"]
+    }
+  }
+}
+```
+
+Detalhes em [mcp-server/README.md](./mcp-server/README.md).
 
 ## Uso
 

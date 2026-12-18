@@ -1,10 +1,11 @@
 // Valida que baseline.manifest.json não divergiu do código — roda no build.
 // Um manifest desatualizado é pior que nenhum: a ponte com o Figma geraria
-// componentes que não existem mais ou perderia tokens novos. Três checagens:
+// componentes que não existem mais ou perderia tokens novos. Quatro checagens:
 // 1. todo componente do manifest é exportado em src/index.ts (e vice-versa);
 // 2. todo token referenciado existe em tokens/ (primitivo ou semântico);
-// 3. toda cssClass declarada aparece no CSS do componente.
-import { readFileSync } from 'node:fs'
+// 3. toda cssClass declarada aparece no CSS do componente;
+// 4. todo componente tem regras de uso, e os exemplos citados existem (ADR 0013).
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -58,6 +59,63 @@ for (const [name, comp] of Object.entries(manifest.components)) {
     if (!css.includes(`.${cls}`))
       errors.push(`'${name}' declara cssClass '${cls}' que não aparece em ${name}.css`)
   }
+}
+
+// 4 — regras de uso (usage) completas e apontando pra coisas que existem
+const isText = (v) => typeof v === 'string' && v.trim() !== ''
+const listedExamples = new Set()
+for (const [name, comp] of Object.entries(manifest.components)) {
+  const fail = (msg) => errors.push(`'${name}' ${msg}`)
+  const usage = comp.usage
+  if (!usage) {
+    fail('não tem usage (regras de uso)')
+    continue
+  }
+  if (!isText(usage.summary)) fail('não tem usage.summary')
+  if (!usage.useWhen?.length || !usage.useWhen.every(isText)) fail('precisa de usage.useWhen')
+  if (!usage.avoidWhen?.length) fail('precisa de usage.avoidWhen')
+  for (const a of usage.avoidWhen ?? []) {
+    if (!isText(a.when) || !isText(a.instead)) fail('tem avoidWhen sem when ou instead')
+    if (a.component && !manifest.components[a.component])
+      fail(`indica '${a.component}' em avoidWhen, que não existe`)
+  }
+  if (!usage.rules?.length) fail('precisa de usage.rules')
+  for (const r of usage.rules ?? []) {
+    if (!['must', 'should'].includes(r.level) || !isText(r.rule))
+      fail('tem regra sem texto ou com level diferente de must/should')
+  }
+  // quem recebe foco precisa dizer o que o teclado faz
+  if (comp.states?.includes('focus-visible') && !usage.keyboard?.length)
+    fail('recebe foco mas não descreve usage.keyboard')
+  for (const key of usage.keyboard ?? []) {
+    if (!isText(key.keys) || !isText(key.action)) fail('tem keyboard sem keys ou action')
+  }
+  // guide é opcional, mas pela metade engana: ou explica todos os valores, ou nenhum
+  for (const [prop, p] of Object.entries(comp.props ?? {})) {
+    if (!p.guide) continue
+    const missing = p.values.filter((v) => !isText(p.guide[v]))
+    const extra = Object.keys(p.guide).filter((v) => !p.values.map(String).includes(v))
+    if (missing.length) fail(`não explica ${prop}: ${missing.join(', ')}`)
+    if (extra.length) fail(`explica valores que ${prop} não tem: ${extra.join(', ')}`)
+  }
+  if (!usage.examples?.length) fail('precisa de usage.examples')
+  for (const example of usage.examples ?? []) {
+    listedExamples.add(example.file)
+    if (!isText(example.title)) fail('tem exemplo sem title')
+    if (!example.file?.startsWith(`examples/${name}/`))
+      fail(`tem exemplo fora de examples/${name}/: ${example.file}`)
+    else if (!existsSync(join(root, example.file)))
+      fail(`cita exemplo inexistente: ${example.file}`)
+  }
+}
+for (const entry of readdirSync(join(root, 'examples'), { recursive: true })) {
+  const file = `examples/${entry.replaceAll('\\', '/')}`
+  if (file.endsWith('.tsx') && !listedExamples.has(file))
+    errors.push(`${file} não está em nenhum usage.examples do manifest`)
+}
+for (const { name, instead } of manifest.notAvailable ?? []) {
+  if (manifest.components[name]) errors.push(`'${name}' está em notAvailable, mas existe`)
+  if (!isText(instead)) errors.push(`'${name}' em notAvailable não diz o que usar`)
 }
 
 if (errors.length) {

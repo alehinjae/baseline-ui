@@ -3,6 +3,7 @@
 @import './tokens.css';
 @import './reduced-motion.css';
 @import './components/Button/Button.css';
+@import './components/ButtonLink/ButtonLink.css';
 @import './components/Dialog/Dialog.css';
 @import './components/Field/Field.css';
 @import './components/Switch/Switch.css';

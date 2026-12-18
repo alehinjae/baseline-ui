@@ -1,0 +1,5 @@
+/* Variantes, tamanhos e foco vêm de Button.css (classe bl-button, sempre
+   aplicada junto). Aqui fica só o que é próprio de um link. */
+.bl-button-link {
+  text-decoration: none;
+}

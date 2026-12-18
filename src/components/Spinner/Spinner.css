@@ -7,6 +7,13 @@
   animation: bl-spinner-rotate 0.8s linear infinite;
 }
 
+/* dentro de um botão, segue a cor do texto: o accent sumiria no solid, que tem
+   accent como fundo. O par texto × fundo já é verificado no build. */
+.bl-button .bl-spinner {
+  border-color: color-mix(in srgb, currentColor 30%, transparent);
+  border-top-color: currentColor;
+}
+
 /* border-width por tamanho: geometria local escalada, único consumidor
    hoje — mesmo critério já aceito pro Switch (triagem — ADR 0011) */
 .bl-spinner[data-bl-size='sm'] {

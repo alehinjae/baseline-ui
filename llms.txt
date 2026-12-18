@@ -12,8 +12,10 @@
 - [docs/positioning.md](./docs/positioning.md): o que o projeto promete
   e onde cada garantia é verificada de verdade.
 - [docs/components/README.md](./docs/components/README.md): catálogo
-  dos 14 componentes, gerado do manifest — sempre atual, nunca
-  desatualizado manualmente.
+  dos 15 componentes, gerado do manifest — quando usar, regras, teclado,
+  exemplos e o que ainda não existe.
+- [examples/](./examples/): os exemplos em código, com tipos e testes —
+  copie daqui.
 - [baseline.manifest.json](./baseline.manifest.json): o mesmo catálogo,
   em formato estruturado (props, variantes, estados, tokens por
   componente) — pra consumo por ferramenta, não leitura humana.
@@ -26,7 +28,7 @@
   de arquitetura foi tomada, alternativas rejeitadas incluídas.
 - [docs/specs/](./docs/specs/README.md): iniciativas em andamento, com
   critério de aceite.
-- [mcp-server/](./mcp-server/README.md): servidor MCP próprio — expõe
-  manifest, tokens e garantias de acessibilidade como tools
-  consultáveis, alternativa a ler os arquivos direto.
+- [mcp-server/](./mcp-server/README.md): servidor MCP que já vem no
+  pacote (`dist/mcp.js`) — regras de uso, exemplos, tokens e garantias de
+  acessibilidade como tools consultáveis.
 - [CHANGELOG.md](./CHANGELOG.md): histórico de versões.

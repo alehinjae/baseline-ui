@@ -6,6 +6,7 @@ export function listComponents() {
   const manifest = loadManifest()
   return Object.entries(manifest.components).map(([name, c]) => ({
     name,
+    summary: c.usage.summary,
     kind: c.kind,
     base: c.base ?? null,
     parts: c.kind === 'compound' ? Object.keys(c.parts) : undefined,

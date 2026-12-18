@@ -1,6 +1,6 @@
 # 0012 — Servidor MCP como subpacote separado
 
-Status: aceito | Data: 2026-08-22
+Status: substituído pelo [ADR 0015](./0015-mcp-embutido-no-pacote.md) | Data: 2026-08-22
 
 ## Contexto
 

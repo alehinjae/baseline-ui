@@ -19,7 +19,14 @@
   /* 420px: largura máx. do popup, decisão de produto única, sem token
      equivalente (triagem — ADR 0011). Margem de viewport (32px total,
      bate exato com space.6): migrada pra token no lugar de número solto. */
+  box-sizing: border-box;
   width: min(420px, calc(100vw - var(--bl-space-6)));
+  /* conteúdo maior que a tela rola aqui dentro, sem mover a página atrás.
+     dvh desconta a barra do navegador no celular; vh é o plano B. */
+  max-height: calc(100vh - var(--bl-space-6));
+  max-height: calc(100dvh - var(--bl-space-6));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--bl-color-bg);
   color: var(--bl-color-text);
   border-radius: var(--bl-radius-lg);

@@ -4,17 +4,62 @@
 
 # Badge
 
+Etiqueta curta que classifica um item.
+
+## Quando usar
+
+- Marcar categoria, tipo ou situação de um item numa lista ou num cartão.
+
+## Quando não usar
+
+| Situação                                 | Em vez disso                               |
+| ---------------------------------------- | ------------------------------------------ |
+| É uma mensagem que pede atenção ou ação. | Use [Alert](./Alert.md).                   |
+| A pessoa precisa clicar.                 | Use [Button](./Button.md) com `size="sm"`. |
+
+## Obrigatório
+
+- O texto precisa fazer sentido sem a cor.
+
+## Recomendado
+
+- Use uma ou duas palavras, sem ponto final.
+- Mantenha a mesma cor para a mesma categoria no produto inteiro.
+- Evite `red` e `orange` em categorias neutras: parecem erro e aviso.
+
+## Exemplos
+
+### Categorias de um item
+
+```tsx
+import { Badge, Stack } from 'baseline-ui'
+
+export default function Categorias() {
+  return (
+    <Stack direction="row" gap={2} wrap>
+      <Badge variant="blue">Vídeo</Badge>
+      <Badge variant="purple">Carrossel</Badge>
+      <Badge>Rascunho</Badge>
+    </Stack>
+  )
+}
+```
+
+Arquivo: [`examples/Badge/categorias.tsx`](../../examples/Badge/categorias.tsx)
+
+## Contrato técnico
+
 **Tipo:** `single` — componente puro, sem motor headless (não há comportamento interativo a herdar).
 
 **Classe CSS:** `bl-badge`
 
-## Props
+### Props
 
 | Nome      | Valores                                                    | Default | Data-attribute    |
 | --------- | ---------------------------------------------------------- | ------- | ----------------- |
 | `variant` | `gray`, `blue`, `green`, `orange`, `red`, `purple`, `pink` | `gray`  | `data-bl-variant` |
 
-## Tokens consumidos
+### Tokens consumidos
 
 | Token                       | Origem                                              |
 | --------------------------- | --------------------------------------------------- |

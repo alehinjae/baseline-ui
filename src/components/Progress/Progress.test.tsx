@@ -40,6 +40,19 @@ describe('Progress', () => {
     expect(screen.getByRole('progressbar')).toHaveAttribute('data-bl-variant', 'default')
   })
 
+  it('sem valor, marca o indicador como indeterminado e não informa porcentagem', () => {
+    render(
+      <Progress.Root value={null} aria-label="Preparando">
+        <Progress.Track>
+          <Progress.Indicator data-testid="indicator" />
+        </Progress.Track>
+      </Progress.Root>,
+    )
+    expect(screen.getByRole('progressbar')).not.toHaveAttribute('aria-valuenow')
+    // é neste atributo que o CSS se apoia para não parecer 100%
+    expect(screen.getByTestId('indicator')).toHaveAttribute('data-indeterminate')
+  })
+
   it('não tem violações de acessibilidade', async () => {
     const { container } = render(
       <Progress.Root value={70} aria-label="Upload">

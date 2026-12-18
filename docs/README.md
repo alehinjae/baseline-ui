@@ -4,7 +4,7 @@
 
 - **[positioning.md](./positioning.md)** — o que o projeto promete, e
   onde cada garantia é verificada de verdade. Comece por aqui.
-- **[components/](./components/README.md)** — catálogo dos 14
+- **[components/](./components/README.md)** — catálogo dos 15
   componentes, **gerado** a partir de `baseline.manifest.json`
   (`npm run docs`) — nunca editado à mão.
 - **[decisions/](./decisions/)** — todo ADR (decisão de arquitetura
