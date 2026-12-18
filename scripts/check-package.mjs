@@ -4,7 +4,7 @@
 // existe no repositório mas ficou fora de `files` no package.json.
 // Roda depois do build (`npm run check-package`).
 import { execFileSync, execSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -20,13 +20,14 @@ const check = (ok, message) => ok || errors.push(message)
 const temp = mkdtempSync(join(tmpdir(), 'baseline-ui-'))
 const client = new Client({ name: 'check-package', version })
 try {
-  const [{ filename, size }] = JSON.parse(
-    execSync(`npm pack --ignore-scripts --json --pack-destination "${temp}"`, {
-      cwd: root,
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'ignore'],
-    }),
-  )
+  // o .tgz é achado na pasta, e não na saída do comando: o npm 10 roda o build
+  // mesmo com --ignore-scripts e mistura o texto dele com o JSON
+  execSync(`npm pack --ignore-scripts --pack-destination "${temp}"`, {
+    cwd: root,
+    stdio: ['ignore', 'ignore', 'inherit'],
+  })
+  const filename = readdirSync(temp).find((f) => f.endsWith('.tgz'))
+  const { size } = statSync(join(temp, filename))
   // nome relativo + cwd: o tar do Git no Windows lê "C:" como nome de máquina
   execFileSync('tar', ['-xzf', filename], { cwd: temp })
   const pkg = join(temp, 'package')
