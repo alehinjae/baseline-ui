@@ -20,6 +20,7 @@
 
 .bl-accordion-trigger {
   width: 100%;
+  min-height: var(--bl-size-control-lg);
   display: flex;
   align-items: center;
   gap: var(--bl-space-3);
@@ -34,7 +35,7 @@
   font-weight: var(--bl-font-weight-semibold);
   padding: var(--bl-space-3) var(--bl-space-4);
   cursor: pointer;
-  transition: background-color 0.12s ease;
+  transition: background-color var(--bl-duration-fast) var(--bl-easing-standard);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -61,7 +62,7 @@
   border-right: 2px solid var(--bl-color-text-muted);
   border-bottom: 2px solid var(--bl-color-text-muted);
   transform: rotate(45deg);
-  transition: transform 0.15s ease;
+  transition: transform var(--bl-duration-base) var(--bl-easing-standard);
   flex-shrink: 0;
 }
 
@@ -76,7 +77,7 @@
   overflow: hidden;
   background: var(--bl-color-bg-subtle);
   border-top: 1px solid var(--bl-color-border);
-  transition: height 0.15s ease;
+  transition: height var(--bl-duration-base) var(--bl-easing-standard);
 }
 
 .bl-accordion-panel[data-starting-style],

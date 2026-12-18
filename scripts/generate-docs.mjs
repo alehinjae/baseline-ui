@@ -53,13 +53,18 @@ function renderProps(props) {
 ${p.values.map((v) => `| \`${v}\` | ${p.guide[v]} |`).join('\n')}
 `,
     )
+  const old = Object.entries(props).flatMap(([name, p]) =>
+    Object.entries(p.deprecated ?? {}).map(
+      ([from, to]) => `- \`${name}="${from}"\` virou \`${name}="${to}"\``,
+    ),
+  )
   return `### Props
 
 | Nome | Valores | Default | Data-attribute |
 |---|---|---|---|
 ${rows.join('\n')}
 
-${guides.join('\n')}`
+${guides.join('\n')}${old.length ? `\nNomes antigos, aceitos até a 1.0:\n\n${old.join('\n')}\n` : ''}`
 }
 
 const bullets = (items) => items.map((i) => `- ${i}`).join('\n')

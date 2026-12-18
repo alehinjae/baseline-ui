@@ -2,7 +2,7 @@
    trilho = 2×thumb + 2×folga, thumb = space-4, folga = 2px. Se aparecerem
    tamanhos de Switch (sm/lg), promovemos a tokens de componente — fase 2.
 
-   --_hit (44px, AAA/Apple HIG — ADR 0010): a área de toque REAL do
+   --_hit (size.control-touch, 44px, AAA/Apple HIG — ADR 0010): a área de toque REAL do
    Switch.Root, maior que o trilho visual. Em vez de inflar o trilho
    inteiro (ficaria desproporcional), o trilho compacto vira um
    ::before centralizado dentro de uma caixa clicável maior — só a
@@ -12,13 +12,15 @@
   --_gap: 2px;
   --_track-w: calc(var(--_thumb) * 2 + var(--_gap) * 2);
   --_track-h: calc(var(--_thumb) + var(--_gap) * 2);
-  --_hit: 44px;
+  --_hit: var(--bl-size-control-touch);
   --_thumb-inset: calc((var(--_hit) - var(--_track-w)) / 2 + var(--_gap));
   --_thumb-top: calc((var(--_hit) - var(--_thumb)) / 2);
   --_thumb-travel: calc(var(--_track-w) - var(--_thumb) - var(--_gap) * 2);
 
   position: relative;
   display: inline-flex;
+  /* ao lado de um texto comprido, a área de toque não encolhe */
+  flex-shrink: 0;
   width: var(--_hit);
   height: var(--_hit);
   padding: 0;
@@ -37,7 +39,7 @@
   border-radius: var(--bl-radius-full);
   /* border-strong (≥3:1): o trilho é o próprio componente — WCAG 1.4.11 */
   background: var(--bl-color-border-strong);
-  transition: background-color 0.15s ease;
+  transition: background-color var(--bl-duration-base) var(--bl-easing-standard);
 }
 .bl-switch[data-checked]::before {
   background: var(--bl-color-accent);
@@ -63,7 +65,7 @@
   height: var(--_thumb);
   border-radius: var(--bl-radius-full);
   background: var(--bl-color-bg);
-  transition: transform 0.15s ease;
+  transition: transform var(--bl-duration-base) var(--bl-easing-standard);
 }
 .bl-switch-thumb[data-checked] {
   transform: translateX(var(--_thumb-travel));

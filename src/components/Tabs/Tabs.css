@@ -32,11 +32,13 @@
   font-weight: var(--bl-font-weight-semibold);
   padding: var(--bl-space-1) var(--bl-space-3);
   border-radius: var(--bl-radius-sm);
+  min-height: var(--bl-size-control-sm);
+  min-width: var(--bl-size-control-sm);
   cursor: pointer;
   transition:
-    background-color 0.12s ease,
-    color 0.12s ease,
-    transform 0.12s ease;
+    background-color var(--bl-duration-fast) var(--bl-easing-standard),
+    color var(--bl-duration-fast) var(--bl-easing-standard),
+    transform var(--bl-duration-fast) var(--bl-easing-standard);
 }
 
 @media (hover: hover) and (pointer: fine) {

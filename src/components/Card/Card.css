@@ -5,8 +5,8 @@
   border-radius: var(--bl-radius-lg);
   box-shadow: var(--bl-shadow-card);
   transition:
-    border-color 0.12s ease,
-    box-shadow 0.12s ease;
+    border-color var(--bl-duration-fast) var(--bl-easing-standard),
+    box-shadow var(--bl-duration-fast) var(--bl-easing-standard);
 }
 
 .bl-card[data-bl-padding='none'] {

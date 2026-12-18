@@ -1,0 +1,9 @@
+{
+  "$description": "Nomes antigos que continuam no CSS até a 1.0, apontando para o novo. Não use em código novo.",
+  "color.purple-soft-bg": "color.category-1-soft-bg",
+  "color.purple-soft-text": "color.category-1-soft-text",
+  "color.purple-soft-border": "color.category-1-soft-border",
+  "color.pink-soft-bg": "color.category-2-soft-bg",
+  "color.pink-soft-text": "color.category-2-soft-text",
+  "color.pink-soft-border": "color.category-2-soft-border"
+}

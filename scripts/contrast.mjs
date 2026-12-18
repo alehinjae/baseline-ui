@@ -9,12 +9,7 @@
 //           anel de foco e trilho de switch (WCAG 1.4.11, non-text contrast)
 // Bordas decorativas (color.border) ficam de fora de propósito: divisórias
 // sutis não são "informação necessária para identificar o componente".
-export function flatten(node, path = []) {
-  if ('$value' in node) return [{ path: path.join('.'), value: node.$value }]
-  return Object.entries(node)
-    .filter(([k]) => !k.startsWith('$'))
-    .flatMap(([k, child]) => flatten(child, [...path, k]))
-}
+import { flatten } from './tokens.mjs'
 
 // luminância relativa e razão de contraste conforme WCAG 2.1
 function luminance(hex) {
@@ -56,7 +51,7 @@ export const requirements = [
     context: 'borda de input / trilho de switch',
   },
   { fg: 'color.accent', bg: 'color.bg', min: 3.0, context: 'anel de foco' },
-  // fase 2 (ADR 0007) — status e matizes decorativos: texto sobre fundo suave
+  // fase 2 (ADR 0007) — status e categorias: texto sobre fundo suave
   { fg: 'color.info-soft-text', bg: 'color.info-soft-bg', min: 4.5, context: 'Alert/Badge info' },
   {
     fg: 'color.success-soft-text',
@@ -76,18 +71,12 @@ export const requirements = [
     min: 4.5,
     context: 'Alert/Badge danger',
   },
-  {
-    fg: 'color.purple-soft-text',
-    bg: 'color.purple-soft-bg',
+  ...[1, 2, 3, 4, 5, 6].map((n) => ({
+    fg: `color.category-${n}-soft-text`,
+    bg: `color.category-${n}-soft-bg`,
     min: 4.5,
-    context: 'Badge purple (categoria)',
-  },
-  {
-    fg: 'color.pink-soft-text',
-    bg: 'color.pink-soft-bg',
-    min: 4.5,
-    context: 'Badge pink (categoria)',
-  },
+    context: `Badge category-${n}`,
+  })),
   // preenchimentos do Progress sobre o trilho (bg-subtle) — non-text
   {
     fg: 'color.info-solid',
@@ -112,6 +101,12 @@ export const requirements = [
     bg: 'color.bg-subtle',
     min: 3.0,
     context: 'Progress default sobre o trilho',
+  },
+  {
+    fg: 'color.danger',
+    bg: 'color.bg-subtle',
+    min: 3.0,
+    context: 'Progress danger sobre o trilho',
   },
 ]
 

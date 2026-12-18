@@ -8,12 +8,13 @@
   /* 1px: mesma convenção do Alert/Badge — não é decisão de escala (triagem — ADR 0011) */
   border: 1px solid transparent;
   border-radius: var(--bl-radius-md);
+  box-sizing: border-box;
   cursor: pointer;
   transition:
-    background-color 0.12s ease,
-    border-color 0.12s ease,
-    opacity 0.12s ease,
-    transform 0.12s ease;
+    background-color var(--bl-duration-fast) var(--bl-easing-standard),
+    border-color var(--bl-duration-fast) var(--bl-easing-standard),
+    opacity var(--bl-duration-fast) var(--bl-easing-standard),
+    transform var(--bl-duration-fast) var(--bl-easing-standard);
 }
 
 .bl-button[data-disabled] {
@@ -21,16 +22,22 @@
   opacity: 0.5;
 }
 
-/* tamanho */
+/* tamanho: no toque, os tokens de altura viram size.control-touch sozinhos */
 .bl-button[data-bl-size='sm'] {
+  min-height: var(--bl-size-control-sm);
+  min-width: var(--bl-size-control-sm);
   padding: var(--bl-space-1) var(--bl-space-3);
   font-size: var(--bl-font-size-sm);
 }
 .bl-button[data-bl-size='md'] {
+  min-height: var(--bl-size-control-md);
+  min-width: var(--bl-size-control-md);
   padding: var(--bl-space-2) var(--bl-space-4);
   font-size: var(--bl-font-size-md);
 }
 .bl-button[data-bl-size='lg'] {
+  min-height: var(--bl-size-control-lg);
+  min-width: var(--bl-size-control-lg);
   padding: var(--bl-space-3) var(--bl-space-5);
   font-size: var(--bl-font-size-lg);
 }

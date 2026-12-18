@@ -1,10 +1,11 @@
 .bl-dialog-backdrop {
   position: fixed;
   inset: 0;
+  z-index: var(--bl-layer-dialog);
   background: rgba(0, 0, 0, 0.4);
   /* Base UI expõe [data-starting-style]/[data-ending-style] para animar
      entrada/saída sem JS de estado — a transição vive inteiramente em CSS. */
-  transition: opacity 0.15s ease;
+  transition: opacity var(--bl-duration-base) var(--bl-easing-standard);
 }
 .bl-dialog-backdrop[data-starting-style],
 .bl-dialog-backdrop[data-ending-style] {
@@ -13,14 +14,12 @@
 
 .bl-dialog-popup {
   position: fixed;
+  z-index: var(--bl-layer-dialog);
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  /* 420px: largura máx. do popup, decisão de produto única, sem token
-     equivalente (triagem — ADR 0011). Margem de viewport (32px total,
-     bate exato com space.6): migrada pra token no lugar de número solto. */
   box-sizing: border-box;
-  width: min(420px, calc(100vw - var(--bl-space-6)));
+  width: min(var(--bl-size-dialog), calc(100vw - var(--bl-space-6)));
   /* conteúdo maior que a tela rola aqui dentro, sem mover a página atrás.
      dvh desconta a barra do navegador no celular; vh é o plano B. */
   max-height: calc(100vh - var(--bl-space-6));
@@ -35,8 +34,8 @@
   padding: var(--bl-space-5);
   font-family: var(--bl-font-sans);
   transition:
-    opacity 0.15s ease,
-    transform 0.15s ease;
+    opacity var(--bl-duration-base) var(--bl-easing-standard),
+    transform var(--bl-duration-base) var(--bl-easing-standard);
 }
 .bl-dialog-popup[data-starting-style],
 .bl-dialog-popup[data-ending-style] {
