@@ -1,0 +1,100 @@
+.bl-number-field {
+  font-family: var(--bl-font-sans);
+}
+
+.bl-number-field-control {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--bl-size-control-md);
+  overflow: hidden;
+  font-size: var(--bl-font-size-md);
+  color: var(--bl-color-text);
+  background: var(--bl-color-bg);
+  border-radius: var(--bl-radius-md);
+}
+/* a borda fica por cima: assim os botões têm a altura inteira do campo, 44px no toque */
+.bl-number-field-control::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  border: 1px solid var(--bl-color-border-strong);
+  border-radius: inherit;
+}
+/* abaixo de 16px, o iPhone amplia a página quando o campo recebe foco */
+@media (pointer: coarse) {
+  .bl-number-field-control {
+    font-size: var(--bl-font-size-lg);
+  }
+}
+.bl-number-field-control:focus-within {
+  outline: var(--bl-focus-ring-width) solid var(--bl-color-accent);
+  outline-offset: var(--bl-focus-ring-offset);
+}
+.bl-number-field-control[data-invalid]::after {
+  border-color: var(--bl-color-danger);
+}
+.bl-number-field-control[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.5;
+  background: var(--bl-color-bg-subtle);
+}
+
+.bl-number-field-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 var(--bl-space-3);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+  text-overflow: ellipsis;
+  background: none;
+  border: 0;
+  outline: 0;
+}
+.bl-number-field-input::placeholder {
+  color: var(--bl-color-text-muted);
+  opacity: 1;
+}
+/* entre os botões, o número fica no meio; sem eles, alinha com os outros campos */
+.bl-number-field-step ~ .bl-number-field-input {
+  text-align: center;
+}
+
+.bl-number-field-unit {
+  display: flex;
+  align-items: center;
+  padding-inline-start: var(--bl-space-3);
+  color: var(--bl-color-text-muted);
+}
+.bl-number-field-input + .bl-number-field-unit {
+  padding-inline: 0 var(--bl-space-3);
+}
+
+.bl-number-field-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--bl-size-control-md);
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.bl-number-field-step[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+@media (hover: hover) and (pointer: fine) {
+  .bl-number-field-step:not([data-disabled]):hover {
+    background: var(--bl-color-bg-subtle);
+  }
+}
+.bl-number-field-step:not([data-disabled]):active {
+  background: var(--bl-color-border);
+}

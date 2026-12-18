@@ -43,8 +43,9 @@ Template em [`_template/`](./_template/).
 | [0010](./0010-brand-themes/spec.md)                      | brand-themes                      | active | Arquivo de marca por produto, camadas CSS e cores de categoria                  |
 | [0011](./0011-foundation-tokens/spec.md)                 | foundation-tokens                 | active | Tokens de movimento e tamanho, 44px no toque e `check-css`                      |
 | [0012](./0012-prebuilt-package/spec.md)                  | prebuilt-package                  | active | Pacote pronto anexado a cada versão                                             |
+| [0013](./0013-form-components/spec.md)                   | form-components                   | active | Select, Combobox, ToggleGroup, NumberField e Checkbox                           |
 
-Ordem de execução: 0001 → 0002 → 0003 → 0004 → 0005 → 0006 → 0007 → 0008 → 0009 → 0010 → 0011 → 0012 — cada `spec.md`
+Ordem de execução: 0001 → 0002 → 0003 → 0004 → 0005 → 0006 → 0007 → 0008 → 0009 → 0010 → 0011 → 0012 → 0013 — cada `spec.md`
 explica o porquê da posição na fila na própria seção "Por que essa
 ordem".
 

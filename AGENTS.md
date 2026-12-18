@@ -41,6 +41,8 @@ marca: [docs/themes.md](./docs/themes.md).
 - **`Switch` tem hit-area real de 44×44**, mas o trilho visual continua
   compacto (36×20) — não assuma que o tamanho visual = área clicável ao
   fazer layout ao redor dele (ver ADR 0010).
+- **`Select` usa `Select.Label`, e `Combobox` usa `Field.Label`**: o campo do
+  primeiro é um botão; o do segundo, uma caixa de texto (Spec 0013).
 - **`Stack` em linha com nome, e-mail ou link precisa de `wrap`**: sem
   ele, uma palavra maior que a tela alarga a página (ver ADR 0017).
 

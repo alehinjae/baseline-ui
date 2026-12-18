@@ -1,0 +1,5 @@
+.bl-icon {
+  flex-shrink: 0;
+  width: var(--bl-size-icon-sm);
+  height: var(--bl-size-icon-sm);
+}

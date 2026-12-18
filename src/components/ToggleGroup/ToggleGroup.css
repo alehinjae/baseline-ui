@@ -1,0 +1,83 @@
+.bl-toggle-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bl-space-2);
+  font-family: var(--bl-font-sans);
+}
+
+.bl-toggle-group-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bl-space-2);
+  box-sizing: border-box;
+  min-width: var(--bl-size-control-sm);
+  max-width: 100%;
+  min-height: var(--bl-size-control-sm);
+  padding: var(--bl-space-1) var(--bl-space-3);
+  /* as opções descem de linha antes de encolher: só a maior que a tela quebra */
+  overflow-wrap: anywhere;
+  font-family: inherit;
+  font-size: var(--bl-font-size-sm);
+  font-weight: var(--bl-font-weight-medium);
+  color: var(--bl-color-text);
+  background: var(--bl-color-bg);
+  border: 1px solid var(--bl-color-border-strong);
+  border-radius: var(--bl-radius-md);
+  cursor: pointer;
+  transition: background-color var(--bl-duration-fast) var(--bl-easing-standard);
+}
+@media (hover: hover) and (pointer: fine) {
+  .bl-toggle-group-item:not([data-pressed], [data-disabled]):hover {
+    background: var(--bl-color-bg-subtle);
+  }
+  .bl-toggle-group-item[data-pressed]:not([data-disabled]):hover {
+    opacity: 0.85;
+  }
+}
+.bl-toggle-group-item:not([data-disabled]):active {
+  background: var(--bl-color-border);
+}
+.bl-toggle-group-item[data-pressed] {
+  color: var(--bl-color-accent-text);
+  background: var(--bl-color-accent);
+  border-color: var(--bl-color-accent);
+}
+.bl-toggle-group-item[data-pressed]:not([data-disabled]):active {
+  opacity: 0.7;
+}
+.bl-toggle-group-item[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.bl-toggle-group-item:focus-visible {
+  outline: var(--bl-focus-ring-width) solid var(--bl-color-accent);
+  outline-offset: var(--bl-focus-ring-offset);
+}
+
+/* colados: dividem a largura por igual, e as bordas vizinhas se sobrepõem */
+.bl-toggle-group[data-bl-attached] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.bl-toggle-group[data-bl-attached] .bl-toggle-group-item {
+  padding-inline: var(--bl-space-1);
+  border-radius: 0;
+}
+.bl-toggle-group[data-bl-attached] .bl-toggle-group-item + .bl-toggle-group-item {
+  margin-inline-start: -1px;
+}
+.bl-toggle-group[data-bl-attached] .bl-toggle-group-item:first-child {
+  border-start-start-radius: var(--bl-radius-md);
+  border-end-start-radius: var(--bl-radius-md);
+}
+.bl-toggle-group[data-bl-attached] .bl-toggle-group-item:last-child {
+  border-start-end-radius: var(--bl-radius-md);
+  border-end-end-radius: var(--bl-radius-md);
+}
+/* o contorno não fica por baixo do vizinho */
+.bl-toggle-group[data-bl-attached] .bl-toggle-group-item:is([data-pressed], :focus-visible) {
+  position: relative;
+}

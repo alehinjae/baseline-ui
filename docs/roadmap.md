@@ -32,9 +32,9 @@ Ordem de construção guiada por: (a) demanda real dos projetos consumidores
 (nbd-scheduler primeiro), (b) valor de estudo do padrão que o componente
 ensina. Candidatos confirmados no pacote:
 
-1. **Select** — ensina posicionamento flutuante + tipagem genérica
+1. [x] **Select** — ensina posicionamento flutuante + tipagem genérica
 2. **Tabs** — ensina roving tabindex
-3. **Checkbox** — completa o trio de formulário com Field
+3. [x] **Checkbox** — completa o trio de formulário com Field
 4. **Tooltip / Popover** — ensinam a camada floating-ui-react
 5. **Menu** — composição de popup + itens tipados
 6. **Form** — integração Field×validação em nível de formulário

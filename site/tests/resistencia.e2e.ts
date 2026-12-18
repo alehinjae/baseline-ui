@@ -80,10 +80,12 @@ const aparencia = (controle: Locator) =>
       .join('|'),
   )
 
+// [aria-label="Dismiss"]: saída de 1px que o Base UI põe nas listas para leitores
+// de tela; ninguém aponta para ela
 const controles = (page: Page) =>
   page.locator(
     ':is(.bl-button, .bl-tabs-tab:not([data-active]), .bl-accordion-trigger, .bl-switch, ' +
-      '[data-bl-interactive], button, a[href], [role="button"]):visible',
+      '[data-bl-interactive], .bl-checkbox, button, a[href], [role="button"]:not([aria-label="Dismiss"])):visible',
   )
 
 test.describe('no celular', () => {
@@ -137,7 +139,9 @@ test.describe('no celular', () => {
         await abrir(page, nome, marca)
         // cartão clicável e link solto no texto ficam de fora: o alvo é o conteúdo
         const alvos = page.locator(
-          ':is(.bl-button, .bl-tabs-tab, .bl-accordion-trigger, .bl-switch, .bl-field-control):visible',
+          ':is(.bl-button, .bl-tabs-tab, .bl-accordion-trigger, .bl-switch, .bl-field-control, ' +
+            '.bl-checkbox, .bl-toggle-group-item, .bl-select-trigger, .bl-combobox-control, ' +
+            '.bl-number-field-control, .bl-number-field-step, [role="option"]):visible',
         )
         for (const alvo of await alvos.all()) {
           const { width, height } = (await alvo.boundingBox()) ?? { width: 0, height: 0 }
@@ -151,7 +155,7 @@ test.describe('no celular', () => {
     test(`${nome}: campo de texto não faz o iPhone ampliar a página`, async ({ page }) => {
       await abrir(page, nome)
       const campos = page.locator(
-        ':is(input:not([type="checkbox"], [type="radio"]), textarea, select):visible',
+        ':is(input:not([type="checkbox"], [type="radio"], [aria-hidden="true"]), textarea, select):visible',
       )
       for (const campo of await campos.all()) {
         const letra = await campo.evaluate((el) => parseFloat(getComputedStyle(el).fontSize))

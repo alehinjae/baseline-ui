@@ -4,10 +4,16 @@
 @import './tokens.css';
 @import './reduced-motion.css' layer(baseline.base);
 @import './long-text.css' layer(baseline.base);
+@import './icons.css' layer(baseline.base);
 @import './components/Button/Button.css' layer(baseline.components);
 @import './components/ButtonLink/ButtonLink.css' layer(baseline.components);
 @import './components/Dialog/Dialog.css' layer(baseline.components);
 @import './components/Field/Field.css' layer(baseline.components);
+@import './components/Select/Select.css' layer(baseline.components);
+@import './components/Combobox/Combobox.css' layer(baseline.components);
+@import './components/ToggleGroup/ToggleGroup.css' layer(baseline.components);
+@import './components/NumberField/NumberField.css' layer(baseline.components);
+@import './components/Checkbox/Checkbox.css' layer(baseline.components);
 @import './components/Switch/Switch.css' layer(baseline.components);
 @import './components/Tabs/Tabs.css' layer(baseline.components);
 @import './components/Accordion/Accordion.css' layer(baseline.components);

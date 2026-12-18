@@ -20,34 +20,65 @@
     }
   },
   "notAvailable": [
-    { "name": "Input", "instead": "Use `Field.Control`." },
+    {
+      "name": "Input",
+      "instead": "Use `Field.Control`."
+    },
     {
       "name": "Textarea",
       "instead": "Use `<Field.Control render={<textarea />} />`."
     },
-    { "name": "Label", "instead": "Use `Field.Label`." },
+    {
+      "name": "Label",
+      "instead": "Use `Field.Label`."
+    },
     {
       "name": "Form",
       "instead": "Use um `<form>` comum, com o padrão do exemplo `Field/formulario`."
     },
-    { "name": "Modal", "instead": "Use Dialog." },
-    { "name": "AlertDialog", "instead": "Use Dialog com `disablePointerDismissal`." },
-    { "name": "Link", "instead": "Use `<a>`. Para dar cara de botão, use ButtonLink." },
-    { "name": "IconButton", "instead": "Use Button com `aria-label`." },
-    { "name": "Heading", "instead": "Use Text com `variant=\"h1\"` a `h4`." },
-    { "name": "Box", "instead": "Use Stack, Grid ou Card." },
-    { "name": "Tag", "instead": "Use Badge." },
     {
-      "name": "Select",
-      "instead": "Ainda não existe. Use o componente do seu produto, vestido com os tokens `--bl-*`."
+      "name": "Modal",
+      "instead": "Use Dialog."
     },
     {
-      "name": "Checkbox",
-      "instead": "Ainda não existe. Use o componente do seu produto, vestido com os tokens `--bl-*`."
+      "name": "Autocomplete",
+      "instead": "Use Combobox."
+    },
+    {
+      "name": "SegmentedControl",
+      "instead": "Use ToggleGroup com `attached`."
+    },
+    {
+      "name": "Dropdown",
+      "instead": "Para escolher um valor, use Select."
+    },
+    {
+      "name": "AlertDialog",
+      "instead": "Use Dialog com `disablePointerDismissal`."
+    },
+    {
+      "name": "Link",
+      "instead": "Use `<a>`. Para dar cara de botão, use ButtonLink."
+    },
+    {
+      "name": "IconButton",
+      "instead": "Use Button com `aria-label`."
+    },
+    {
+      "name": "Heading",
+      "instead": "Use Text com `variant=\"h1\"` a `h4`."
+    },
+    {
+      "name": "Box",
+      "instead": "Use Stack, Grid ou Card."
+    },
+    {
+      "name": "Tag",
+      "instead": "Use Badge."
     },
     {
       "name": "Radio",
-      "instead": "Ainda não existe. Use o componente do seu produto, vestido com os tokens `--bl-*`."
+      "instead": "Ainda não existe. Para poucas opções, use ToggleGroup; para mais, Select."
     },
     {
       "name": "Menu",
@@ -124,7 +155,12 @@
             "rule": "Enquanto a ação roda, use `disabled` com `focusableWhenDisabled`, para o foco não se perder."
           }
         ],
-        "keyboard": [{ "keys": "Enter ou Espaço", "action": "Aciona o botão." }],
+        "keyboard": [
+          {
+            "keys": "Enter ou Espaço",
+            "action": "Aciona o botão."
+          }
+        ],
         "examples": [
           {
             "title": "Grupo de ações",
@@ -345,8 +381,14 @@
             "keys": "Enter ou Espaço",
             "action": "No gatilho, abre o diálogo e leva o foco para dentro: ao primeiro controle ou, se o conteúdo precisa rolar, ao próprio diálogo."
           },
-          { "keys": "Tab e Shift+Tab", "action": "Percorre os controles sem sair do diálogo." },
-          { "keys": "Esc", "action": "Fecha e devolve o foco ao gatilho." }
+          {
+            "keys": "Tab e Shift+Tab",
+            "action": "Percorre os controles sem sair do diálogo."
+          },
+          {
+            "keys": "Esc",
+            "action": "Fecha e devolve o foco ao gatilho."
+          }
         ],
         "examples": [
           {
@@ -364,14 +406,34 @@
         ]
       },
       "parts": {
-        "Root": { "styled": false },
-        "Trigger": { "styled": false },
-        "Portal": { "styled": false },
-        "Close": { "styled": false },
-        "Backdrop": { "styled": true, "cssClass": "bl-dialog-backdrop" },
-        "Popup": { "styled": true, "cssClass": "bl-dialog-popup" },
-        "Title": { "styled": true, "cssClass": "bl-dialog-title" },
-        "Description": { "styled": true, "cssClass": "bl-dialog-description" },
+        "Root": {
+          "styled": false
+        },
+        "Trigger": {
+          "styled": false
+        },
+        "Portal": {
+          "styled": false
+        },
+        "Close": {
+          "styled": false
+        },
+        "Backdrop": {
+          "styled": true,
+          "cssClass": "bl-dialog-backdrop"
+        },
+        "Popup": {
+          "styled": true,
+          "cssClass": "bl-dialog-popup"
+        },
+        "Title": {
+          "styled": true,
+          "cssClass": "bl-dialog-title"
+        },
+        "Description": {
+          "styled": true,
+          "cssClass": "bl-dialog-description"
+        },
         "Actions": {
           "styled": true,
           "cssClass": "bl-dialog-actions",
@@ -446,7 +508,12 @@
             "rule": "Para texto longo, use `<Field.Control render={<textarea />} />`."
           }
         ],
-        "keyboard": [{ "keys": "Tab", "action": "Entra no campo e segue para o próximo." }],
+        "keyboard": [
+          {
+            "keys": "Tab",
+            "action": "Entra no campo e segue para o próximo."
+          }
+        ],
         "examples": [
           {
             "title": "Formulário com erro no envio",
@@ -463,12 +530,29 @@
         ]
       },
       "parts": {
-        "Root": { "styled": true, "cssClass": "bl-field" },
-        "Label": { "styled": true, "cssClass": "bl-field-label" },
-        "Control": { "styled": true, "cssClass": "bl-field-control" },
-        "Description": { "styled": true, "cssClass": "bl-field-description" },
-        "Error": { "styled": true, "cssClass": "bl-field-error" },
-        "Validity": { "styled": false }
+        "Root": {
+          "styled": true,
+          "cssClass": "bl-field"
+        },
+        "Label": {
+          "styled": true,
+          "cssClass": "bl-field-label"
+        },
+        "Control": {
+          "styled": true,
+          "cssClass": "bl-field-control"
+        },
+        "Description": {
+          "styled": true,
+          "cssClass": "bl-field-description"
+        },
+        "Error": {
+          "styled": true,
+          "cssClass": "bl-field-error"
+        },
+        "Validity": {
+          "styled": false
+        }
       },
       "states": ["focus-visible", "invalid", "disabled"],
       "tokens": [
@@ -492,6 +576,594 @@
         "size.control-md",
         "duration.fast",
         "easing.standard"
+      ]
+    },
+    "Select": {
+      "kind": "compound",
+      "base": "@base-ui/react/select",
+      "usage": {
+        "summary": "Escolhe uma opção numa lista que abre ao toque.",
+        "useWhen": [
+          "São de 4 a uns 15 itens, todos conhecidos.",
+          "O espaço é curto, e a escolha atual basta ficar à vista."
+        ],
+        "avoidWhen": [
+          {
+            "when": "São poucas opções e cabe mostrar todas.",
+            "instead": "Use ToggleGroup.",
+            "component": "ToggleGroup"
+          },
+          {
+            "when": "A lista é longa, e a pessoa sabe o nome do que procura.",
+            "instead": "Use Combobox.",
+            "component": "Combobox"
+          },
+          {
+            "when": "Cada item é uma ação, como duplicar ou excluir.",
+            "instead": "Mostre botões: Select só guarda uma escolha."
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Coloque `Select.Root` num `Field.Root`, com `Select.Label`. Sem rótulo à vista, passe `aria-label` ao `Trigger`."
+          },
+          {
+            "level": "must",
+            "rule": "Passe `items` ao `Select.Root`, com valor e texto: é dele que sai o texto mostrado no campo fechado."
+          },
+          {
+            "level": "must",
+            "rule": "Use `Select.Label`, e não `Field.Label`: o campo é um botão, e não uma caixa de texto."
+          },
+          {
+            "level": "should",
+            "rule": "Escreva o `placeholder` como um convite: “Escolha uma área”."
+          },
+          {
+            "level": "should",
+            "rule": "Para testar se a lista está aberta, olhe `aria-expanded`: depois de fechada, ela pode continuar na página, escondida."
+          }
+        ],
+        "keyboard": [
+          {
+            "keys": "Enter, Espaço, ↑ ou ↓",
+            "action": "No campo, abre a lista na opção atual."
+          },
+          {
+            "keys": "↑ e ↓",
+            "action": "Percorre as opções."
+          },
+          {
+            "keys": "Letras",
+            "action": "Vai à opção que começa com elas."
+          },
+          {
+            "keys": "Enter",
+            "action": "Escolhe e devolve o foco ao campo."
+          },
+          {
+            "keys": "Esc",
+            "action": "Fecha sem mudar a escolha."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Ordenar uma lista",
+            "file": "examples/Select/ordenar.tsx"
+          },
+          {
+            "title": "Em formulário, com erro",
+            "file": "examples/Select/formulario.tsx"
+          }
+        ]
+      },
+      "parts": {
+        "Root": {
+          "styled": false
+        },
+        "Label": {
+          "styled": true,
+          "cssClass": "bl-select-label"
+        },
+        "Trigger": {
+          "styled": true,
+          "cssClass": "bl-select-trigger"
+        },
+        "Popup": {
+          "styled": true,
+          "cssClass": "bl-select-popup"
+        },
+        "Item": {
+          "styled": true,
+          "cssClass": "bl-select-item"
+        }
+      },
+      "states": [
+        "placeholder",
+        "open",
+        "hover",
+        "pressed",
+        "highlighted",
+        "selected",
+        "focus-visible",
+        "invalid",
+        "disabled"
+      ],
+      "tokens": [
+        "font.sans",
+        "font-size.md",
+        "font-weight.medium",
+        "color.text",
+        "space.2",
+        "size.control-md",
+        "space.1",
+        "space.3",
+        "color.bg",
+        "color.border-strong",
+        "radius.md",
+        "duration.fast",
+        "easing.standard",
+        "font-size.lg",
+        "focus-ring.width",
+        "color.accent",
+        "focus-ring.offset",
+        "color.danger",
+        "color.bg-subtle",
+        "color.border",
+        "color.text-muted",
+        "layer.popup",
+        "shadow.popup",
+        "space.4",
+        "size.control-sm",
+        "radius.sm",
+        "color.accent-text"
+      ]
+    },
+    "Combobox": {
+      "kind": "compound",
+      "base": "@base-ui/react/combobox",
+      "usage": {
+        "summary": "Campo de texto que sugere opções enquanto a pessoa digita.",
+        "useWhen": [
+          "A lista é longa, e a pessoa sabe parte do nome.",
+          "A busca junta tipos diferentes de resultado."
+        ],
+        "avoidWhen": [
+          {
+            "when": "A lista é curta.",
+            "instead": "Use Select.",
+            "component": "Select"
+          },
+          {
+            "when": "Qualquer texto vale, e não só os da lista.",
+            "instead": "Use Field.",
+            "component": "Field"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Coloque `Combobox.Root` num `Field.Root`, com `Field.Label`: é ele que dá nome ao campo."
+          },
+          {
+            "level": "must",
+            "rule": "Diga o que aconteceu quando nada combina, com `empty` no `Popup`. Sem `empty`, a lista vazia não aparece."
+          },
+          {
+            "level": "should",
+            "rule": "Para somar itens a uma lista, mantenha `value={null}` e limpe `inputValue` a cada escolha."
+          },
+          {
+            "level": "should",
+            "rule": "Use `detail` no `Item` para separar nomes iguais, e não para repetir o nome."
+          },
+          {
+            "level": "should",
+            "rule": "Filtrando no servidor, passe `filter={null}` e troque `items` a cada resposta."
+          }
+        ],
+        "keyboard": [
+          {
+            "keys": "Letras",
+            "action": "Filtra e abre a lista."
+          },
+          {
+            "keys": "↑ e ↓",
+            "action": "Percorre as opções sem sair do campo."
+          },
+          {
+            "keys": "Enter",
+            "action": "Escolhe a opção em destaque."
+          },
+          {
+            "keys": "Esc",
+            "action": "Fecha a lista; de novo, limpa o campo."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Escolher numa lista longa",
+            "file": "examples/Combobox/pais.tsx"
+          },
+          {
+            "title": "Somar vários, um por vez",
+            "file": "examples/Combobox/adicionar.tsx"
+          }
+        ]
+      },
+      "parts": {
+        "Root": {
+          "styled": false
+        },
+        "Input": {
+          "styled": true,
+          "cssClass": "bl-combobox-control"
+        },
+        "Popup": {
+          "styled": true,
+          "cssClass": "bl-combobox-popup"
+        },
+        "Item": {
+          "styled": true,
+          "cssClass": "bl-combobox-item"
+        }
+      },
+      "props": {
+        "size": {
+          "values": ["md", "lg"],
+          "default": "md",
+          "on": "Input",
+          "guide": {
+            "md": "Em formulário, ao lado de outros campos.",
+            "lg": "Como a busca principal de uma página."
+          }
+        }
+      },
+      "states": ["open", "highlighted", "empty", "focus-visible", "invalid", "disabled"],
+      "tokens": [
+        "space.2",
+        "size.control-md",
+        "space.3",
+        "font.sans",
+        "font-size.md",
+        "color.text",
+        "color.bg",
+        "color.border-strong",
+        "radius.md",
+        "font-size.lg",
+        "size.control-lg",
+        "space.4",
+        "focus-ring.width",
+        "color.accent",
+        "focus-ring.offset",
+        "color.danger",
+        "color.bg-subtle",
+        "color.text-muted",
+        "layer.popup",
+        "space.1",
+        "color.border",
+        "shadow.popup",
+        "duration.fast",
+        "easing.standard",
+        "size.control-sm",
+        "radius.sm",
+        "color.accent-text",
+        "font-size.sm"
+      ]
+    },
+    "ToggleGroup": {
+      "kind": "compound",
+      "base": "@base-ui/react/toggle-group",
+      "usage": {
+        "summary": "Mostra poucas opções lado a lado, para marcar uma ou várias.",
+        "useWhen": [
+          "São de 2 a uns 7 itens de texto curto.",
+          "Ver todas as opções de uma vez ajuda a escolher."
+        ],
+        "avoidWhen": [
+          {
+            "when": "São muitas opções ou textos longos.",
+            "instead": "Use Select, ou Checkbox para marcar várias.",
+            "component": "Select"
+          },
+          {
+            "when": "Cada opção mostra uma seção diferente da tela.",
+            "instead": "Use Tabs.",
+            "component": "Tabs"
+          },
+          {
+            "when": "É só ligar ou desligar uma coisa.",
+            "instead": "Use Switch.",
+            "component": "Switch"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Dê nome ao grupo, com `aria-label` ou `aria-labelledby` em `ToggleGroup.Root`."
+          },
+          {
+            "level": "must",
+            "rule": "`value` é sempre uma lista, mesmo quando só uma opção pode ser marcada."
+          },
+          {
+            "level": "must",
+            "rule": "Tocar na opção marcada desmarca. Se uma precisa ficar marcada, ignore a mudança que traz a lista vazia."
+          },
+          {
+            "level": "should",
+            "rule": "Use `attached` com até 5 opções curtas: elas dividem a largura por igual."
+          }
+        ],
+        "keyboard": [
+          {
+            "keys": "Tab",
+            "action": "Entra no grupo e sai dele."
+          },
+          {
+            "keys": "← e →",
+            "action": "Move o foco entre as opções, sem marcar."
+          },
+          {
+            "keys": "Enter ou Espaço",
+            "action": "Marca ou desmarca a opção em foco."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Uma opção por vez",
+            "file": "examples/ToggleGroup/periodo.tsx"
+          },
+          {
+            "title": "Várias ao mesmo tempo",
+            "file": "examples/ToggleGroup/varios.tsx"
+          }
+        ]
+      },
+      "parts": {
+        "Root": {
+          "styled": true,
+          "cssClass": "bl-toggle-group"
+        },
+        "Item": {
+          "styled": true,
+          "cssClass": "bl-toggle-group-item"
+        }
+      },
+      "props": {
+        "attached": {
+          "values": [false, true],
+          "default": false,
+          "on": "Root",
+          "guide": {
+            "false": "Opções soltas, que descem de linha quando não cabem.",
+            "true": "Opções coladas e da mesma largura, numa linha só."
+          }
+        }
+      },
+      "states": ["selected", "hover", "pressed", "focus-visible", "disabled"],
+      "tokens": [
+        "space.2",
+        "font.sans",
+        "size.control-sm",
+        "space.1",
+        "space.3",
+        "font-size.sm",
+        "font-weight.medium",
+        "color.text",
+        "color.bg",
+        "color.border-strong",
+        "radius.md",
+        "duration.fast",
+        "easing.standard",
+        "color.bg-subtle",
+        "color.border",
+        "color.accent-text",
+        "color.accent",
+        "focus-ring.width",
+        "focus-ring.offset"
+      ]
+    },
+    "NumberField": {
+      "kind": "compound",
+      "base": "@base-ui/react/number-field",
+      "usage": {
+        "summary": "Campo para quantidade ou valor, com limites e formato do idioma.",
+        "useWhen": ["O valor é uma conta: quantidade, preço, medida."],
+        "avoidWhen": [
+          {
+            "when": "O número é um código, como telefone, documento ou CEP.",
+            "instead": "Use Field com `inputMode=\"numeric\"`.",
+            "component": "Field"
+          },
+          {
+            "when": "São poucos valores possíveis.",
+            "instead": "Use ToggleGroup.",
+            "component": "ToggleGroup"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Coloque `NumberField.Root` num `Field.Root`, com `Field.Label`."
+          },
+          {
+            "level": "must",
+            "rule": "Passe `locale`: é ele que decide se 1.500 é mil e quinhentos ou um e meio."
+          },
+          {
+            "level": "must",
+            "rule": "Trate `null`: campo vazio não é zero."
+          },
+          {
+            "level": "should",
+            "rule": "Reaja a `onValueCommitted`, que vem ao sair do campo, e não a cada tecla."
+          },
+          {
+            "level": "should",
+            "rule": "Tire os botões com `steppers={false}` quando o valor é grande, como um preço."
+          },
+          {
+            "level": "should",
+            "rule": "Diga os limites em `Field.Description`."
+          }
+        ],
+        "keyboard": [
+          {
+            "keys": "↑ e ↓",
+            "action": "Soma ou tira um passo."
+          },
+          {
+            "keys": "Shift com ↑ ou ↓",
+            "action": "Soma ou tira um passo grande."
+          },
+          {
+            "keys": "Home e End",
+            "action": "Vai ao mínimo ou ao máximo, quando existem."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Quantidade com limites",
+            "file": "examples/NumberField/quantidade.tsx"
+          },
+          {
+            "title": "Valor em dinheiro",
+            "file": "examples/NumberField/valor.tsx"
+          }
+        ]
+      },
+      "parts": {
+        "Root": {
+          "styled": true,
+          "cssClass": "bl-number-field"
+        },
+        "Control": {
+          "styled": true,
+          "cssClass": "bl-number-field-control"
+        }
+      },
+      "props": {
+        "steppers": {
+          "values": [true, false],
+          "default": true,
+          "on": "Control",
+          "guide": {
+            "true": "Números pequenos, ajustados de um em um.",
+            "false": "Números grandes, que a pessoa digita."
+          }
+        }
+      },
+      "states": ["hover", "pressed", "focus-visible", "invalid", "disabled"],
+      "tokens": [
+        "font.sans",
+        "size.control-md",
+        "font-size.md",
+        "color.text",
+        "color.bg",
+        "color.border-strong",
+        "radius.md",
+        "font-size.lg",
+        "focus-ring.width",
+        "color.accent",
+        "focus-ring.offset",
+        "color.danger",
+        "color.bg-subtle",
+        "space.3",
+        "color.text-muted",
+        "color.border"
+      ]
+    },
+    "Checkbox": {
+      "kind": "single",
+      "base": "@base-ui/react/checkbox",
+      "usage": {
+        "summary": "Marca ou desmarca um item, sozinho ou numa lista.",
+        "useWhen": [
+          "A pessoa pode marcar vários itens de uma lista.",
+          "É um aceite que só vale ao enviar o formulário."
+        ],
+        "avoidWhen": [
+          {
+            "when": "A mudança vale na hora.",
+            "instead": "Use Switch.",
+            "component": "Switch"
+          },
+          {
+            "when": "Só uma opção da lista pode valer.",
+            "instead": "Use Select ou ToggleGroup.",
+            "component": "Select"
+          },
+          {
+            "when": "São poucas opções de uma palavra.",
+            "instead": "Use ToggleGroup com `multiple`.",
+            "component": "ToggleGroup"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Escreva o texto dentro do `Checkbox`: ele dá o nome e aumenta a área de toque."
+          },
+          {
+            "level": "must",
+            "rule": "Numa lista, envolva os itens com `role=\"group\"` e dê nome a ele."
+          },
+          {
+            "level": "should",
+            "rule": "Escreva o texto no afirmativo: marcado quer dizer sim."
+          },
+          {
+            "level": "should",
+            "rule": "Use `indeterminate` só no item que resume os outros, quando parte deles está marcada."
+          }
+        ],
+        "keyboard": [
+          {
+            "keys": "Espaço",
+            "action": "Marca ou desmarca."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Uma opção",
+            "file": "examples/Checkbox/concordar.tsx"
+          },
+          {
+            "title": "Lista com item que marca todos",
+            "file": "examples/Checkbox/grupo.tsx"
+          }
+        ]
+      },
+      "cssClass": "bl-checkbox",
+      "states": [
+        "checked",
+        "unchecked",
+        "indeterminate",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "invalid",
+        "disabled"
+      ],
+      "tokens": [
+        "space.2",
+        "size.control-sm",
+        "font.sans",
+        "font-size.md",
+        "color.text",
+        "size.icon-md",
+        "color.accent-text",
+        "color.bg",
+        "color.border-strong",
+        "radius.sm",
+        "duration.fast",
+        "easing.standard",
+        "color.accent",
+        "color.danger",
+        "focus-ring.width",
+        "focus-ring.offset"
       ]
     },
     "Switch": {
@@ -529,7 +1201,12 @@
             "rule": "Reserve 44×44 px no layout: a área de toque é maior que o trilho visível, de 36×20."
           }
         ],
-        "keyboard": [{ "keys": "Espaço ou Enter", "action": "Alterna entre ligado e desligado." }],
+        "keyboard": [
+          {
+            "keys": "Espaço ou Enter",
+            "action": "Alterna entre ligado e desligado."
+          }
+        ],
         "examples": [
           {
             "title": "Preferência com rótulo e ajuda",
@@ -538,8 +1215,14 @@
         ]
       },
       "parts": {
-        "Root": { "styled": true, "cssClass": "bl-switch" },
-        "Thumb": { "styled": true, "cssClass": "bl-switch-thumb" }
+        "Root": {
+          "styled": true,
+          "cssClass": "bl-switch"
+        },
+        "Thumb": {
+          "styled": true,
+          "cssClass": "bl-switch-thumb"
+        }
       },
       "states": ["checked", "unchecked", "pressed", "focus-visible", "disabled"],
       "tokens": [
@@ -599,12 +1282,18 @@
           }
         ],
         "keyboard": [
-          { "keys": "Tab", "action": "Entra na aba ativa e depois vai para o painel." },
+          {
+            "keys": "Tab",
+            "action": "Entra na aba ativa e depois vai para o painel."
+          },
           {
             "keys": "← e →",
             "action": "Move o foco entre as abas e volta ao início no fim da lista."
           },
-          { "keys": "Home e End", "action": "Vai para a primeira ou a última aba." },
+          {
+            "keys": "Home e End",
+            "action": "Vai para a primeira ou a última aba."
+          },
           {
             "keys": "Enter ou Espaço",
             "action": "Abre a aba em foco. As setas, sozinhas, não abrem."
@@ -618,11 +1307,25 @@
         ]
       },
       "parts": {
-        "Root": { "styled": true, "cssClass": "bl-tabs" },
-        "List": { "styled": true, "cssClass": "bl-tabs-list" },
-        "Tab": { "styled": true, "cssClass": "bl-tabs-tab" },
-        "Panel": { "styled": true, "cssClass": "bl-tabs-panel" },
-        "Indicator": { "styled": false }
+        "Root": {
+          "styled": true,
+          "cssClass": "bl-tabs"
+        },
+        "List": {
+          "styled": true,
+          "cssClass": "bl-tabs-list"
+        },
+        "Tab": {
+          "styled": true,
+          "cssClass": "bl-tabs-tab"
+        },
+        "Panel": {
+          "styled": true,
+          "cssClass": "bl-tabs-panel"
+        },
+        "Indicator": {
+          "styled": false
+        }
       },
       "states": ["active", "hover", "pressed", "focus-visible", "disabled"],
       "tokens": [
@@ -689,7 +1392,10 @@
           }
         ],
         "keyboard": [
-          { "keys": "Enter ou Espaço", "action": "Abre ou fecha o item em foco." },
+          {
+            "keys": "Enter ou Espaço",
+            "action": "Abre ou fecha o item em foco."
+          },
           {
             "keys": "Tab e Shift+Tab",
             "action": "Vai de um título a outro. As setas não movem o foco."
@@ -703,11 +1409,26 @@
         ]
       },
       "parts": {
-        "Root": { "styled": true, "cssClass": "bl-accordion" },
-        "Item": { "styled": true, "cssClass": "bl-accordion-item" },
-        "Header": { "styled": true, "cssClass": "bl-accordion-header" },
-        "Trigger": { "styled": true, "cssClass": "bl-accordion-trigger" },
-        "Panel": { "styled": true, "cssClass": "bl-accordion-panel" }
+        "Root": {
+          "styled": true,
+          "cssClass": "bl-accordion"
+        },
+        "Item": {
+          "styled": true,
+          "cssClass": "bl-accordion-item"
+        },
+        "Header": {
+          "styled": true,
+          "cssClass": "bl-accordion-header"
+        },
+        "Trigger": {
+          "styled": true,
+          "cssClass": "bl-accordion-trigger"
+        },
+        "Panel": {
+          "styled": true,
+          "cssClass": "bl-accordion-panel"
+        }
       },
       "states": [
         "open",
@@ -784,11 +1505,24 @@
         ]
       },
       "parts": {
-        "Root": { "styled": true, "cssClass": "bl-progress" },
-        "Track": { "styled": true, "cssClass": "bl-progress-track" },
-        "Indicator": { "styled": true, "cssClass": "bl-progress-indicator" },
-        "Label": { "styled": false },
-        "Value": { "styled": false }
+        "Root": {
+          "styled": true,
+          "cssClass": "bl-progress"
+        },
+        "Track": {
+          "styled": true,
+          "cssClass": "bl-progress-track"
+        },
+        "Indicator": {
+          "styled": true,
+          "cssClass": "bl-progress-indicator"
+        },
+        "Label": {
+          "styled": false
+        },
+        "Value": {
+          "styled": false
+        }
       },
       "props": {
         "variant": {
@@ -1061,7 +1795,10 @@
             "category-5",
             "category-6"
           ],
-          "deprecated": { "purple": "category-1", "pink": "category-2" },
+          "deprecated": {
+            "purple": "category-1",
+            "pink": "category-2"
+          },
           "default": "gray",
           "dataAttribute": "data-bl-variant"
         }

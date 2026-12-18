@@ -1,0 +1,115 @@
+.bl-select-label {
+  font-family: var(--bl-font-sans);
+  font-size: var(--bl-font-size-md);
+  font-weight: var(--bl-font-weight-medium);
+  color: var(--bl-color-text);
+}
+
+/* fechado, é um campo: mesma altura, borda e letra do Field.Control */
+.bl-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bl-space-2);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--bl-size-control-md);
+  padding: var(--bl-space-1) var(--bl-space-3);
+  font-family: var(--bl-font-sans);
+  font-size: var(--bl-font-size-md);
+  text-align: start;
+  color: var(--bl-color-text);
+  background: var(--bl-color-bg);
+  border: 1px solid var(--bl-color-border-strong);
+  border-radius: var(--bl-radius-md);
+  cursor: pointer;
+  transition: background-color var(--bl-duration-fast) var(--bl-easing-standard);
+}
+@media (pointer: coarse) {
+  .bl-select-trigger {
+    font-size: var(--bl-font-size-lg);
+  }
+}
+.bl-select-trigger:focus-visible {
+  outline: var(--bl-focus-ring-width) solid var(--bl-color-accent);
+  outline-offset: var(--bl-focus-ring-offset);
+}
+.bl-select-trigger[data-invalid] {
+  border-color: var(--bl-color-danger);
+}
+.bl-select-trigger[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.5;
+  background: var(--bl-color-bg-subtle);
+}
+@media (hover: hover) and (pointer: fine) {
+  .bl-select-trigger:not([data-disabled]):hover {
+    background: var(--bl-color-bg-subtle);
+  }
+}
+.bl-select-trigger:not([data-disabled]):active {
+  background: var(--bl-color-border);
+}
+
+.bl-select-value {
+  min-width: 0;
+}
+.bl-select-value[data-placeholder],
+.bl-select-icon {
+  color: var(--bl-color-text-muted);
+}
+.bl-select-icon,
+.bl-select-item-mark {
+  display: flex;
+}
+
+.bl-select-positioner {
+  z-index: var(--bl-layer-popup);
+}
+.bl-select-popup {
+  box-sizing: border-box;
+  min-width: var(--anchor-width);
+  max-width: var(--available-width);
+  max-height: min(24em, var(--available-height));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--bl-space-1);
+  font-family: var(--bl-font-sans);
+  color: var(--bl-color-text);
+  background: var(--bl-color-bg);
+  border: 1px solid var(--bl-color-border);
+  border-radius: var(--bl-radius-md);
+  box-shadow: var(--bl-shadow-popup);
+  outline: 0;
+  transition: opacity var(--bl-duration-fast) var(--bl-easing-standard);
+}
+.bl-select-popup[data-starting-style],
+.bl-select-popup[data-ending-style] {
+  opacity: 0;
+}
+
+.bl-select-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bl-space-4);
+  box-sizing: border-box;
+  min-height: var(--bl-size-control-sm);
+  padding: var(--bl-space-1) var(--bl-space-2);
+  font-size: var(--bl-font-size-md);
+  border-radius: var(--bl-radius-sm);
+  outline: 0;
+  cursor: pointer;
+}
+/* um só destaque, do cursor e do teclado: é a opção que Enter escolhe */
+.bl-select-item[data-highlighted] {
+  color: var(--bl-color-accent-text);
+  background: var(--bl-color-accent);
+}
+.bl-select-item[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.bl-select-item-text {
+  min-width: 0;
+}

@@ -1,0 +1,56 @@
+.bl-checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--bl-space-2);
+  box-sizing: border-box;
+  min-height: var(--bl-size-control-sm);
+  font-family: var(--bl-font-sans);
+  font-size: var(--bl-font-size-md);
+  color: var(--bl-color-text);
+  cursor: pointer;
+}
+.bl-checkbox:has([data-disabled]) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.bl-checkbox-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: var(--bl-size-icon-md);
+  height: var(--bl-size-icon-md);
+  color: var(--bl-color-accent-text);
+  background: var(--bl-color-bg);
+  border: 1px solid var(--bl-color-border-strong);
+  border-radius: var(--bl-radius-sm);
+  transition: background-color var(--bl-duration-fast) var(--bl-easing-standard);
+}
+.bl-checkbox-box:is([data-checked], [data-indeterminate]) {
+  background: var(--bl-color-accent);
+  border-color: var(--bl-color-accent);
+}
+.bl-checkbox-box[data-invalid] {
+  border-color: var(--bl-color-danger);
+}
+.bl-checkbox-box:focus-visible {
+  outline: var(--bl-focus-ring-width) solid var(--bl-color-accent);
+  outline-offset: var(--bl-focus-ring-offset);
+}
+@media (hover: hover) and (pointer: fine) {
+  .bl-checkbox:not(:has([data-disabled])):hover .bl-checkbox-box {
+    border-color: var(--bl-color-text);
+  }
+}
+.bl-checkbox:not(:has([data-disabled])):active .bl-checkbox-box {
+  transform: scale(0.9);
+}
+
+.bl-checkbox-mark {
+  display: flex;
+}
+.bl-checkbox-text {
+  min-width: 0;
+}

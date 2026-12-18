@@ -56,7 +56,7 @@ const niveis = [
                   <ul class="valores">
                     {dados.values.map((valor) => (
                       <li>
-                        {temAmostra(prop) && (
+                        {temAmostra(prop, nome, componente.kind === 'compound') && (
                           <div class="valor-amostra" data-previa>
                             <Variante
                               nome={nome}
@@ -80,7 +80,7 @@ const niveis = [
                   <ul class="valores-simples">
                     {dados.values.map((valor) => (
                       <li>
-                        {temAmostra(prop) && (
+                        {temAmostra(prop, nome, componente.kind === 'compound') && (
                           <span data-previa>
                             <Variante
                               nome={nome}
