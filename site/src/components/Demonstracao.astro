@@ -1,0 +1,40 @@
+---
+import { Button } from 'baseline-ui'
+import { Code } from 'astro:components'
+import { codigoDe, type Exemplo as Dados } from '../lib/dados'
+import Exemplo from './Exemplo'
+
+interface Props {
+  exemplo: Dados
+}
+const { exemplo } = Astro.props
+const codigo = codigoDe(exemplo.file)
+---
+
+<section class="demo">
+  <h3>{exemplo.title}</h3>
+  <div class="demo-quadro">
+    <div class="demo-previa" data-previa>
+      <Exemplo client:visible arquivo={exemplo.file} />
+    </div>
+    <div class="demo-codigo">
+      <details>
+        <summary>Código</summary>
+        <Code
+          code={codigo}
+          lang="tsx"
+          themes={{ light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' }}
+          defaultColor={false}
+        />
+      </details>
+      <div class="demo-copiar">
+        <Button
+          variant="ghost"
+          size="sm"
+          data-copiar={codigo}
+          aria-label={`Copiar código: ${exemplo.title}`}>Copiar</Button
+        >
+      </div>
+    </div>
+  </div>
+</section>

@@ -4,3 +4,6 @@ audit/
 node_modules/
 src/tokens.css
 package-lock.json
+.astro/
+test-results/
+playwright-report/

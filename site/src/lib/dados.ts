@@ -1,0 +1,57 @@
+import manifestJson from '../../../baseline.manifest.json'
+
+// O manifest é a única fonte: nenhum nome de componente aparece neste site.
+
+export interface Exemplo {
+  title: string
+  file: string
+}
+
+export interface Prop {
+  values: (string | number | boolean)[]
+  default?: string | number | boolean
+  on?: string
+  guide?: Record<string, string>
+}
+
+export interface Componente {
+  kind: 'single' | 'compound'
+  base: string | null
+  usage: {
+    summary: string
+    useWhen: string[]
+    avoidWhen: { when: string; instead: string; component?: string }[]
+    rules: { level: 'must' | 'should'; rule: string }[]
+    keyboard?: { keys: string; action: string }[]
+    examples: Exemplo[]
+  }
+  parts?: Record<string, { styled: boolean; cssClass?: string }>
+  props?: Record<string, Prop>
+  states: string[]
+  tokens: string[]
+}
+
+const manifest = manifestJson as unknown as {
+  version: string
+  components: Record<string, Componente>
+}
+
+export const versao = manifest.version
+
+export const componentes = Object.entries(manifest.components)
+  .map(([nome, dados]) => ({ nome, ...dados }))
+  .sort((a, b) => a.nome.localeCompare(b.nome))
+
+export const endereco = (nome: string) => `/componentes/${nome.toLowerCase()}/`
+
+const codigos = import.meta.glob<string>('../../../examples/**/*.tsx', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+})
+
+export function codigoDe(arquivo: string) {
+  const codigo = codigos[`../../../${arquivo}`]
+  if (!codigo) throw new Error(`exemplo do manifest não encontrado: ${arquivo}`)
+  return codigo.replaceAll('\r\n', '\n').trimEnd()
+}

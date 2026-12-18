@@ -1,0 +1,114 @@
+---
+import { Button } from 'baseline-ui'
+import { versao } from '../lib/dados'
+import '../../../src/styles.css'
+import '../site.css'
+
+interface Props {
+  titulo?: string
+  descricao: string
+  secao?: 'componentes' | 'visao'
+}
+const { titulo, descricao, secao } = Astro.props
+const menu = [
+  { id: 'componentes', href: '/', texto: 'Componentes' },
+  { id: 'visao', href: '/visao/', texto: 'Visão' },
+]
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo ? `${titulo} · baseline-ui` : 'baseline-ui'}</title>
+    <meta name="description" content={descricao} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      // antes da primeira pintura, para a página não piscar no tema errado
+      try {
+        const tema = localStorage.getItem('tema')
+        if (tema) document.documentElement.dataset.blTheme = tema
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/">baseline-ui</a>
+      <nav aria-label="Principal">
+        {
+          menu.map((item) => (
+            <a href={item.href} aria-current={item.id === secao ? 'true' : undefined}>
+              {item.texto}
+            </a>
+          ))
+        }
+      </nav>
+      <Button variant="ghost" size="sm" data-tema hidden><span class="tema-prefixo">Tema</span><span data-tema-modo>escuro</span></Button>
+    </header>
+
+    <main id="conteudo" tabindex="-1"><slot /></main>
+
+    <footer class="rodape">
+      <p>Versão {versao}. Feito com os próprios componentes.</p>
+      <a href="https://github.com/alehinjae/baseline-ui">Código no GitHub</a>
+    </footer>
+
+    <p class="so-leitor" role="status" data-aviso></p>
+
+    <script>
+      const raiz = document.documentElement
+      const sistemaEscuro = matchMedia('(prefers-color-scheme: dark)')
+      const botaoTema = document.querySelector<HTMLButtonElement>('[data-tema]')
+      const modo = document.querySelector('[data-tema-modo]')
+      const escuro = () =>
+        raiz.dataset.blTheme ? raiz.dataset.blTheme === 'dark' : sistemaEscuro.matches
+
+      function nomearBotao() {
+        if (modo) modo.textContent = escuro() ? 'claro' : 'escuro'
+      }
+      nomearBotao()
+      sistemaEscuro.addEventListener('change', nomearBotao)
+      if (botaoTema) botaoTema.hidden = false
+      botaoTema?.addEventListener('click', () => {
+        const tema = escuro() ? 'light' : 'dark'
+        raiz.dataset.blTheme = tema
+        try {
+          localStorage.setItem('tema', tema)
+        } catch {
+          // sem armazenamento, o tema vale só para esta página
+        }
+        nomearBotao()
+      })
+
+      const aviso = document.querySelector('[data-aviso]')
+      for (const botao of document.querySelectorAll<HTMLButtonElement>('[data-copiar]')) {
+        let volta: ReturnType<typeof setTimeout>
+        botao.addEventListener('click', async () => {
+          let resultado = 'Copiado'
+          try {
+            await navigator.clipboard.writeText(botao.dataset.copiar ?? '')
+          } catch {
+            resultado = 'Não copiou'
+          }
+          botao.textContent = resultado
+          if (aviso) aviso.textContent = resultado
+          clearTimeout(volta)
+          volta = setTimeout(() => {
+            botao.textContent = 'Copiar'
+            if (aviso) aviso.textContent = ''
+          }, 2000)
+        })
+      }
+
+      // os links dos exemplos apontam para páginas que não existem aqui
+      document.addEventListener('click', (evento) => {
+        if (evento.target instanceof Element && evento.target.closest('[data-previa] a')) {
+          evento.preventDefault()
+        }
+      })
+    </script>
+  </body>
+</html>

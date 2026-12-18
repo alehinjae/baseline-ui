@@ -1,0 +1,20 @@
+---
+import { componentes, endereco } from '../lib/dados'
+
+interface Props {
+  atual: string
+}
+const { atual } = Astro.props
+---
+
+<ul class="lista-nav">
+  {
+    componentes.map(({ nome }) => (
+      <li>
+        <a href={endereco(nome)} aria-current={nome === atual ? 'page' : undefined}>
+          {nome}
+        </a>
+      </li>
+    ))
+  }
+</ul>
