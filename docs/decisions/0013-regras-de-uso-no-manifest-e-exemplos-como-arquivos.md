@@ -1,6 +1,6 @@
 # 0013 — Regras de uso no manifest, exemplos como arquivos de código
 
-Status: proposto | Data: 2026-12-18
+Status: aceito | Data: 2026-12-18
 
 ## Contexto
 

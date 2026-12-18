@@ -3,9 +3,10 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Como o pacote é instalado via `github:alehinjae/baseline-ui` (sem registro
 npm), a "versão" aqui é a de `package.json`/`baseline.manifest.json` — para
-fixar uma exata, use `npm install github:alehinjae/baseline-ui#<sha>`.
+fixar uma exata, use a tag (`npm install github:alehinjae/baseline-ui#v0.10.0`)
+ou, nas versões sem tag, o commit (`#<sha>`).
 
-## [Não lançado]
+## [0.10.0] — 2026-12-18
 
 ### Adicionado
 
@@ -46,6 +47,8 @@ fixar uma exata, use `npm install github:alehinjae/baseline-ui#<sha>`.
   produto, ele passava dos 420px e saía da tela no celular.
 - `Spinner` dentro de `Button` segue a cor do texto: no `solid`, a parte
   que gira sumia.
+- O build falha se `package.json` e `baseline.manifest.json` tiverem
+  versões diferentes.
 - O teste de foco do Dialog, que falhava de vez em quando, espera o quadro
   em que o Base UI move o foco.
 

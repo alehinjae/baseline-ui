@@ -1,6 +1,6 @@
 # 0015 — Servidor MCP embutido no pacote, num arquivo só
 
-Status: proposto | Data: 2026-12-18 | Substitui: ADR 0012
+Status: aceito | Data: 2026-12-18 | Substitui: ADR 0012
 
 ## Contexto
 

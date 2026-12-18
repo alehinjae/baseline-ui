@@ -1,6 +1,6 @@
 # 0014 — ButtonLink é um componente separado do Button
 
-Status: proposto | Data: 2026-12-18
+Status: aceito | Data: 2026-12-18
 
 ## Contexto
 

@@ -1,10 +1,11 @@
 // Valida que baseline.manifest.json não divergiu do código — roda no build.
 // Um manifest desatualizado é pior que nenhum: a ponte com o Figma geraria
-// componentes que não existem mais ou perderia tokens novos. Quatro checagens:
+// componentes que não existem mais ou perderia tokens novos. Cinco checagens:
 // 1. todo componente do manifest é exportado em src/index.ts (e vice-versa);
 // 2. todo token referenciado existe em tokens/ (primitivo ou semântico);
 // 3. toda cssClass declarada aparece no CSS do componente;
-// 4. todo componente tem regras de uso, e os exemplos citados existem (ADR 0013).
+// 4. todo componente tem regras de uso, e os exemplos citados existem (ADR 0013);
+// 5. a versão é a mesma do package.json.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -117,6 +118,11 @@ for (const { name, instead } of manifest.notAvailable ?? []) {
   if (manifest.components[name]) errors.push(`'${name}' está em notAvailable, mas existe`)
   if (!isText(instead)) errors.push(`'${name}' em notAvailable não diz o que usar`)
 }
+
+// 5 — a versão vive em dois arquivos editados à mão
+const { version } = JSON.parse(read('package.json'))
+if (manifest.version !== version)
+  errors.push(`versão ${manifest.version} no manifest, mas ${version} no package.json`)
 
 if (errors.length) {
   console.error('baseline.manifest.json divergiu do código:')

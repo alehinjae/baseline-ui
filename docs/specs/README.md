@@ -36,7 +36,7 @@ Template em [`_template/`](./_template/).
 | [0003](./0003-generated-documentation/spec.md)           | generated-documentation           | done   | Docs geradas do manifest, `AGENTS.md`, `llms.txt`, `CONTRIBUTING.md`            |
 | [0004](./0004-token-and-type-contract-hygiene/spec.md)   | token-and-type-contract-hygiene   | done   | Tipos `*Props` nomeados, union types, limpeza de tokens hardcoded               |
 | [0005](./0005-baseline-ui-mcp/spec.md)                   | baseline-ui-mcp                   | done   | Servidor MCP expondo manifest + tokens + garantias                              |
-| [0006](./0006-usage-rules-and-examples/spec.md)          | usage-rules-and-examples          | active | Regras de uso e exemplos testados no manifest, nas docs e no MCP                |
+| [0006](./0006-usage-rules-and-examples/spec.md)          | usage-rules-and-examples          | done   | Regras de uso e exemplos testados no manifest, nas docs e no MCP                |
 | [0007](./0007-mcp-in-the-package/spec.md)                | mcp-in-the-package                | active | Servidor MCP e guias para IA dentro do pacote instalado                         |
 
 Ordem de execução: 0001 → 0002 → 0003 → 0004 → 0005 → 0006 → 0007 — cada `spec.md`

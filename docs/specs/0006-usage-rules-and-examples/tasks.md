@@ -9,4 +9,4 @@
 - [x] `src/examples.test.tsx`
 - [x] ADR 0013, `AGENTS.md`, `CONTRIBUTING.md`, `llms.txt`, `CHANGELOG.md`
 - [x] Corrigir os cinco achados, com testes; `ButtonLink` (ADR 0014)
-- [ ] Commit(s), push, PR, CI verde real, merge
+- [x] Commit(s), push, PR, CI verde real, merge
