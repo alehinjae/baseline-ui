@@ -1,26 +1,17 @@
 import { AxeBuilder } from '@axe-core/playwright'
-import { expect, test, type Page } from '@playwright/test'
-import { readFileSync } from 'node:fs'
+import { expect, test } from '@playwright/test'
+import { ativarExemplos, manifest, nomes } from './apoio'
 
-const manifest = JSON.parse(
-  readFileSync(new URL('../../baseline.manifest.json', import.meta.url), 'utf8'),
-) as { components: Record<string, { usage: { examples: unknown[] } }> }
-
-const nomes = Object.keys(manifest.components)
 const paginas = [
   '/',
+  '/fundamentos/',
+  '/ia/',
+  '/qualidade/',
+  '/novidades/',
   '/visao/',
   '/404.html',
   ...nomes.map((nome) => `/componentes/${nome.toLowerCase()}/`),
 ]
-
-/** Exemplos só ganham vida quando aparecem: percorre a página até o fim. */
-async function ativarExemplos(page: Page) {
-  for (const ilha of await page.locator('astro-island').all()) {
-    await ilha.locator('> *').first().scrollIntoViewIfNeeded()
-    await expect(ilha).not.toHaveAttribute('ssr')
-  }
-}
 
 for (const rota of paginas) {
   for (const tema of ['light', 'dark'] as const) {
@@ -34,7 +25,9 @@ for (const rota of paginas) {
       await page.emulateMedia({ colorScheme: tema, reducedMotion: 'reduce' })
       await page.goto(rota)
       await ativarExemplos(page)
-      for (const resumo of await page.locator('.demo-codigo summary').all()) await resumo.click()
+      await page.evaluate(() => {
+        for (const d of document.querySelectorAll('details')) d.open = true
+      })
 
       for (const largura of [1280, 375]) {
         await page.setViewportSize({ width: largura, height: 800 })
@@ -117,4 +110,18 @@ test('link de exemplo não tira a pessoa do site', async ({ page }) => {
   await page.goto('/componentes/buttonlink/')
   await page.getByRole('link', { name: 'Ver planos' }).click()
   await expect(page).toHaveURL(/\/componentes\/buttonlink\/$/)
+})
+
+test('o site ensina a instalar e conectar a versão atual', async ({ page }) => {
+  await page.goto('/ia/')
+  await expect(page.getByText(`baseline-ui#v${manifest.version}`)).toBeVisible()
+  await expect(page.getByText('node_modules/baseline-ui/dist/mcp.js')).toBeVisible()
+  for (const tool of ['list_components', 'get_component', 'get_tokens', 'get_guarantees']) {
+    await expect(page.locator('dt').filter({ hasText: tool })).toHaveCount(1)
+  }
+})
+
+test('novidades abre na versão atual', async ({ page }) => {
+  await page.goto('/novidades/')
+  await expect(page.locator('details[open] h2')).toHaveText(manifest.version)
 })

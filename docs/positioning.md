@@ -26,28 +26,26 @@ assumido — ver `docs/decisions/0009-*.md` e a spec 0001):
 
 ## As garantias, e onde cada uma é verificada de verdade
 
-| Garantia                                                              | Onde é verificada                                                                              | Falha o build?                                                                                                    |
-| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Contraste WCAG AA (texto e não-textual)                               | `scripts/check-contrast.mjs`                                                                   | Sim — `npm run build`                                                                                             |
-| Estrutura do componente (props/variantes/tokens batem com o manifest) | `scripts/check-manifest.mjs`                                                                   | Sim — `npm run build`                                                                                             |
-| Acessibilidade estrutural (nome acessível, ARIA, foco)                | `jest-axe` na suíte de testes                                                                  | Sim — `npm run test`                                                                                              |
-| Área de toque ≥ 44×44 (AAA/Apple HIG)                                 | Medida ao vivo, registrada na [ADR 0010](./decisions/0010-switch-44x44-via-pseudo-elemento.md) | Verificação manual até hoje — não há gate automatizado de layout real (jsdom não calcula `getBoundingClientRect`) |
-| `prefers-reduced-motion` tratado em todo componente                   | `src/reduced-motion.test.ts` (estrutural — confirma que a regra existe e está correta)         | Sim — `npm run test`                                                                                              |
-| Lint, formatação, tipos                                               | ESLint, Prettier, `tsc`                                                                        | Sim — CI (`.github/workflows/ci.yml`)                                                                             |
+| Garantia                                                                      | Onde é verificada                                                                                                   | Falha o build?                        |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| Contraste WCAG AA (texto e não-textual)                                       | `scripts/check-contrast.mjs`                                                                                        | Sim — `npm run build`                 |
+| Manifest completo (nomes, classes, tokens citados, regras e exemplos existem) | `scripts/check-manifest.mjs`                                                                                        | Sim — `npm run build`                 |
+| Acessibilidade estrutural (nome acessível, ARIA, foco)                        | `jest-axe` na suíte de testes                                                                                       | Sim — `npm run test`                  |
+| Área de toque ≥ 44×44 do Switch (AAA/Apple HIG)                               | `site/tests/garantias.e2e.ts`, em navegador real ([ADR 0010](./decisions/0010-switch-44x44-via-pseudo-elemento.md)) | Sim — CI                              |
+| `prefers-reduced-motion` tratado em todo componente                           | `src/reduced-motion.test.ts` (a regra existe) e `site/tests/garantias.e2e.ts` (o navegador obedece)                 | Sim — `npm run test` e CI             |
+| Foco visível pelo teclado nos exemplos                                        | `site/tests/garantias.e2e.ts`, em navegador real                                                                    | Sim — CI                              |
+| Lint, formatação, tipos                                                       | ESLint, Prettier, `tsc`                                                                                             | Sim — CI (`.github/workflows/ci.yml`) |
 
 ## O que ainda não está 100% automatizado, com honestidade
 
-- **Área de toque** não tem um gate automatizado que rode em todo build
-  — hoje é medição manual, documentada em ADR quando muda. Rodar layout
-  real (não jsdom) exigiria um navegador de verdade no CI (Playwright ou
-  similar) — avaliado, não adotado ainda (ver spec 0001, não-objetivo
-  de E2E).
-- **`prefers-reduced-motion`** tem teste estrutural (a regra existe e
-  está correta), não comportamental (não confirma que o navegador de
-  fato respeita a regra em runtime) — essa parte já foi verificada
-  manualmente uma vez (ADR 0008), não é re-verificada a cada build.
+- **Área de toque** só tem mínimo verificado no Switch; os outros
+  controles não têm garantia própria.
+- **Props e variantes do manifest** não são comparadas com o código
+  automaticamente.
+- **Navegadores**: os testes rodam só no Chromium. Safari, Firefox e
+  leitor de tela dependem de uma pessoa.
 
-Essas duas ressalvas ficam registradas de propósito — a promessa da
+Essas ressalvas ficam registradas de propósito — a promessa da
 frase de pitch é sobre **ter um contrato verificável**, não sobre nunca
 ter limitação nenhuma. Uma alegação sem ressalva, aqui, seria a mesma
 falha que os concorrentes pesquisados cometem.

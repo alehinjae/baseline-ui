@@ -3,15 +3,20 @@ import { Button } from 'baseline-ui'
 import { versao } from '../lib/dados'
 import '../../../src/styles.css'
 import '../site.css'
+import '../paginas.css'
 
 interface Props {
   titulo?: string
   descricao: string
-  secao?: 'componentes' | 'visao'
+  secao?: 'componentes' | 'fundamentos' | 'ia' | 'qualidade' | 'novidades' | 'visao'
 }
 const { titulo, descricao, secao } = Astro.props
 const menu = [
   { id: 'componentes', href: '/', texto: 'Componentes' },
+  { id: 'fundamentos', href: '/fundamentos/', texto: 'Fundamentos' },
+  { id: 'ia', href: '/ia/', texto: 'IA' },
+  { id: 'qualidade', href: '/qualidade/', texto: 'Qualidade' },
+  { id: 'novidades', href: '/novidades/', texto: 'Novidades' },
   { id: 'visao', href: '/visao/', texto: 'Visão' },
 ]
 ---
@@ -46,7 +51,7 @@ const menu = [
           ))
         }
       </nav>
-      <Button variant="ghost" size="sm" data-tema hidden><span class="tema-prefixo">Tema</span><span data-tema-modo>escuro</span></Button>
+      <Button variant="ghost" size="sm" data-tema hidden><span>Tema</span><span data-tema-modo>escuro</span></Button>
     </header>
 
     <main id="conteudo" tabindex="-1"><slot /></main>

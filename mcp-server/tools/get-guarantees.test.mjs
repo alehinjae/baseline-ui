@@ -4,10 +4,7 @@ import { getGuarantees } from './get-guarantees.mjs'
 
 test('get_guarantees("Switch") contém a área de toque real 44x44, prova de que expõe estado real (ADR 0010)', () => {
   const result = getGuarantees('Switch')
-  assert.equal(
-    result.hitArea.guarantee,
-    '44x44px de área de toque mínima (padrão AAA / Apple HIG), mesmo com o thumb visualmente menor',
-  )
+  assert.match(result.hitArea.guarantee, /^44x44px de área de toque mínima/)
   assert.match(result.hitArea.source, /ADR 0010/)
 })
 

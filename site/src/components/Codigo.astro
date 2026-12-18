@@ -1,0 +1,26 @@
+---
+import { Button } from 'baseline-ui'
+import { Code } from 'astro:components'
+
+interface Props {
+  codigo: string
+  linguagem: 'bash' | 'json' | 'md'
+  /** completa o nome do botão para quem não vê a tela: “Copiar o comando” */
+  oQue: string
+}
+const { codigo, linguagem, oQue } = Astro.props
+---
+
+<div class="codigo">
+  <Code
+    code={codigo}
+    lang={linguagem}
+    themes={{ light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' }}
+    defaultColor={false}
+  />
+  <div class="demo-copiar">
+    <Button variant="ghost" size="sm" data-copiar={codigo} aria-label={`Copiar ${oQue}`}
+      >Copiar</Button
+    >
+  </div>
+</div>

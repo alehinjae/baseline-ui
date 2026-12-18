@@ -15,3 +15,9 @@
 2026-12-18 01:12 [Claude Code] início — spec 0008 aprovada: construir a entrega 1 do site (Visão e Componentes)
 2026-12-18 01:25 [Claude Code] fim — entrega 1 da spec 0008 pronta em site/: Visão, tela geral e uma página por componente, com 42 testes em navegador real e job no CI. Sem commit e sem publicação; aguarda aprovação do visual.
 2026-12-18 01:34 [Claude Code] visual da entrega 1 do site aprovado; PR aberto. Próximo: publicar fechado em baseline.injae.me.
+2026-12-18 01:48 [Claude Code] fim — PR #9 na main com o site e a configuração da Cloudflare. Regra de acesso de baseline.injae.me criada, só para o dono. Não publicado: a chave local não tem permissão; falta o dono ligar o repositório no painel da Cloudflare.
+2026-12-18 01:56 [Claude Code] fim — site publicado em baseline.injae.me, fechado pelo Cloudflare Access (sem login, todo endereço redireciona; workers.dev e prévias desligados). Workers Builds ligado à main. Próximo: entrega 3 da spec 0008.
+2026-12-18 02:15 [Claude Code] acesso ao site: incluído o segundo e-mail do dono na regra do Cloudflare Access, a pedido.
+2026-12-18 02:20 [Claude Code] início — entrega 3 do site: Fundamentos, Usar com IA, Qualidade e Novidades
+2026-12-18 02:34 [Claude Code] fim — entrega 3 do site construída na branch site-foundations, sem commit: Fundamentos, IA, Qualidade e Novidades, mais testes de foco, movimento e área de toque em navegador real. Aguarda aprovação do visual.
+2026-12-18 02:51 [Claude Code] início — visual da entrega 3 aprovado; commit, PR e publicação no site fechado
