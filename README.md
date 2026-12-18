@@ -83,7 +83,7 @@ npm install github:alehinjae/baseline-ui
 
 O npm clona o repositório e roda o script `prepare` (build) automaticamente
 — o pacote chega compilado sem passo manual. Para fixar uma
-versão: `npm install github:alehinjae/baseline-ui#v0.10.0`.
+versão: `npm install github:alehinjae/baseline-ui#v0.11.0`.
 
 No layout raiz da aplicação, uma única vez:
 
