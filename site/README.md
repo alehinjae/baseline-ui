@@ -18,4 +18,7 @@ longo. Essas páginas existem só no desenvolvimento e nos testes (ADR 0017).
 A cada mudança na `main`, a Cloudflare gera e publica o site em
 `baseline.injae.me`. O acesso é fechado por uma regra do Cloudflare Access.
 
+O botão **Marca**, no topo, troca para a marca fictícia de
+`examples/theme/`. Os testes passam pelas duas.
+
 As decisões estão no [ADR 0016](../docs/decisions/0016-site-neste-repositorio-com-astro.md).

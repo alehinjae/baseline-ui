@@ -5,7 +5,7 @@
 .pagina-topo {
   padding-block-start: var(--bl-space-7);
 }
-.pagina > section {
+:is(.pagina, [data-so-marca]) > section {
   margin-block-start: var(--s-respiro);
 }
 .pagina > .pagina-topo + * {

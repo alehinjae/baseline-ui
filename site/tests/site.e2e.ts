@@ -13,16 +13,23 @@ const paginas = [
   ...nomes.map((nome) => `/componentes/${nome.toLowerCase()}/`),
 ]
 
+const aparencias = [
+  { tema: 'light', marca: null },
+  { tema: 'dark', marca: null },
+  { tema: 'light', marca: 'feira' },
+  { tema: 'dark', marca: 'feira' },
+] as const
+
 for (const rota of paginas) {
-  for (const tema of ['light', 'dark'] as const) {
-    test(`${rota} em ${tema}: sem erros, sem violação do axe, sem rolagem lateral`, async ({
-      page,
-    }) => {
+  for (const { tema, marca } of aparencias) {
+    const onde = `${rota} em ${tema}${marca ? ` na marca ${marca}` : ''}`
+    test(`${onde}: sem erros, sem violação do axe, sem rolagem lateral`, async ({ page }) => {
       const erros: string[] = []
       page.on('pageerror', (erro) => erros.push(erro.message))
       page.on('console', (msg) => msg.type() === 'error' && erros.push(msg.text()))
 
       await page.emulateMedia({ colorScheme: tema, reducedMotion: 'reduce' })
+      if (marca) await page.addInitScript((m) => localStorage.setItem('marca', m), marca)
       await page.goto(rota)
       await ativarExemplos(page)
       await page.evaluate(() => {
@@ -94,6 +101,34 @@ test('o tema escolhido continua valendo na próxima página', async ({ page }) =
   await page.goto('/visao/')
   await expect(page.locator('html')).toHaveAttribute('data-bl-theme', 'dark')
   await expect(page.getByRole('button', { name: 'Tema claro' })).toBeVisible()
+})
+
+test('trocar a marca muda todas as peças e continua valendo na próxima página', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.goto('/componentes/button/')
+  const botao = page.locator('.demo-previa .bl-button[data-bl-variant="solid"]').first()
+  const aparencia = () =>
+    botao.evaluate((el) => {
+      const { backgroundColor, borderRadius, fontFamily, height } = getComputedStyle(el)
+      return { backgroundColor, borderRadius, fontFamily, height }
+    })
+  const antes = await aparencia()
+
+  await page.getByRole('button', { name: 'Marca Feira' }).click()
+  await expect.poll(async () => (await aparencia()).backgroundColor).toBe('rgb(20, 83, 45)')
+  const depois = await aparencia()
+  for (const chave of Object.keys(antes) as (keyof typeof antes)[]) {
+    expect(depois[chave], `${chave} não mudou com a marca`).not.toBe(antes[chave])
+  }
+
+  await page.goto('/fundamentos/')
+  await expect(page.locator('html')).toHaveAttribute('data-bl-brand', 'feira')
+  await expect(page.locator('[data-so-marca="feira"]')).toBeVisible()
+  await expect(page.locator('[data-so-marca="padrao"]')).toBeHidden()
+  await page.getByRole('button', { name: 'Ver na marca Padrão' }).click()
+  await expect(page.locator('[data-so-marca="padrao"]')).toBeVisible()
 })
 
 test('copiar leva o código do exemplo para a área de transferência', async ({ page, context }) => {

@@ -2,6 +2,7 @@
 // Um componente por página, só com conteúdo difícil. Existe no
 // desenvolvimento e nos testes; nunca vai para o site publicado.
 import '../../../src/styles.css'
+import { cssDaFeira } from '../../src/lib/marcas'
 import Caso, { nomes } from './Caso'
 
 export const getStaticPaths = () =>
@@ -16,6 +17,7 @@ const { nome } = Astro.props
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{`Caso difícil: ${nome}`}</title>
+    <style is:inline set:html={cssDaFeira}></style>
     <style>
       body {
         margin: 0;

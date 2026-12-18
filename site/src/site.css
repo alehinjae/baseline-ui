@@ -15,78 +15,86 @@
   color-scheme: dark;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+@layer site {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0 auto;
+    max-width: 76rem;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding-inline: var(--s-margem);
+    background: var(--bl-color-bg);
+    color: var(--bl-color-text);
+    font-family: var(--bl-font-sans);
+    font-size: var(--bl-font-size-lg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  html {
+    background: var(--bl-color-bg);
+  }
+
+  main {
+    flex: 1;
+    outline: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: 1.2;
+    text-wrap: balance;
+    margin: 0;
+    font-weight: var(--bl-font-weight-semibold);
+  }
+  h2 {
+    font-size: var(--bl-font-size-2xl);
+    letter-spacing: -0.015em;
+  }
+  h3 {
+    font-size: var(--bl-font-size-lg);
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: from-font;
+  }
+  :where(a, summary, pre):focus-visible {
+    outline: var(--bl-focus-ring-width) solid var(--bl-color-accent);
+    outline-offset: var(--bl-focus-ring-offset);
+    border-radius: var(--bl-radius-sm);
+  }
+
+  :where(code) {
+    font-family: var(--s-mono);
+    font-size: 0.875em;
+    overflow-wrap: anywhere;
+  }
+  :where(p, li, dd, small) > code {
+    padding: 0.1em 0.35em;
+    border-radius: var(--bl-radius-sm);
+    background: var(--bl-color-bg-subtle);
+  }
+  small {
+    font-size: var(--bl-font-size-sm);
+    color: var(--bl-color-text-muted);
+    font-weight: var(--bl-font-weight-regular);
+  }
 }
 
-body {
-  margin: 0 auto;
-  max-width: 76rem;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  padding-inline: var(--s-margem);
-  background: var(--bl-color-bg);
-  color: var(--bl-color-text);
-  font-family: var(--bl-font-sans);
-  font-size: var(--bl-font-size-lg);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-html {
-  background: var(--bl-color-bg);
-}
-
-main {
-  flex: 1;
-  outline: none;
-}
-
-h1,
-h2,
-h3,
-h4 {
-  line-height: 1.2;
-  text-wrap: balance;
-  margin: 0;
-  font-weight: var(--bl-font-weight-semibold);
-}
-h2 {
-  font-size: var(--bl-font-size-2xl);
-  letter-spacing: -0.015em;
-}
-h3 {
-  font-size: var(--bl-font-size-lg);
-}
-
-a {
-  color: inherit;
-  text-underline-offset: 0.2em;
-  text-decoration-thickness: from-font;
-}
-:where(a, summary, pre):focus-visible {
-  outline: var(--bl-focus-ring-width) solid var(--bl-color-accent);
-  outline-offset: var(--bl-focus-ring-offset);
-  border-radius: var(--bl-radius-sm);
-}
-
-:where(code) {
-  font-family: var(--s-mono);
-  font-size: 0.875em;
-  overflow-wrap: anywhere;
-}
-:where(p, li, dd, small) > code {
-  padding: 0.1em 0.35em;
-  border-radius: var(--bl-radius-sm);
-  background: var(--bl-color-bg-subtle);
-}
-small {
-  font-size: var(--bl-font-size-sm);
-  color: var(--bl-color-text-muted);
-  font-weight: var(--bl-font-weight-regular);
+/* Fundamentos: só os valores da marca escolhida */
+:root[data-bl-brand='feira'] [data-so-marca='padrao'],
+:root:not([data-bl-brand='feira']) [data-so-marca='feira'] {
+  display: none;
 }
 
 .so-leitor {
@@ -143,9 +151,11 @@ small {
 .topo nav a[aria-current] {
   font-weight: var(--bl-font-weight-medium);
 }
-.topo .bl-button {
+.topo-aparencia {
+  display: flex;
   margin-inline: auto calc(var(--bl-space-3) * -1);
-  min-height: 2.25rem;
+}
+.topo .bl-button {
   gap: 0.3em;
 }
 .rodape {
@@ -272,9 +282,11 @@ small {
   min-width: 0;
   max-width: 48rem;
 }
-:is(.ficha, .pagina) h1 {
-  font-size: var(--s-titulo-pagina);
-  letter-spacing: -0.025em;
+@layer site {
+  :is(.ficha, .pagina) h1 {
+    font-size: var(--s-titulo-pagina);
+    letter-spacing: -0.025em;
+  }
 }
 .resumo {
   margin: var(--bl-space-3) 0 0;
@@ -313,6 +325,10 @@ small {
   position: relative;
   border-block-start: 1px solid var(--bl-color-border);
   background: var(--bl-color-bg-subtle);
+}
+/* as cores do código não são tokens: precisam do fundo mais claro da marca */
+:root[data-bl-brand] :is(.demo-codigo, .codigo) {
+  background: var(--bl-color-bg);
 }
 .demo-codigo summary,
 .lateral-celular summary {

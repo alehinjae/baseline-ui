@@ -27,6 +27,8 @@ jobs:
 
       - run: npm run test:mcp
 
+      - run: npm run test:scripts
+
       # o pacote instalado funciona: guias sem link quebrado e MCP no ar
       - run: npm run check-package
 
