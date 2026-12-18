@@ -208,7 +208,8 @@
   padding: 0;
   list-style: none;
 }
-.galeria li {
+/* só o que é do site: as peças mostradas têm h3 e p próprios */
+.galeria > li {
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -222,16 +223,16 @@
   border: 1px solid var(--bl-color-border);
   border-radius: var(--bl-radius-lg);
 }
-.galeria h3 {
+.galeria > li > h3 {
   margin-block-start: var(--bl-space-4);
 }
-.galeria h3 a {
+.galeria > li > h3 a {
   text-decoration-color: var(--bl-color-border-strong);
 }
-.galeria h3 a:hover {
+.galeria > li > h3 a:hover {
   text-decoration-color: currentColor;
 }
-.galeria p {
+.galeria > li > p {
   margin: var(--bl-space-1) 0 0;
 }
 .galeria > li > p {
