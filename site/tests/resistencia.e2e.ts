@@ -33,7 +33,8 @@ const medirSobras = (page: Page) =>
 
     const rola = (el: Element) => /auto|scroll/.test(getComputedStyle(el).overflowX)
     const conferir = (caixa: DOMRect, inicio: Element | null, quem: string) => {
-      if (caixa.width === 0) return
+      // 1px: conteúdo só para leitor de tela, recortado
+      if (caixa.width <= 1) return
       for (let el = inicio; el; el = el.parentElement) {
         if (el.matches('[class*="bl-"]')) {
           const e = getComputedStyle(el)
@@ -80,12 +81,12 @@ const aparencia = (controle: Locator) =>
       .join('|'),
   )
 
-// [aria-label="Dismiss"]: saída de 1px que o Base UI põe nas listas para leitores
-// de tela; ninguém aponta para ela
+// de fora, o que ninguém aponta: a saída de 1px que o Base UI põe nas listas para
+// leitores de tela, e o atalho que só aparece com o foco do teclado
 const controles = (page: Page) =>
   page.locator(
     ':is(.bl-button, .bl-tabs-tab:not([data-active]), .bl-accordion-trigger, .bl-switch, ' +
-      '[data-bl-interactive], .bl-checkbox, button, a[href], [role="button"]:not([aria-label="Dismiss"])):visible',
+      '[data-bl-interactive], .bl-checkbox, button, a[href]:not(.bl-app-shell-skip), [role="button"]:not([aria-label="Dismiss"])):visible',
   )
 
 test.describe('no celular', () => {
@@ -141,7 +142,7 @@ test.describe('no celular', () => {
         const alvos = page.locator(
           ':is(.bl-button, .bl-tabs-tab, .bl-accordion-trigger, .bl-switch, .bl-field-control, ' +
             '.bl-checkbox, .bl-toggle-group-item, .bl-select-trigger, .bl-combobox-control, ' +
-            '.bl-number-field-control, .bl-number-field-step, [role="option"]):visible',
+            '.bl-number-field-control, .bl-number-field-step, .bl-chip, .bl-drawer-close, [role="option"]):visible',
         )
         for (const alvo of await alvos.all()) {
           const { width, height } = (await alvo.boundingBox()) ?? { width: 0, height: 0 }

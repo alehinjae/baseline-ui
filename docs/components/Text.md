@@ -83,8 +83,7 @@ Arquivo: [`examples/Text/hierarquia.tsx`](../../examples/Text/hierarquia.tsx)
 
 | Token                  | Origem                                              |
 | ---------------------- | --------------------------------------------------- |
-| `color.text`           | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `color.text-muted`     | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `font.heading`         | `tokens/primitives.json`                            |
 | `font.sans`            | `tokens/primitives.json`                            |
 | `font-size.xs`         | `tokens/primitives.json`                            |
 | `font-size.md`         | `tokens/primitives.json`                            |
@@ -94,3 +93,5 @@ Arquivo: [`examples/Text/hierarquia.tsx`](../../examples/Text/hierarquia.tsx)
 | `font-weight.medium`   | `tokens/primitives.json`                            |
 | `font-weight.semibold` | `tokens/primitives.json`                            |
 | `font-weight.bold`     | `tokens/primitives.json`                            |
+| `color.text`           | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.text-muted`     | `tokens/semantic.light.json (e semantic.dark.json)` |

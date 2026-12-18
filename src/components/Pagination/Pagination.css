@@ -1,0 +1,13 @@
+.bl-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bl-space-3) var(--bl-space-4);
+  font-family: var(--bl-font-sans);
+}
+.bl-pagination-status {
+  font-size: var(--bl-font-size-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--bl-color-text-muted);
+}

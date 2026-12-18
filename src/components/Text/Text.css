@@ -4,6 +4,14 @@
   color: var(--bl-color-text);
 }
 
+.bl-text:is(
+  [data-bl-variant='h1'],
+  [data-bl-variant='h2'],
+  [data-bl-variant='h3'],
+  [data-bl-variant='h4']
+) {
+  font-family: var(--bl-font-heading);
+}
 .bl-text[data-bl-variant='h1'] {
   font-size: var(--bl-font-size-2xl);
   font-weight: var(--bl-font-weight-bold);

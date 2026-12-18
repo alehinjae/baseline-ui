@@ -76,6 +76,12 @@ export function compileTheme(theme, core, { attribute = false } = {}) {
 
   const base = flatten(core.primitives)
   const basePaths = new Map(base.map((t) => [t.path, t]))
+  // quem só troca a letra do texto espera que os títulos acompanhem
+  const font = theme.primitives?.font
+  if (font?.sans && !font.heading) {
+    const primitives = { ...theme.primitives, font: { ...font, heading: font.sans } }
+    theme = { ...theme, primitives }
+  }
   // o $type vem do baseline-ui; nas cores novas, do grupo color
   const brand = flatten(theme.primitives ?? {}).map((t) => ({
     ...t,

@@ -1,0 +1,24 @@
+---
+import { enderecoDaTela, type Componente, type Exemplo as Dados } from '../lib/dados'
+import Exemplo from './Exemplo'
+
+interface Props {
+  componente: Pick<Componente, 'page'>
+  exemplo: Dados
+}
+const { componente, exemplo } = Astro.props
+---
+
+{/* uma página não pode ter dois <main>: a moldura inteira vai num quadro */}
+{
+  componente.page ? (
+    <iframe
+      class="previa-tela"
+      src={enderecoDaTela(exemplo.file)}
+      title={exemplo.title}
+      loading="lazy"
+    />
+  ) : (
+    <Exemplo client:visible arquivo={exemplo.file} />
+  )
+}

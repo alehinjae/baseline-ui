@@ -1,23 +1,33 @@
 <!-- ARQUIVO GERADO — não edite à mão. Fonte: baseline.manifest.json. -->
 
-# Componentes (20)
+# Componentes (30)
 
 | Componente                      | Para que serve                                                                    |
 | ------------------------------- | --------------------------------------------------------------------------------- |
 | [Accordion](./Accordion.md)     | Lista de títulos que abrem e fecham o próprio conteúdo.                           |
 | [Alert](./Alert.md)             | Mensagem sobre o estado do sistema, perto de onde importa.                        |
+| [AppShell](./AppShell.md)       | Moldura da página: topo, conteúdo, rodapé e o atalho para pular ao conteúdo.      |
 | [Badge](./Badge.md)             | Etiqueta curta que classifica um item.                                            |
 | [Button](./Button.md)           | Dispara uma ação na própria tela: salvar, enviar, abrir um diálogo.               |
 | [ButtonLink](./ButtonLink.md)   | Leva a outra página ou endereço, com a aparência de um botão.                     |
 | [Card](./Card.md)               | Superfície que agrupa informações de um mesmo item.                               |
 | [Checkbox](./Checkbox.md)       | Marca ou desmarca um item, sozinho ou numa lista.                                 |
+| [Chip](./Chip.md)               | Uma escolha que está valendo e pode ser removida com um toque.                    |
 | [Combobox](./Combobox.md)       | Campo de texto que sugere opções enquanto a pessoa digita.                        |
 | [Dialog](./Dialog.md)           | Interrompe a tela para uma decisão ou tarefa curta, com o foco preso dentro dele. |
+| [Drawer](./Drawer.md)           | Painel preso à borda da tela, para ajustar algo sem sair da página.               |
+| [EmptyState](./EmptyState.md)   | Explica por que não há nada na tela e o que fazer.                                |
 | [Field](./Field.md)             | Campo de texto com rótulo, ajuda e erro ligados entre si.                         |
 | [Grid](./Grid.md)               | Distribui itens em colunas de mesma largura.                                      |
 | [NumberField](./NumberField.md) | Campo para quantidade ou valor, com limites e formato do idioma.                  |
+| [PageHeader](./PageHeader.md)   | Título da página, com resumo e ações que valem para ela toda.                     |
+| [Pagination](./Pagination.md)   | Passa de uma página de resultados para a outra.                                   |
+| [PanelLayout](./PanelLayout.md) | Um painel estreito ao lado do conteúdo, que se adapta ao espaço.                  |
+| [Popover](./Popover.md)         | Balão com uma explicação ou detalhe, preso a quem o abriu.                        |
 | [Progress](./Progress.md)       | Mostra quanto de uma tarefa já foi feito.                                         |
+| [Section](./Section.md)         | Trecho da página com título próprio e espaço até o próximo.                       |
 | [Select](./Select.md)           | Escolhe uma opção numa lista que abre ao toque.                                   |
+| [Skeleton](./Skeleton.md)       | Guarda o lugar do conteúdo enquanto ele carrega.                                  |
 | [Spinner](./Spinner.md)         | Indica espera sem previsão de término.                                            |
 | [Stack](./Stack.md)             | Empilha elementos em coluna ou linha, com espaço igual entre eles.                |
 | [Switch](./Switch.md)           | Liga ou desliga uma configuração, com efeito imediato.                            |
@@ -40,14 +50,15 @@ Nomes comuns em outras bibliotecas que o baseline-ui **não** exporta.
 | `SegmentedControl` | Use ToggleGroup com `attached`.                                                    |
 | `Dropdown`         | Para escolher um valor, use Select.                                                |
 | `AlertDialog`      | Use Dialog com `disablePointerDismissal`.                                          |
+| `Sheet`            | Use Drawer.                                                                        |
+| `Sidebar`          | Use PanelLayout.                                                                   |
 | `Link`             | Use `<a>`. Para dar cara de botão, use ButtonLink.                                 |
 | `IconButton`       | Use Button com `aria-label`.                                                       |
 | `Heading`          | Use Text com `variant="h1"` a `h4`.                                                |
 | `Box`              | Use Stack, Grid ou Card.                                                           |
-| `Tag`              | Use Badge.                                                                         |
+| `Tag`              | Use Badge para informar, ou Chip para algo que se remove.                          |
 | `Radio`            | Ainda não existe. Para poucas opções, use ToggleGroup; para mais, Select.          |
 | `Menu`             | Ainda não existe. Use o componente do seu produto, vestido com os tokens `--bl-*`. |
-| `Tooltip`          | Ainda não existe. Use o componente do seu produto, vestido com os tokens `--bl-*`. |
-| `Popover`          | Ainda não existe. Use o componente do seu produto, vestido com os tokens `--bl-*`. |
+| `Tooltip`          | Use Popover com `openOnHover`: também abre com o toque.                            |
 | `Toast`            | Ainda não existe. Para mensagens na própria tela, use Alert.                       |
 | `Table`            | Ainda não existe. Use `<table>` com os tokens `--bl-*`.                            |

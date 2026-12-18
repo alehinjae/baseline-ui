@@ -1,0 +1,35 @@
+.bl-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bl-space-4);
+  font-family: var(--bl-font-sans);
+  color: var(--bl-color-text);
+}
+/* entre seções, o dobro do espaço de dentro: é ele que separa os assuntos */
+.bl-section + .bl-section {
+  margin-block-start: var(--bl-space-6);
+}
+
+.bl-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bl-space-2) var(--bl-space-4);
+}
+.bl-section-text {
+  min-width: 0;
+  max-width: 100%;
+}
+.bl-section-title {
+  margin: 0;
+  font-family: var(--bl-font-heading);
+  font-size: var(--bl-font-size-lg);
+  font-weight: var(--bl-font-weight-semibold);
+  line-height: var(--bl-line-height-compact);
+}
+.bl-section-description {
+  font-size: var(--bl-font-size-md);
+  line-height: var(--bl-line-height-normal);
+  color: var(--bl-color-text-muted);
+}

@@ -1,0 +1,46 @@
+/* reage à largura que recebeu, e não à da tela: funciona igual na página
+   inteira e dentro de um quadro menor (ADR 0022) */
+.bl-panel-layout {
+  container-type: inline-size;
+}
+.bl-panel-layout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--bl-space-5);
+}
+.bl-panel-layout-panel,
+.bl-panel-layout-content {
+  min-width: 0;
+}
+
+@container (width < 768px) {
+  .bl-panel-layout[data-bl-split-at='md'][data-bl-narrow='hide']
+    > .bl-panel-layout-grid
+    > .bl-panel-layout-panel {
+    display: none;
+  }
+}
+@container (width < 1024px) {
+  .bl-panel-layout[data-bl-split-at='lg'][data-bl-narrow='hide']
+    > .bl-panel-layout-grid
+    > .bl-panel-layout-panel {
+    display: none;
+  }
+}
+@container (width >= 768px) {
+  .bl-panel-layout[data-bl-split-at='md'][data-bl-side='start'] > .bl-panel-layout-grid {
+    grid-template-columns: var(--bl-size-panel) minmax(0, 1fr);
+  }
+  .bl-panel-layout[data-bl-split-at='md'][data-bl-side='end'] > .bl-panel-layout-grid {
+    grid-template-columns: minmax(0, 1fr) var(--bl-size-panel);
+  }
+}
+@container (width >= 1024px) {
+  .bl-panel-layout[data-bl-split-at='lg'][data-bl-side='start'] > .bl-panel-layout-grid {
+    grid-template-columns: var(--bl-size-panel) minmax(0, 1fr);
+  }
+  .bl-panel-layout[data-bl-split-at='lg'][data-bl-side='end'] > .bl-panel-layout-grid {
+    grid-template-columns: minmax(0, 1fr) var(--bl-size-panel);
+  }
+}

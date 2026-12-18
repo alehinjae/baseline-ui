@@ -1,6 +1,6 @@
 ---
 import { ButtonLink } from 'baseline-ui'
-import Exemplo from '../components/Exemplo'
+import Previa from '../components/Previa.astro'
 import Base from '../layouts/Base.astro'
 import { componentes, endereco } from '../lib/dados'
 ---
@@ -24,11 +24,13 @@ import { componentes, endereco } from '../lib/dados'
   <h2 id="componentes" class="galeria-titulo">Componentes</h2>
   <ul class="galeria">
     {
-      componentes.map(({ nome, usage }) => (
+      componentes.map((componente) => {
+        const { nome, usage } = componente
+        return (
         <li>
           <div class="galeria-previa" data-previa>
             <div>
-              <Exemplo client:visible arquivo={usage.examples[0].file} />
+              <Previa componente={componente} exemplo={usage.examples[0]} />
             </div>
           </div>
           <h3>
@@ -36,7 +38,8 @@ import { componentes, endereco } from '../lib/dados'
           </h3>
           <p>{usage.summary}</p>
         </li>
-      ))
+        )
+      })
     }
   </ul>
 </Base>

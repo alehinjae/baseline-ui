@@ -57,6 +57,14 @@
       "instead": "Use Dialog com `disablePointerDismissal`."
     },
     {
+      "name": "Sheet",
+      "instead": "Use Drawer."
+    },
+    {
+      "name": "Sidebar",
+      "instead": "Use PanelLayout."
+    },
+    {
       "name": "Link",
       "instead": "Use `<a>`. Para dar cara de botão, use ButtonLink."
     },
@@ -74,7 +82,7 @@
     },
     {
       "name": "Tag",
-      "instead": "Use Badge."
+      "instead": "Use Badge para informar, ou Chip para algo que se remove."
     },
     {
       "name": "Radio",
@@ -86,11 +94,7 @@
     },
     {
       "name": "Tooltip",
-      "instead": "Ainda não existe. Use o componente do seu produto, vestido com os tokens `--bl-*`."
-    },
-    {
-      "name": "Popover",
-      "instead": "Ainda não existe. Use o componente do seu produto, vestido com os tokens `--bl-*`."
+      "instead": "Use Popover com `openOnHover`: também abre com o toque."
     },
     {
       "name": "Toast",
@@ -442,6 +446,7 @@
       },
       "states": ["open", "starting-style", "ending-style"],
       "tokens": [
+        "font.heading",
         "color.bg",
         "color.text",
         "color.text-muted",
@@ -460,6 +465,243 @@
         "duration.base",
         "easing.standard",
         "size.dialog"
+      ]
+    },
+    "Drawer": {
+      "kind": "compound",
+      "base": "@base-ui/react/dialog",
+      "usage": {
+        "summary": "Painel preso à borda da tela, para ajustar algo sem sair da página.",
+        "useWhen": [
+          "Filtros e opções que, no celular, não cabem ao lado do conteúdo.",
+          "Um formulário mais longo que um diálogo, ligado ao que está na tela."
+        ],
+        "avoidWhen": [
+          {
+            "when": "É uma decisão curta.",
+            "instead": "Use Dialog.",
+            "component": "Dialog"
+          },
+          {
+            "when": "Há espaço para mostrar o painel ao lado do conteúdo.",
+            "instead": "Use PanelLayout.",
+            "component": "PanelLayout"
+          },
+          {
+            "when": "É a navegação principal, e cabe na tela.",
+            "instead": "Deixe os links à vista."
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Inclua sempre `Drawer.Title`: é ele que dá nome à gaveta."
+          },
+          {
+            "level": "must",
+            "rule": "Ponha o conteúdo em `Drawer.Body`: é ele que rola, com título e ações sempre à vista."
+          },
+          {
+            "level": "should",
+            "rule": "O botão de fechar já vem pronto. Em outro idioma, passe `closeLabel`."
+          },
+          {
+            "level": "should",
+            "rule": "No botão principal, diga o resultado: “Ver 24 itens”, e não “OK”."
+          }
+        ],
+        "keyboard": [
+          {
+            "keys": "Enter ou Espaço",
+            "action": "No gatilho, abre e leva o foco para dentro."
+          },
+          {
+            "keys": "Tab e Shift+Tab",
+            "action": "Percorre os controles sem sair da gaveta."
+          },
+          {
+            "keys": "Esc",
+            "action": "Fecha e devolve o foco ao gatilho."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Filtros no celular",
+            "file": "examples/Drawer/filtros.tsx"
+          }
+        ]
+      },
+      "parts": {
+        "Root": {
+          "styled": false
+        },
+        "Trigger": {
+          "styled": false
+        },
+        "Close": {
+          "styled": false
+        },
+        "Popup": {
+          "styled": true,
+          "cssClass": "bl-drawer-popup"
+        },
+        "Title": {
+          "styled": true,
+          "cssClass": "bl-drawer-title"
+        },
+        "Body": {
+          "styled": true,
+          "cssClass": "bl-drawer-body"
+        },
+        "Actions": {
+          "styled": true,
+          "cssClass": "bl-drawer-actions"
+        }
+      },
+      "props": {
+        "side": {
+          "values": ["start", "end"],
+          "default": "end",
+          "on": "Popup",
+          "dataAttribute": "data-bl-side",
+          "guide": {
+            "start": "Navegação.",
+            "end": "Filtros, detalhes e formulários."
+          }
+        }
+      },
+      "states": ["open", "starting-style", "ending-style", "hover", "pressed", "focus-visible"],
+      "tokens": [
+        "layer.drawer",
+        "duration.base",
+        "easing.standard",
+        "size.dialog",
+        "font.sans",
+        "color.text",
+        "color.bg",
+        "shadow.popup",
+        "duration.slow",
+        "space.3",
+        "space.4",
+        "space.8",
+        "font.heading",
+        "font-size.xl",
+        "font-weight.semibold",
+        "line-height.compact",
+        "space.1",
+        "size.control-lg",
+        "radius.md",
+        "color.bg-subtle",
+        "color.border",
+        "focus-ring.width",
+        "color.accent",
+        "focus-ring.offset",
+        "space.2"
+      ]
+    },
+    "Popover": {
+      "kind": "compound",
+      "base": "@base-ui/react/popover",
+      "usage": {
+        "summary": "Balão com uma explicação ou detalhe, preso a quem o abriu.",
+        "useWhen": [
+          "Explicar um termo ou um cálculo sem ocupar a tela.",
+          "Mostrar um detalhe que nem todo mundo precisa ver."
+        ],
+        "avoidWhen": [
+          {
+            "when": "A pessoa precisa da informação para seguir.",
+            "instead": "Escreva na tela, com Text ou Alert.",
+            "component": "Alert"
+          },
+          {
+            "when": "É uma escolha numa lista.",
+            "instead": "Use Select.",
+            "component": "Select"
+          },
+          {
+            "when": "É uma tarefa com várias etapas.",
+            "instead": "Use Dialog ou Drawer.",
+            "component": "Dialog"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Dê nome ao balão, com `Popover.Title` ou `aria-label` no `Popup`."
+          },
+          {
+            "level": "must",
+            "rule": "O gatilho é um botão com texto ou `aria-label`: passe `render={<Button />}`."
+          },
+          {
+            "level": "should",
+            "rule": "Para uma explicação curta, use `openOnHover`: abre com o cursor e, no celular, com o toque. Uma dica que só aparece com o cursor não existe no celular."
+          },
+          {
+            "level": "should",
+            "rule": "Use no máximo duas frases."
+          }
+        ],
+        "keyboard": [
+          {
+            "keys": "Enter ou Espaço",
+            "action": "No gatilho, abre ou fecha o balão."
+          },
+          {
+            "keys": "Esc",
+            "action": "Fecha e devolve o foco ao gatilho."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Explicar um número",
+            "file": "examples/Popover/explicacao.tsx"
+          }
+        ]
+      },
+      "parts": {
+        "Root": {
+          "styled": false
+        },
+        "Trigger": {
+          "styled": false
+        },
+        "Close": {
+          "styled": false
+        },
+        "Popup": {
+          "styled": true,
+          "cssClass": "bl-popover-popup"
+        },
+        "Title": {
+          "styled": true,
+          "cssClass": "bl-popover-title"
+        },
+        "Description": {
+          "styled": true,
+          "cssClass": "bl-popover-description"
+        }
+      },
+      "states": ["open", "starting-style", "ending-style"],
+      "tokens": [
+        "layer.popup",
+        "size.panel",
+        "space.3",
+        "space.4",
+        "font.sans",
+        "font-size.md",
+        "line-height.normal",
+        "color.text",
+        "color.bg",
+        "color.border",
+        "radius.md",
+        "shadow.popup",
+        "duration.fast",
+        "easing.standard",
+        "space.1",
+        "font-weight.semibold",
+        "color.text-muted"
       ]
     },
     "Field": {
@@ -1715,6 +1957,7 @@
       },
       "states": [],
       "tokens": [
+        "font.heading",
         "color.text",
         "color.text-muted",
         "font.sans",
@@ -2123,6 +2366,489 @@
       },
       "states": [],
       "tokens": ["space.1", "space.2", "space.3", "space.4", "space.5", "space.6", "space.7"]
+    },
+    "Chip": {
+      "kind": "single",
+      "base": null,
+      "usage": {
+        "summary": "Uma escolha que está valendo e pode ser removida com um toque.",
+        "useWhen": ["Mostrar filtros ativos ou itens já escolhidos."],
+        "avoidWhen": [
+          {
+            "when": "O texto só informa, sem ação.",
+            "instead": "Use Badge.",
+            "component": "Badge"
+          },
+          {
+            "when": "A pessoa liga e desliga a opção no mesmo lugar.",
+            "instead": "Use ToggleGroup.",
+            "component": "ToggleGroup"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Tocar em qualquer parte remove: não ponha outra ação dentro."
+          },
+          {
+            "level": "should",
+            "rule": "Agrupe vários com `role=\"group\"` e um nome, como “Filtros ativos”."
+          },
+          {
+            "level": "should",
+            "rule": "Ajuste `removeLabel` ao caso: com “Tirar o filtro”, o leitor de tela diz “Tirar o filtro Design”."
+          }
+        ],
+        "keyboard": [
+          {
+            "keys": "Enter ou Espaço",
+            "action": "Remove."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Filtros ativos",
+            "file": "examples/Chip/filtros-ativos.tsx"
+          }
+        ]
+      },
+      "cssClass": "bl-chip",
+      "states": ["hover", "pressed", "focus-visible", "disabled"],
+      "tokens": [
+        "space.2",
+        "size.control-sm",
+        "space.1",
+        "space.3",
+        "font.sans",
+        "font-size.sm",
+        "font-weight.medium",
+        "color.text",
+        "color.bg-subtle",
+        "color.border-strong",
+        "radius.md",
+        "duration.fast",
+        "easing.standard",
+        "color.border",
+        "color.bg",
+        "focus-ring.width",
+        "color.accent",
+        "focus-ring.offset"
+      ]
+    },
+    "Skeleton": {
+      "kind": "single",
+      "base": null,
+      "usage": {
+        "summary": "Guarda o lugar do conteúdo enquanto ele carrega.",
+        "useWhen": ["O formato do que vai chegar já é conhecido."],
+        "avoidWhen": [
+          {
+            "when": "Não dá para prever o formato, ou a espera é de uma ação.",
+            "instead": "Use Spinner.",
+            "component": "Spinner"
+          },
+          {
+            "when": "Dá para medir o quanto falta.",
+            "instead": "Use Progress.",
+            "component": "Progress"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Anuncie a espera com `aria-busy` na região: o Skeleton some para leitores de tela."
+          },
+          {
+            "level": "must",
+            "rule": "Use o mesmo tamanho do conteúdo final, para nada se mover quando ele chegar."
+          },
+          {
+            "level": "should",
+            "rule": "Mostre poucos: os que cabem na tela bastam."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Cartão carregando",
+            "file": "examples/Skeleton/carregando.tsx"
+          }
+        ]
+      },
+      "cssClass": "bl-skeleton",
+      "props": {
+        "variant": {
+          "values": ["text", "block"],
+          "default": "text",
+          "dataAttribute": "data-bl-variant",
+          "guide": {
+            "text": "Uma linha de texto: acompanha o tamanho da letra em volta.",
+            "block": "Imagem ou área: ocupa a altura que receber."
+          }
+        }
+      },
+      "states": [],
+      "tokens": [
+        "color.border",
+        "radius.sm",
+        "duration.loop",
+        "easing.symmetric",
+        "size.control-lg"
+      ]
+    },
+    "Pagination": {
+      "kind": "single",
+      "base": null,
+      "usage": {
+        "summary": "Passa de uma página de resultados para a outra.",
+        "useWhen": ["A lista é longa, e a pessoa pode querer voltar ao ponto em que estava."],
+        "avoidWhen": [
+          {
+            "when": "São passos de uma tarefa.",
+            "instead": "Use botões com o nome do próximo passo.",
+            "component": "Button"
+          },
+          {
+            "when": "Cabe tudo numa página.",
+            "instead": "Mostre a lista inteira."
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Ao trocar de página, leve a pessoa ao começo da lista."
+          },
+          {
+            "level": "should",
+            "rule": "Guarde a página no endereço, para o botão de voltar funcionar."
+          },
+          {
+            "level": "should",
+            "rule": "Em outro idioma, passe `previousLabel`, `nextLabel`, `statusLabel` e `aria-label`."
+          }
+        ],
+        "keyboard": [
+          {
+            "keys": "Enter ou Espaço",
+            "action": "Vai para a página do botão. No fim da lista, o botão continua com o foco, mas não age."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Lista em páginas",
+            "file": "examples/Pagination/lista.tsx"
+          }
+        ]
+      },
+      "cssClass": "bl-pagination",
+      "states": ["focus-visible", "disabled"],
+      "tokens": ["space.3", "space.4", "font.sans", "font-size.sm", "color.text-muted"]
+    },
+    "EmptyState": {
+      "kind": "single",
+      "base": null,
+      "usage": {
+        "summary": "Explica por que não há nada na tela e o que fazer.",
+        "useWhen": [
+          "Uma busca ou um filtro não achou nada.",
+          "A lista ainda não tem o primeiro item."
+        ],
+        "avoidWhen": [
+          {
+            "when": "Algo deu errado.",
+            "instead": "Use Alert com `variant=\"danger\"`.",
+            "component": "Alert"
+          },
+          {
+            "when": "O conteúdo ainda está chegando.",
+            "instead": "Use Skeleton.",
+            "component": "Skeleton"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Diga a causa no título: “Nenhum pedido com esses filtros”, e não “Vazio”."
+          },
+          {
+            "level": "should",
+            "rule": "Ofereça um próximo passo em `action`."
+          },
+          {
+            "level": "should",
+            "rule": "Escolha `titleAs` pela ordem dos títulos da página; a aparência não muda."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Busca sem resultado",
+            "file": "examples/EmptyState/sem-resultado.tsx"
+          }
+        ]
+      },
+      "cssClass": "bl-empty-state",
+      "props": {
+        "titleAs": {
+          "values": ["h2", "h3", "h4"],
+          "default": "h2"
+        }
+      },
+      "states": [],
+      "tokens": [
+        "space.2",
+        "space.7",
+        "font.sans",
+        "color.text",
+        "font.heading",
+        "font-size.xl",
+        "font-weight.semibold",
+        "line-height.compact",
+        "font-size.md",
+        "line-height.normal",
+        "color.text-muted"
+      ]
+    },
+    "AppShell": {
+      "kind": "single",
+      "base": null,
+      "page": true,
+      "usage": {
+        "summary": "Moldura da página: topo, conteúdo, rodapé e o atalho para pular ao conteúdo.",
+        "useWhen": ["Toda página do produto: uma moldura só, com o conteúdo mudando dentro."],
+        "avoidWhen": [
+          {
+            "when": "É uma parte da página.",
+            "instead": "Use Section ou PanelLayout.",
+            "component": "Section"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Use uma por página: ela cria o `<main>`."
+          },
+          {
+            "level": "must",
+            "rule": "Ponha a navegação em `header`, dentro de um `<nav>` com nome."
+          },
+          {
+            "level": "should",
+            "rule": "Em outro idioma, passe `skipLabel`."
+          }
+        ],
+        "keyboard": [
+          {
+            "keys": "Tab",
+            "action": "Na primeira vez, mostra o atalho que pula o topo."
+          },
+          {
+            "keys": "Enter",
+            "action": "No atalho, leva o foco ao conteúdo."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Aplicativo simples",
+            "file": "examples/AppShell/aplicativo.tsx"
+          }
+        ]
+      },
+      "cssClass": "bl-app-shell",
+      "states": ["focus-visible"],
+      "tokens": [
+        "font.sans",
+        "color.text",
+        "color.bg",
+        "space.2",
+        "layer.toast",
+        "space.3",
+        "space.4",
+        "color.accent-text",
+        "color.accent",
+        "radius.md",
+        "focus-ring.width",
+        "focus-ring.offset",
+        "color.border",
+        "size.page",
+        "space.5",
+        "space.9"
+      ]
+    },
+    "PageHeader": {
+      "kind": "single",
+      "base": null,
+      "usage": {
+        "summary": "Título da página, com resumo e ações que valem para ela toda.",
+        "useWhen": ["No começo do conteúdo de cada página."],
+        "avoidWhen": [
+          {
+            "when": "É o título de um trecho da página.",
+            "instead": "Use Section.",
+            "component": "Section"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Use um por página: o título é o `h1`."
+          },
+          {
+            "level": "should",
+            "rule": "Deixe uma só ação em destaque; as outras, com `variant=\"outline\"`."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Com resumo e ação",
+            "file": "examples/PageHeader/com-acoes.tsx"
+          }
+        ]
+      },
+      "cssClass": "bl-page-header",
+      "states": [],
+      "tokens": [
+        "space.3",
+        "space.5",
+        "font.sans",
+        "color.text",
+        "font.heading",
+        "font-size.2xl",
+        "font-weight.bold",
+        "line-height.tight",
+        "space.1",
+        "font-size.md",
+        "line-height.normal",
+        "color.text-muted",
+        "space.2"
+      ]
+    },
+    "Section": {
+      "kind": "single",
+      "base": null,
+      "usage": {
+        "summary": "Trecho da página com título próprio e espaço até o próximo.",
+        "useWhen": ["A página tem dois assuntos ou mais."],
+        "avoidWhen": [
+          {
+            "when": "O trecho precisa se destacar do fundo.",
+            "instead": "Use Card.",
+            "component": "Card"
+          },
+          {
+            "when": "A pessoa pode querer esconder o trecho.",
+            "instead": "Use Accordion.",
+            "component": "Accordion"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Dê um título que diga o assunto: ele também é o nome da região para leitores de tela."
+          },
+          {
+            "level": "should",
+            "rule": "Dentro de outra seção, use `titleAs=\"h3\"`."
+          },
+          {
+            "level": "should",
+            "rule": "Deixe as seções irmãs uma logo após a outra: o espaço entre elas já vem pronto."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Configurações",
+            "file": "examples/Section/configuracoes.tsx"
+          }
+        ]
+      },
+      "cssClass": "bl-section",
+      "props": {
+        "titleAs": {
+          "values": ["h2", "h3"],
+          "default": "h2"
+        }
+      },
+      "states": [],
+      "tokens": [
+        "space.4",
+        "font.sans",
+        "color.text",
+        "space.6",
+        "space.2",
+        "font.heading",
+        "font-size.lg",
+        "font-weight.semibold",
+        "line-height.compact",
+        "font-size.md",
+        "line-height.normal",
+        "color.text-muted"
+      ]
+    },
+    "PanelLayout": {
+      "kind": "single",
+      "base": null,
+      "usage": {
+        "summary": "Um painel estreito ao lado do conteúdo, que se adapta ao espaço.",
+        "useWhen": ["Filtros ao lado de uma lista, ou um resumo ao lado dos detalhes."],
+        "avoidWhen": [
+          {
+            "when": "Os dois lados têm a mesma importância.",
+            "instead": "Use Grid com duas colunas.",
+            "component": "Grid"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Dê nome ao painel com `panelLabel`."
+          },
+          {
+            "level": "must",
+            "rule": "Com `narrow=\"hide\"`, ofereça o mesmo conteúdo de outro jeito, como um Drawer."
+          },
+          {
+            "level": "should",
+            "rule": "A largura que conta é a que a estrutura recebeu, e não a da tela."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Lista com filtros",
+            "file": "examples/PanelLayout/lista-com-filtros.tsx"
+          }
+        ]
+      },
+      "cssClass": "bl-panel-layout",
+      "props": {
+        "side": {
+          "values": ["start", "end"],
+          "default": "start",
+          "dataAttribute": "data-bl-side",
+          "guide": {
+            "start": "O painel muda o conteúdo, como filtros.",
+            "end": "O painel resume o conteúdo."
+          }
+        },
+        "splitAt": {
+          "values": ["md", "lg"],
+          "default": "md",
+          "dataAttribute": "data-bl-split-at",
+          "guide": {
+            "md": "Lado a lado a partir de 768px.",
+            "lg": "Lado a lado a partir de 1024px, quando o conteúdo precisa de mais espaço."
+          }
+        },
+        "narrow": {
+          "values": ["stack", "hide"],
+          "default": "stack",
+          "dataAttribute": "data-bl-narrow",
+          "guide": {
+            "stack": "Sem espaço, um fica acima do outro.",
+            "hide": "Sem espaço, o painel sai da página: ofereça um Drawer."
+          }
+        }
+      },
+      "states": [],
+      "tokens": ["space.5", "size.panel"]
     }
   }
 }

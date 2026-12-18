@@ -1,0 +1,96 @@
+.bl-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--bl-layer-drawer);
+  background: rgba(0, 0, 0, 0.4);
+  transition: opacity var(--bl-duration-base) var(--bl-easing-standard);
+}
+.bl-drawer-backdrop[data-starting-style],
+.bl-drawer-backdrop[data-ending-style] {
+  opacity: 0;
+}
+
+.bl-drawer-popup {
+  position: fixed;
+  inset-block: 0;
+  z-index: var(--bl-layer-drawer);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(100%, var(--bl-size-dialog));
+  font-family: var(--bl-font-sans);
+  color: var(--bl-color-text);
+  background: var(--bl-color-bg);
+  box-shadow: var(--bl-shadow-popup);
+  outline: 0;
+  transition: transform var(--bl-duration-slow) var(--bl-easing-standard);
+}
+.bl-drawer-popup[data-bl-side='end'] {
+  inset-inline-end: 0;
+}
+.bl-drawer-popup[data-bl-side='start'] {
+  inset-inline-start: 0;
+}
+.bl-drawer-popup[data-bl-side='end']:is([data-starting-style], [data-ending-style]) {
+  transform: translateX(100%);
+}
+.bl-drawer-popup[data-bl-side='start']:is([data-starting-style], [data-ending-style]) {
+  transform: translateX(-100%);
+}
+
+/* a margem no fim é o lugar do botão de fechar */
+.bl-drawer-title {
+  margin: 0;
+  padding: var(--bl-space-3) var(--bl-space-4);
+  margin-inline-end: var(--bl-space-8);
+  font-family: var(--bl-font-heading);
+  font-size: var(--bl-font-size-xl);
+  font-weight: var(--bl-font-weight-semibold);
+  line-height: var(--bl-line-height-compact);
+}
+.bl-drawer-close {
+  position: absolute;
+  inset-block-start: var(--bl-space-1);
+  inset-inline-end: var(--bl-space-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--bl-size-control-lg);
+  min-height: var(--bl-size-control-lg);
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: var(--bl-radius-md);
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .bl-drawer-close:hover {
+    background: var(--bl-color-bg-subtle);
+  }
+}
+.bl-drawer-close:active {
+  background: var(--bl-color-border);
+}
+.bl-drawer-close:focus-visible {
+  outline: var(--bl-focus-ring-width) solid var(--bl-color-accent);
+  outline-offset: calc(-1 * var(--bl-focus-ring-offset));
+}
+
+.bl-drawer-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--bl-space-4);
+  border-block: 1px solid var(--bl-color-border);
+}
+.bl-drawer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--bl-space-2);
+  padding: var(--bl-space-3) var(--bl-space-4);
+  /* acima da barra de gestos do celular */
+  padding-block-end: calc(var(--bl-space-3) + env(safe-area-inset-bottom));
+}
