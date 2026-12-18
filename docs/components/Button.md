@@ -27,6 +27,7 @@ Dispara uma ação na própria tela: salvar, enviar, abrir um diálogo.
 ## Recomendado
 
 - Use no máximo um `solid` por grupo de ações.
+- Escreva o rótulo você mesmo, sem incluir e-mail ou link: o botão não quebra uma palavra longa, e ela passaria da tela.
 - Comece o texto com o verbo da ação: “Salvar rascunho”, e não “OK”.
 - Enquanto a ação roda, use `disabled` com `focusableWhenDisabled`, para o foco não se perder.
 
@@ -103,6 +104,7 @@ Arquivo: [`examples/Button/enviando.tsx`](../../examples/Button/enviando.tsx)
 ### Estados
 
 - `hover`
+- `pressed`
 - `focus-visible`
 - `disabled`
 

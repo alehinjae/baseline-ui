@@ -1,0 +1,9 @@
+/* Palavra maior que o espaço (e-mail, link, código) quebra em vez de passar
+   da tela. Regra única, como a de reduced-motion.css: componente novo já nasce
+   com ela. Com :where(), qualquer regra do produto vence esta.
+
+   É break-word, e não anywhere, de propósito: anywhere deixaria um texto
+   comprido espremer o curto ao lado até quebrar letra por letra (ADR 0017). */
+:where([class*='bl-']) {
+  overflow-wrap: break-word;
+}

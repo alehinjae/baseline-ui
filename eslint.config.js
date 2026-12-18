@@ -17,7 +17,7 @@ export default tseslint.config(
       'coverage/**',
       'audit/**',
       'node_modules/**',
-      'site/{dist,.astro,.wrangler,test-results,playwright-report}/**',
+      'site/{dist,dist-casos,.astro,.wrangler,test-results,playwright-report}/**',
       'src/tokens.css',
       // gerado pelo Claude Design (claude.ai/design) sincronizando com o
       // design system — não é código nosso, já ignorado no .gitignore

@@ -1,0 +1,29 @@
+---
+// Um componente por página, só com conteúdo difícil. Existe no
+// desenvolvimento e nos testes; nunca vai para o site publicado.
+import '../../../src/styles.css'
+import Caso, { nomes } from './Caso'
+
+export const getStaticPaths = () =>
+  nomes.map((nome) => ({ params: { nome: nome.toLowerCase() }, props: { nome } }))
+
+const { nome } = Astro.props
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`Caso difícil: ${nome}`}</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <Caso client:load nome={nome} />
+  </body>
+</html>

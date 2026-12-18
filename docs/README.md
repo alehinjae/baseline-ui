@@ -15,6 +15,8 @@
   conceito do sistema pro conceito equivalente no Figma.
 - **[roadmap.md](./roadmap.md)** — horizonte de vocabulário de
   componentes (o que entra depois).
+- **[research/](./research/2026-12-aiforui.md)** — estudos de material
+  externo, para avaliar. Registrar aqui não significa adotar.
 
 Fora de `docs/`: [`AGENTS.md`](../AGENTS.md) (convenções pra agente de
 IA), [`CONTRIBUTING.md`](../CONTRIBUTING.md) (processo humano),

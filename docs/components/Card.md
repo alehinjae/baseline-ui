@@ -105,6 +105,7 @@ Arquivo: [`examples/Card/clicavel.tsx`](../../examples/Card/clicavel.tsx)
 ### Estados
 
 - `hover`
+- `pressed`
 
 ### Tokens consumidos
 

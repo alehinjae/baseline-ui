@@ -1,11 +1,12 @@
 // Valida que baseline.manifest.json não divergiu do código — roda no build.
 // Um manifest desatualizado é pior que nenhum: a ponte com o Figma geraria
-// componentes que não existem mais ou perderia tokens novos. Cinco checagens:
+// componentes que não existem mais ou perderia tokens novos. Seis checagens:
 // 1. todo componente do manifest é exportado em src/index.ts (e vice-versa);
 // 2. todo token referenciado existe em tokens/ (primitivo ou semântico);
 // 3. toda cssClass declarada aparece no CSS do componente;
 // 4. todo componente tem regras de uso, e os exemplos citados existem (ADR 0013);
-// 5. a versão é a mesma do package.json.
+// 5. a versão é a mesma do package.json;
+// 6. todo componente tem o caso de texto longo, medido em site/tests (ADR 0017).
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -123,6 +124,14 @@ for (const { name, instead } of manifest.notAvailable ?? []) {
 const { version } = JSON.parse(read('package.json'))
 if (manifest.version !== version)
   errors.push(`versão ${manifest.version} no manifest, mas ${version} no package.json`)
+
+// 6 — sem o caso, ninguém mediria o componente novo com texto longo e no toque
+for (const name of manifestNames) {
+  const file = `src/components/${name}/${name}.stress.tsx`
+  if (!existsSync(join(root, file))) errors.push(`'${name}' não tem o caso de texto longo: ${file}`)
+  else if (!/LONG_(WORD|PHRASE)/.test(read(file)))
+    errors.push(`${file} não usa LONG_WORD nem LONG_PHRASE, de src/test/long-content.ts`)
+}
 
 if (errors.length) {
   console.error('baseline.manifest.json divergiu do código:')

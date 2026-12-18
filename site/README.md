@@ -12,6 +12,9 @@ npm run build    # gera dist/
 npm run test     # Playwright sobre o dist/, com o Chrome instalado
 ```
 
+Em `npm run dev`, `/casos/<componente>/` mostra cada componente com texto
+longo. Essas páginas existem só no desenvolvimento e nos testes (ADR 0017).
+
 A cada mudança na `main`, a Cloudflare gera e publica o site em
 `baseline.injae.me`. O acesso é fechado por uma regra do Cloudflare Access.
 

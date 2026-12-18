@@ -80,6 +80,7 @@ Arquivo: [`examples/ButtonLink/navegacao.tsx`](../../examples/ButtonLink/navegac
 ### Estados
 
 - `hover`
+- `pressed`
 - `focus-visible`
 
 ### Tokens consumidos

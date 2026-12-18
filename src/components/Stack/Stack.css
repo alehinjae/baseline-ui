@@ -70,3 +70,9 @@
 .bl-stack[data-bl-wrap] {
   flex-wrap: wrap;
 }
+
+/* item maior que a linha ocupa a linha inteira e quebra por dentro. Vale onde
+   o filho não é esticado pelo Stack; com :where(), o produto pode mudar. */
+:where(.bl-stack[data-bl-wrap], .bl-stack[data-bl-direction='column'][data-bl-align]) > :where(*) {
+  max-width: 100%;
+}

@@ -37,6 +37,8 @@ tokens (`var(--bl-*)`) permitem — quebra o contrato do design system.
 - **`Switch` tem hit-area real de 44×44**, mas o trilho visual continua
   compacto (36×20) — não assuma que o tamanho visual = área clicável ao
   fazer layout ao redor dele (ver ADR 0010).
+- **`Stack` em linha com nome, e-mail ou link precisa de `wrap`**: sem
+  ele, uma palavra maior que a tela alarga a página (ver ADR 0017).
 
 ## Consultando via MCP
 
@@ -49,7 +51,7 @@ O servidor descreve a versão instalada no projeto.
 
 ## Se você está EDITANDO este repositório
 
-Componente novo = 5 entregas, todas cobradas automaticamente pelo build
+Componente novo = 6 entregas, todas cobradas automaticamente pelo build
 ou pela suíte de testes:
 
 1. `src/components/<Nome>/<Nome>.tsx` — TSX
@@ -62,9 +64,34 @@ ou pela suíte de testes:
 5. `usage` no manifest + ao menos um `examples/<Nome>/<caso>.tsx` —
    quando usar, quando não usar, regras, teclado e exemplo (ADR 0013).
    Confira o comportamento real antes de escrever a regra
+6. `src/components/<Nome>/<Nome>.stress.tsx` — o componente com
+   `LONG_WORD` (dado de uma pessoa) ou `LONG_PHRASE` (rótulo nosso), de
+   `src/test/long-content.ts` (ADR 0017)
 
 Depois disso, `npm run docs` regenera a documentação automaticamente —
 nunca edite `docs/components/*.md` à mão, é sobrescrito no próximo build.
+
+### Texto longo e toque
+
+Cada regra tem um motivo; use-o para decidir nos casos que ela não previu.
+Os testes ficam em `site/tests/resistencia.e2e.ts` e passam por todos os
+componentes do manifest, numa tela de 320px. Para ver um caso, rode
+`npm run dev` em `site/` e abra `/casos/<nome>/`.
+
+- **Nada passa da tela nem da própria caixa.** Nome, e-mail e link vêm de
+  quem usa o produto, e não dá para prever o tamanho. `src/long-text.css` já
+  quebra palavra longa em todo `bl-*`.
+- **Não use `overflow-wrap: anywhere` num item que divide a linha com
+  outros.** Um texto comprido espremeria o curto até quebrar letra por letra.
+- **`:hover` só dentro de `@media (hover: hover) and (pointer: fine)`.** No
+  toque, o navegador deixa o `:hover` ligado depois que o dedo sai, e o
+  controle parece preso.
+- **Todo controle tem `:active`, diferente do `:hover`.** No toque não existe
+  cursor: essa é a única confirmação antes de a ação acontecer.
+- **Campo de texto tem 16px ou mais em `@media (pointer: coarse)`.** Abaixo
+  disso, o iPhone amplia a página quando o campo recebe foco.
+- **Erro novo vira caso novo.** Ao corrigir uma falha desse tipo, inclua no
+  `.stress.tsx` o conteúdo que a causou e veja o teste falhar antes da correção.
 
 ### Antes de abrir PR
 
@@ -75,6 +102,7 @@ npm run test:mcp       # tools do servidor MCP
 npm run check-package  # empacota e usa o resultado fora do repositório
 npm run lint
 npm run format:check
+cd site && npm run build && npm run test  # navegador real
 ```
 
 Todos rodam no CI (`.github/workflows/ci.yml`) e bloqueiam o

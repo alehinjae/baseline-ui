@@ -1,5 +1,10 @@
 .bl-badge {
   display: inline-flex;
+  /* ao lado de um texto comprido, quem quebra é o texto; sozinha e maior que
+     o espaço, a etiqueta quebra entre palavras */
+  flex-shrink: 0;
+  box-sizing: border-box;
+  max-width: 100%;
   align-items: center;
   gap: var(--bl-space-1);
   font-family: var(--bl-font-sans);

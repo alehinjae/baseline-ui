@@ -14,8 +14,9 @@ entender onde ela se encaixa.
 
 ## Componente novo
 
-Ver a seção "Se você está EDITANDO" do `AGENTS.md` — 5 entregas
-(TSX + CSS + manifest + teste + regras de uso com exemplo), todas cobradas pelo build/CI.
+Ver a seção "Se você está EDITANDO" do `AGENTS.md` — 6 entregas
+(TSX + CSS + manifest + teste + regras de uso com exemplo + caso de texto
+longo), todas cobradas pelo build/CI.
 
 ## Mudança de token
 

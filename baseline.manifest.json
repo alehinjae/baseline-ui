@@ -111,6 +111,10 @@
           },
           {
             "level": "should",
+            "rule": "Escreva o rótulo você mesmo, sem incluir e-mail ou link: o botão não quebra uma palavra longa, e ela passaria da tela."
+          },
+          {
+            "level": "should",
             "rule": "Comece o texto com o verbo da ação: “Salvar rascunho”, e não “OK”."
           },
           {
@@ -149,7 +153,7 @@
           "dataAttribute": "data-bl-size"
         }
       },
-      "states": ["hover", "focus-visible", "disabled"],
+      "states": ["hover", "pressed", "focus-visible", "disabled"],
       "tokens": [
         "color.accent",
         "color.accent-text",
@@ -245,7 +249,7 @@
           "dataAttribute": "data-bl-size"
         }
       },
-      "states": ["hover", "focus-visible"],
+      "states": ["hover", "pressed", "focus-visible"],
       "tokens": [
         "color.accent",
         "color.accent-text",
@@ -465,6 +469,7 @@
         "font.sans",
         "font-size.sm",
         "font-size.md",
+        "font-size.lg",
         "font-weight.medium",
         "focus-ring.width",
         "focus-ring.offset"
@@ -517,7 +522,7 @@
         "Root": { "styled": true, "cssClass": "bl-switch" },
         "Thumb": { "styled": true, "cssClass": "bl-switch-thumb" }
       },
-      "states": ["checked", "unchecked", "focus-visible", "disabled"],
+      "states": ["checked", "unchecked", "pressed", "focus-visible", "disabled"],
       "tokens": [
         "color.border-strong",
         "color.accent",
@@ -564,7 +569,7 @@
           },
           {
             "level": "should",
-            "rule": "Use poucas abas, com rótulos de uma ou duas palavras: a lista não quebra linha nem rola."
+            "rule": "Use poucas abas, com rótulos de uma ou duas palavras: as que não cabem rolam para o lado e podem passar despercebidas."
           },
           {
             "level": "should",
@@ -597,7 +602,7 @@
         "Panel": { "styled": true, "cssClass": "bl-tabs-panel" },
         "Indicator": { "styled": false }
       },
-      "states": ["active", "hover", "focus-visible", "disabled"],
+      "states": ["active", "hover", "pressed", "focus-visible", "disabled"],
       "tokens": [
         "color.bg",
         "color.bg-subtle",
@@ -679,7 +684,15 @@
         "Trigger": { "styled": true, "cssClass": "bl-accordion-trigger" },
         "Panel": { "styled": true, "cssClass": "bl-accordion-panel" }
       },
-      "states": ["open", "hover", "focus-visible", "disabled", "starting-style", "ending-style"],
+      "states": [
+        "open",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "disabled",
+        "starting-style",
+        "ending-style"
+      ],
       "tokens": [
         "color.bg-subtle",
         "color.text",
@@ -844,7 +857,7 @@
           "dataAttribute": "data-bl-interactive"
         }
       },
-      "states": ["hover"],
+      "states": ["hover", "pressed"],
       "tokens": [
         "color.bg",
         "color.border",
@@ -968,6 +981,10 @@
           {
             "level": "must",
             "rule": "O texto precisa fazer sentido sem a cor."
+          },
+          {
+            "level": "must",
+            "rule": "Não ponha dado de uma pessoa, como e-mail ou link. A etiqueta não quebra uma palavra longa, e ela passaria da tela. Use Text."
           },
           {
             "level": "should",
@@ -1189,6 +1206,10 @@
           {
             "level": "must",
             "rule": "Envolva textos soltos em Text: o Stack não define fonte."
+          },
+          {
+            "level": "must",
+            "rule": "Em linha com texto que você não controla, como nome ou e-mail, use `wrap`. Sem ele, uma palavra maior que a tela alarga a página, porque o texto não pode ser espremido até quebrar letra por letra."
           },
           {
             "level": "should",
