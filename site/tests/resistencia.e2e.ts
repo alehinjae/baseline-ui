@@ -14,8 +14,9 @@ const celular = {
   reducedMotion: 'reduce',
 } as const
 
-async function abrir(page: Page, nome: string) {
+async function abrir(page: Page, nome: string, marca?: string) {
   const resposta = await page.goto(`${CASOS}/${nome.toLowerCase()}/`)
+  if (marca) await page.evaluate((m) => (document.documentElement.dataset.blBrand = m), marca)
   expect(resposta?.status(), `${nome} não tem ${nome}.stress.tsx`).toBe(200)
   await expect(page.locator('astro-island')).not.toHaveAttribute('ssr')
   await expect(page.locator('[class*="bl-"]').first()).toBeVisible()
@@ -98,6 +99,8 @@ test.describe('no celular', () => {
       ).toBe(true)
 
       expect(await medirSobras(page)).toEqual([])
+      await page.evaluate(() => (document.documentElement.dataset.blBrand = 'feira'))
+      expect(await medirSobras(page), 'na marca fictícia').toEqual([])
 
       for (const curto of await page.locator('[data-one-line]').all()) {
         const linhas = await curto.evaluate((el) => {
@@ -126,6 +129,22 @@ test.describe('no celular', () => {
         // solta fora do controle, para não acionar a ação
         await page.mouse.move(0, 0)
         await page.mouse.up()
+      }
+    })
+
+    test(`${nome}: todo controle tem 44px ou mais para o dedo`, async ({ page }) => {
+      for (const marca of [undefined, 'feira']) {
+        await abrir(page, nome, marca)
+        // cartão clicável e link solto no texto ficam de fora: o alvo é o conteúdo
+        const alvos = page.locator(
+          ':is(.bl-button, .bl-tabs-tab, .bl-accordion-trigger, .bl-switch, .bl-field-control):visible',
+        )
+        for (const alvo of await alvos.all()) {
+          const { width, height } = (await alvo.boundingBox()) ?? { width: 0, height: 0 }
+          const quem = `${await alvo.getAttribute('class')} na marca ${marca ?? 'padrão'}`
+          expect(Math.round(height), `altura de ${quem}`).toBeGreaterThanOrEqual(44)
+          expect(Math.round(width), `largura de ${quem}`).toBeGreaterThanOrEqual(44)
+        }
       }
     })
 

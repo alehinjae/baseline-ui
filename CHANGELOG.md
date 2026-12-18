@@ -3,8 +3,43 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Como o pacote é instalado via `github:alehinjae/baseline-ui` (sem registro
 npm), a "versão" aqui é a de `package.json`/`baseline.manifest.json` — para
-fixar uma exata, use a tag (`npm install github:alehinjae/baseline-ui#v0.11.0`)
+fixar uma exata, use a tag (`npm install github:alehinjae/baseline-ui#v0.12.0`)
 ou, nas versões sem tag, o commit (`#<sha>`).
+
+## [0.12.0] — 2026-12-18
+
+### Adicionado
+
+- **Spec 0010 (brand-themes)**: cada produto pode ter um arquivo de marca, com
+  cores, letra, cantos, alturas e movimento. O comando `baseline-theme` gera o
+  CSS e recusa contraste baixo. Como fazer em `docs/themes.md` (ADR 0018).
+- Seis cores de categoria, `category-1` a `category-6`, no `Badge` e nos tokens.
+- **Spec 0011 (foundation-tokens)**: tokens de movimento, altura de controle,
+  ícone, largura, camada, altura de linha e largura de tela, além de espaços e
+  letras maiores.
+- `npm run check-css`: valor solto no CSS de um componente falha o build.
+- **Spec 0012 (prebuilt-package)**: cada versão traz o pacote pronto anexado, e a
+  instalação por ele não roda scripts (ADR 0020).
+- O site troca de marca, e os testes em navegador passam pelas duas.
+
+### Mudou
+
+- **Atenção ao atualizar:** os estilos ficam em camadas CSS (ADR 0019). O CSS do
+  produto fora de camada sempre vence. Regras de tag soltas, como
+  `a { color: inherit }`, precisam ir para uma camada antes de `baseline`.
+- **Com Tailwind**, declare a ordem das camadas: veja `docs/themes.md`.
+- Em tela de toque, botão, aba, campo e título de Accordion têm 44px de altura.
+- Com mouse, a aba passa de 25 para 28px; botão pequeno e Accordion, 1px.
+- `Dialog` fica acima de cabeçalhos e gavetas que usem os tokens `layer.*`.
+
+### Obsoleto
+
+- `purple` e `pink`, no `Badge` e nos tokens, viraram `category-1` e
+  `category-2`. Os nomes antigos funcionam até a 1.0.
+
+### Corrigido
+
+- `Switch` ao lado de um texto comprido encolhia e perdia área de toque.
 
 ## [0.11.0] — 2026-12-18
 

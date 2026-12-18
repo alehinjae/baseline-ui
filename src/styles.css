@@ -1,20 +1,21 @@
 /* Ponto de entrada único de estilos. Consumidores importam isto uma vez,
-   no layout raiz da aplicação: import 'baseline-ui/styles.css' */
+   no layout raiz da aplicação: import 'baseline-ui/styles.css'
+   Tudo fica em camadas: o CSS do produto, fora delas, sempre vence (ADR 0019). */
 @import './tokens.css';
-@import './reduced-motion.css';
-@import './long-text.css';
-@import './components/Button/Button.css';
-@import './components/ButtonLink/ButtonLink.css';
-@import './components/Dialog/Dialog.css';
-@import './components/Field/Field.css';
-@import './components/Switch/Switch.css';
-@import './components/Tabs/Tabs.css';
-@import './components/Accordion/Accordion.css';
-@import './components/Progress/Progress.css';
-@import './components/Card/Card.css';
-@import './components/Text/Text.css';
-@import './components/Badge/Badge.css';
-@import './components/Alert/Alert.css';
-@import './components/Spinner/Spinner.css';
-@import './components/Stack/Stack.css';
-@import './components/Grid/Grid.css';
+@import './reduced-motion.css' layer(baseline.base);
+@import './long-text.css' layer(baseline.base);
+@import './components/Button/Button.css' layer(baseline.components);
+@import './components/ButtonLink/ButtonLink.css' layer(baseline.components);
+@import './components/Dialog/Dialog.css' layer(baseline.components);
+@import './components/Field/Field.css' layer(baseline.components);
+@import './components/Switch/Switch.css' layer(baseline.components);
+@import './components/Tabs/Tabs.css' layer(baseline.components);
+@import './components/Accordion/Accordion.css' layer(baseline.components);
+@import './components/Progress/Progress.css' layer(baseline.components);
+@import './components/Card/Card.css' layer(baseline.components);
+@import './components/Text/Text.css' layer(baseline.components);
+@import './components/Badge/Badge.css' layer(baseline.components);
+@import './components/Alert/Alert.css' layer(baseline.components);
+@import './components/Spinner/Spinner.css' layer(baseline.components);
+@import './components/Stack/Stack.css' layer(baseline.components);
+@import './components/Grid/Grid.css' layer(baseline.components);

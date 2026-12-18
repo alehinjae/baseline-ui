@@ -15,8 +15,9 @@ export default defineConfig({
     ],
   },
   test: {
-    // mcp-server/ é Node puro e roda com `node --test` (npm run test:mcp)
-    exclude: ['**/node_modules/**', 'mcp-server/**'],
+    // mcp-server/ e scripts/ são Node puro e rodam com `node --test`
+    // (npm run test:mcp e npm run test:scripts)
+    exclude: ['**/node_modules/**', 'mcp-server/**', 'scripts/**'],
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
     css: true,

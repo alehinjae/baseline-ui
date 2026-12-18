@@ -128,3 +128,7 @@ Arquivo: [`examples/Progress/preparando.tsx`](../../examples/Progress/preparando
 | `color.warning-solid` | `tokens/semantic.light.json (e semantic.dark.json)` |
 | `color.danger`        | `tokens/semantic.light.json (e semantic.dark.json)` |
 | `radius.full`         | `tokens/primitives.json`                            |
+| `duration.slow`       | `tokens/primitives.json`                            |
+| `easing.standard`     | `tokens/primitives.json`                            |
+| `duration.loop`       | `tokens/primitives.json`                            |
+| `easing.symmetric`    | `tokens/primitives.json`                            |

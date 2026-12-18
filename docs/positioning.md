@@ -28,9 +28,12 @@ assumido — ver `docs/decisions/0009-*.md` e a spec 0001):
 
 | Garantia                                                                      | Onde é verificada                                                                                                   | Falha o build?                        |
 | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| Contraste da marca de cada produto                                            | `baseline-theme`, o comando que gera o CSS da marca                                                                 | Sim — o comando não grava o arquivo   |
+| Só tokens no CSS dos componentes                                              | `scripts/check-css.mjs`                                                                                             | Sim — `npm run build`                 |
 | Contraste WCAG AA (texto e não-textual)                                       | `scripts/check-contrast.mjs`                                                                                        | Sim — `npm run build`                 |
 | Manifest completo (nomes, classes, tokens citados, regras e exemplos existem) | `scripts/check-manifest.mjs`                                                                                        | Sim — `npm run build`                 |
 | Acessibilidade estrutural (nome acessível, ARIA, foco)                        | `jest-axe` na suíte de testes                                                                                       | Sim — `npm run test`                  |
+| Alvo de 44px no toque em botão, aba, campo, Accordion e Switch                | `site/tests/resistencia.e2e.ts`, nas duas marcas                                                                    | Sim — CI                              |
 | Área de toque ≥ 44×44 do Switch (AAA/Apple HIG)                               | `site/tests/garantias.e2e.ts`, em navegador real ([ADR 0010](./decisions/0010-switch-44x44-via-pseudo-elemento.md)) | Sim — CI                              |
 | `prefers-reduced-motion` tratado em todo componente                           | `src/reduced-motion.test.ts` (a regra existe) e `site/tests/garantias.e2e.ts` (o navegador obedece)                 | Sim — `npm run test` e CI             |
 | Foco visível pelo teclado nos exemplos                                        | `site/tests/garantias.e2e.ts`, em navegador real                                                                    | Sim — CI                              |
@@ -38,8 +41,8 @@ assumido — ver `docs/decisions/0009-*.md` e a spec 0001):
 
 ## O que ainda não está 100% automatizado, com honestidade
 
-- **Área de toque** só tem mínimo verificado no Switch; os outros
-  controles não têm garantia própria.
+- **Área de toque** é medida num celular simulado. Cartão clicável e link no
+  meio de um texto não têm mínimo.
 - **Props e variantes do manifest** não são comparadas com o código
   automaticamente.
 - **Navegadores**: os testes rodam só no Chromium. Safari, Firefox e

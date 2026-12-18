@@ -4,7 +4,7 @@
   border-style: solid;
   border-color: var(--bl-color-border);
   border-top-color: var(--bl-color-accent);
-  animation: bl-spinner-rotate 0.8s linear infinite;
+  animation: bl-spinner-rotate var(--bl-duration-spin) linear infinite;
 }
 
 /* dentro de um botão, segue a cor do texto: o accent sumiria no solid, que tem

@@ -1,0 +1,86 @@
+{
+  "$description": "Marca fictícia, bem diferente da padrão de propósito: letra com serifa, cantos retos, fundo creme, verde-garrafa e movimento mais lento. Serve de modelo para o arquivo de marca de um produto e de teste: se ela exigir mudar um componente, o componente não está neutro (ADR 0018).",
+  "name": "feira",
+  "primitives": {
+    "color": {
+      "creme": {
+        "50": { "$value": "#fffaf0" },
+        "100": { "$value": "#f6ecd9" },
+        "200": { "$value": "#e6d5b8" },
+        "400": { "$value": "#b9a684" },
+        "500": { "$value": "#857355" },
+        "600": { "$value": "#665638" },
+        "700": { "$value": "#4a3f2b" },
+        "800": { "$value": "#2c271c" },
+        "900": { "$value": "#1c1912" }
+      },
+      "garrafa": {
+        "300": { "$value": "#8fd3b0" },
+        "800": { "$value": "#14532d" },
+        "950": { "$value": "#06210f" }
+      }
+    },
+    "font": {
+      "sans": { "$value": ["Georgia", "Cambria", "Times New Roman", "serif"] }
+    },
+    "font-size": {
+      "xs": { "$value": "13px" },
+      "sm": { "$value": "14px" },
+      "md": { "$value": "16px" },
+      "lg": { "$value": "18px" },
+      "xl": { "$value": "22px" },
+      "2xl": { "$value": "30px" }
+    },
+    "radius": {
+      "sm": { "$value": "0px" },
+      "md": { "$value": "2px" },
+      "lg": { "$value": "4px" }
+    },
+    "size": {
+      "control-sm": { "$value": "32px" },
+      "control-md": { "$value": "42px" },
+      "control-lg": { "$value": "52px" }
+    },
+    "duration": {
+      "fast": { "$value": "200ms" },
+      "base": { "$value": "280ms" }
+    },
+    "shadow": {
+      "card": {
+        "$value": [
+          {
+            "offsetX": "3px",
+            "offsetY": "3px",
+            "blur": "0px",
+            "spread": "0px",
+            "color": "#85735540"
+          }
+        ]
+      }
+    }
+  },
+  "light": {
+    "color": {
+      "bg": { "$value": "{color.creme.50}" },
+      "bg-subtle": { "$value": "{color.creme.100}" },
+      "text": { "$value": "{color.creme.800}" },
+      "text-muted": { "$value": "{color.creme.600}" },
+      "border": { "$value": "{color.creme.200}" },
+      "border-strong": { "$value": "{color.creme.500}" },
+      "accent": { "$value": "{color.garrafa.800}" },
+      "accent-text": { "$value": "{color.creme.50}" }
+    }
+  },
+  "dark": {
+    "color": {
+      "bg": { "$value": "{color.creme.900}" },
+      "bg-subtle": { "$value": "{color.creme.800}" },
+      "text": { "$value": "{color.creme.100}" },
+      "text-muted": { "$value": "{color.creme.400}" },
+      "border": { "$value": "{color.creme.700}" },
+      "border-strong": { "$value": "{color.creme.500}" },
+      "accent": { "$value": "{color.garrafa.300}" },
+      "accent-text": { "$value": "{color.garrafa.950}" }
+    }
+  }
+}

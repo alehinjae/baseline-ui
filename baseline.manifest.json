@@ -1,11 +1,12 @@
 {
   "$description": "Contrato legível por máquina do baseline-ui. Descreve cada componente — partes, variantes, estados e tokens consumidos — para que uma ferramenta (script, MCP do Figma, plugin) consiga reconstruir a biblioteca como componentes/Variables no Figma sem ler o código-fonte. Mantido à mão junto com cada componente; o build falha se ele divergir do que src/ exporta (scripts/check-manifest.mjs). Ver ADR 0005 e docs/figma/mapeamento-figma.md.",
   "name": "baseline-ui",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "conventions": {
     "cssVarPrefix": "--bl-",
     "cssClassPrefix": "bl-",
     "variantAttributePrefix": "data-bl-",
+    "cssLayers": ["baseline.tokens", "baseline.theme", "baseline.base", "baseline.components"],
     "tokens": {
       "format": "w3c-design-tokens-draft",
       "files": {
@@ -13,7 +14,8 @@
         "semantic": {
           "light": "tokens/semantic.light.json",
           "dark": "tokens/semantic.dark.json"
-        }
+        },
+        "deprecated": "tokens/deprecated.json"
       }
     }
   },
@@ -174,7 +176,12 @@
         "font-size.lg",
         "font-weight.medium",
         "focus-ring.width",
-        "focus-ring.offset"
+        "focus-ring.offset",
+        "duration.fast",
+        "easing.standard",
+        "size.control-sm",
+        "size.control-md",
+        "size.control-lg"
       ]
     },
     "ButtonLink": {
@@ -270,7 +277,12 @@
         "font-size.lg",
         "font-weight.medium",
         "focus-ring.width",
-        "focus-ring.offset"
+        "focus-ring.offset",
+        "duration.fast",
+        "easing.standard",
+        "size.control-sm",
+        "size.control-md",
+        "size.control-lg"
       ]
     },
     "Dialog": {
@@ -381,7 +393,11 @@
         "font.sans",
         "font-size.md",
         "font-size.lg",
-        "font-weight.semibold"
+        "font-weight.semibold",
+        "layer.dialog",
+        "duration.base",
+        "easing.standard",
+        "size.dialog"
       ]
     },
     "Field": {
@@ -472,7 +488,10 @@
         "font-size.lg",
         "font-weight.medium",
         "focus-ring.width",
-        "focus-ring.offset"
+        "focus-ring.offset",
+        "size.control-md",
+        "duration.fast",
+        "easing.standard"
       ]
     },
     "Switch": {
@@ -530,7 +549,10 @@
         "space.4",
         "radius.full",
         "focus-ring.width",
-        "focus-ring.offset"
+        "focus-ring.offset",
+        "size.control-touch",
+        "duration.base",
+        "easing.standard"
       ]
     },
     "Tabs": {
@@ -618,7 +640,10 @@
         "font-size.sm",
         "font-weight.semibold",
         "focus-ring.width",
-        "focus-ring.offset"
+        "focus-ring.offset",
+        "size.control-sm",
+        "duration.fast",
+        "easing.standard"
       ]
     },
     "Accordion": {
@@ -706,7 +731,11 @@
         "font-size.md",
         "font-weight.semibold",
         "focus-ring.width",
-        "focus-ring.offset"
+        "focus-ring.offset",
+        "size.control-lg",
+        "duration.fast",
+        "easing.standard",
+        "duration.base"
       ]
     },
     "Progress": {
@@ -784,7 +813,11 @@
         "color.success-solid",
         "color.warning-solid",
         "color.danger",
-        "radius.full"
+        "radius.full",
+        "duration.slow",
+        "easing.standard",
+        "duration.loop",
+        "easing.symmetric"
       ]
     },
     "Card": {
@@ -867,7 +900,9 @@
         "shadow.popup",
         "space.3",
         "space.4",
-        "space.6"
+        "space.6",
+        "duration.fast",
+        "easing.standard"
       ]
     },
     "Text": {
@@ -997,6 +1032,10 @@
           {
             "level": "should",
             "rule": "Evite `red` e `orange` em categorias neutras: parecem erro e aviso."
+          },
+          {
+            "level": "should",
+            "rule": "Para categorias do produto, use `category-1` a `category-6`: não têm significado próprio, e cada marca escolhe as cores."
           }
         ],
         "examples": [
@@ -1009,7 +1048,20 @@
       "cssClass": "bl-badge",
       "props": {
         "variant": {
-          "values": ["gray", "blue", "green", "orange", "red", "purple", "pink"],
+          "values": [
+            "gray",
+            "blue",
+            "green",
+            "orange",
+            "red",
+            "category-1",
+            "category-2",
+            "category-3",
+            "category-4",
+            "category-5",
+            "category-6"
+          ],
+          "deprecated": { "purple": "category-1", "pink": "category-2" },
           "default": "gray",
           "dataAttribute": "data-bl-variant"
         }
@@ -1031,18 +1083,31 @@
         "color.danger-soft-bg",
         "color.danger-soft-text",
         "color.danger-soft-border",
-        "color.purple-soft-bg",
-        "color.purple-soft-text",
-        "color.purple-soft-border",
-        "color.pink-soft-bg",
-        "color.pink-soft-text",
-        "color.pink-soft-border",
         "space.1",
         "space.2",
         "radius.sm",
         "font.sans",
         "font-size.xs",
-        "font-weight.medium"
+        "font-weight.medium",
+        "line-height.compact",
+        "color.category-1-soft-bg",
+        "color.category-1-soft-text",
+        "color.category-1-soft-border",
+        "color.category-2-soft-bg",
+        "color.category-2-soft-text",
+        "color.category-2-soft-border",
+        "color.category-3-soft-bg",
+        "color.category-3-soft-text",
+        "color.category-3-soft-border",
+        "color.category-4-soft-bg",
+        "color.category-4-soft-text",
+        "color.category-4-soft-border",
+        "color.category-5-soft-bg",
+        "color.category-5-soft-text",
+        "color.category-5-soft-border",
+        "color.category-6-soft-bg",
+        "color.category-6-soft-text",
+        "color.category-6-soft-border"
       ]
     },
     "Alert": {
@@ -1133,7 +1198,8 @@
         "font.sans",
         "font-size.md",
         "font-weight.semibold",
-        "font-weight.bold"
+        "font-weight.bold",
+        "line-height.normal"
       ]
     },
     "Spinner": {
@@ -1183,7 +1249,15 @@
         }
       },
       "states": [],
-      "tokens": ["color.border", "color.accent", "radius.full", "space.4", "space.5", "space.6"]
+      "tokens": [
+        "color.border",
+        "color.accent",
+        "radius.full",
+        "space.4",
+        "space.5",
+        "space.6",
+        "duration.spin"
+      ]
     },
     "Stack": {
       "kind": "single",

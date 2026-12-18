@@ -112,3 +112,6 @@ Arquivo: [`examples/Tabs/secoes.tsx`](../../examples/Tabs/secoes.tsx)
 | `font-weight.semibold` | `tokens/primitives.json`                            |
 | `focus-ring.width`     | `tokens/primitives.json`                            |
 | `focus-ring.offset`    | `tokens/primitives.json`                            |
+| `size.control-sm`      | `tokens/primitives.json`                            |
+| `duration.fast`        | `tokens/primitives.json`                            |
+| `easing.standard`      | `tokens/primitives.json`                            |

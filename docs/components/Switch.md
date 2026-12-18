@@ -87,3 +87,6 @@ Arquivo: [`examples/Switch/preferencia.tsx`](../../examples/Switch/preferencia.t
 | `radius.full`         | `tokens/primitives.json`                            |
 | `focus-ring.width`    | `tokens/primitives.json`                            |
 | `focus-ring.offset`   | `tokens/primitives.json`                            |
+| `size.control-touch`  | `tokens/primitives.json`                            |
+| `duration.base`       | `tokens/primitives.json`                            |
+| `easing.standard`     | `tokens/primitives.json`                            |

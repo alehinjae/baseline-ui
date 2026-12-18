@@ -19,7 +19,7 @@
   height: 100%;
   border-radius: var(--bl-radius-full);
   background: var(--bl-color-accent);
-  transition: width 0.3s ease;
+  transition: width var(--bl-duration-slow) var(--bl-easing-standard);
 }
 
 /* sem valor (value={null}) não há porcentagem a mostrar: um trecho passa pela
@@ -28,7 +28,7 @@
 .bl-progress-indicator[data-indeterminate] {
   width: 40%;
   margin-inline: auto;
-  animation: bl-progress-indeterminate 1.4s ease-in-out infinite;
+  animation: bl-progress-indeterminate var(--bl-duration-loop) var(--bl-easing-symmetric) infinite;
 }
 
 /* 175% da própria largura (40%) = 70% da barra: sai inteiro de cada lado */

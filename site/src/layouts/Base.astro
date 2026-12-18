@@ -1,6 +1,7 @@
 ---
 import { Button } from 'baseline-ui'
 import { versao } from '../lib/dados'
+import { cssDaFeira } from '../lib/marcas'
 import '../../../src/styles.css'
 import '../site.css'
 import '../paginas.css'
@@ -11,6 +12,9 @@ interface Props {
   secao?: 'componentes' | 'fundamentos' | 'ia' | 'qualidade' | 'novidades' | 'visao'
 }
 const { titulo, descricao, secao } = Astro.props
+// A primeira linha fixa a ordem das camadas: as regras de tag do site (a, h1, p)
+// vêm antes das do baseline-ui. Fora de camada, venceriam os componentes (ADR 0019).
+const primeiroEstilo = `@layer site, baseline;\n${cssDaFeira}`
 const menu = [
   { id: 'componentes', href: '/', texto: 'Componentes' },
   { id: 'fundamentos', href: '/fundamentos/', texto: 'Fundamentos' },
@@ -30,11 +34,14 @@ const menu = [
     <meta name="description" content={descricao} />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:inline set:html={primeiroEstilo}></style>
     <script is:inline>
-      // antes da primeira pintura, para a página não piscar no tema errado
+      // antes da primeira pintura, para a página não piscar no tema nem na marca errada
       try {
         const tema = localStorage.getItem('tema')
         if (tema) document.documentElement.dataset.blTheme = tema
+        const marca = localStorage.getItem('marca')
+        if (marca) document.documentElement.dataset.blBrand = marca
       } catch {}
     </script>
   </head>
@@ -51,7 +58,10 @@ const menu = [
           ))
         }
       </nav>
+      <div class="topo-aparencia">
+      <Button variant="ghost" size="sm" data-marca hidden><span>Marca</span><span data-marca-outra>Feira</span></Button>
       <Button variant="ghost" size="sm" data-tema hidden><span>Tema</span><span data-tema-modo>escuro</span></Button>
+      </div>
     </header>
 
     <main id="conteudo" tabindex="-1"><slot /></main>
@@ -87,6 +97,27 @@ const menu = [
         }
         nomearBotao()
       })
+
+      const botoesMarca = document.querySelectorAll<HTMLButtonElement>('[data-marca]')
+      function nomearMarcas() {
+        const outra = raiz.dataset.blBrand ? 'Padrão' : 'Feira'
+        for (const el of document.querySelectorAll('[data-marca-outra]')) el.textContent = outra
+      }
+      nomearMarcas()
+      for (const botao of botoesMarca) {
+        botao.hidden = false
+        botao.addEventListener('click', () => {
+          if (raiz.dataset.blBrand) delete raiz.dataset.blBrand
+          else raiz.dataset.blBrand = 'feira'
+          try {
+            if (raiz.dataset.blBrand) localStorage.setItem('marca', raiz.dataset.blBrand)
+            else localStorage.removeItem('marca')
+          } catch {
+            // sem armazenamento, a marca vale só para esta página
+          }
+          nomearMarcas()
+        })
+      }
 
       const aviso = document.querySelector('[data-aviso]')
       for (const botao of document.querySelectorAll<HTMLButtonElement>('[data-copiar]')) {

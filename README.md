@@ -68,7 +68,7 @@ Sobre o Base UI: `Tabs` (teclado/roving tabindex/ARIA), `Accordion`
 (role/aria-value* prontos, variantes de cor verificadas por contraste).
 
 Puros (tokens + CSS, sem motor — não há comportamento a herdar): `Card`,
-`Text`, `Badge` (matizes decorativos), `Alert` (status semânticos),
+`Text`, `Badge` (cores de categoria), `Alert` (status semânticos),
 `Spinner`, `Stack` e `Grid` (gap só na escala de tokens — sem px
 arbitrário).
 
@@ -78,18 +78,29 @@ Depois da fase 2: `ButtonLink`, um link de verdade com as variantes do
 ## Instalação
 
 ```bash
-npm install github:alehinjae/baseline-ui
+npm install https://github.com/alehinjae/baseline-ui/releases/download/v0.12.0/baseline-ui-0.12.0.tgz
 ```
 
-O npm clona o repositório e roda o script `prepare` (build) automaticamente
-— o pacote chega compilado sem passo manual. Para fixar uma
-versão: `npm install github:alehinjae/baseline-ui#v0.11.0`.
+É o pacote pronto da versão: não roda nenhum script na instalação
+([ADR 0020](./docs/decisions/0020-pacote-pronto-em-cada-versao.md)). Pelo
+código, `npm install github:alehinjae/baseline-ui#v0.12.0` também funciona, mas
+monta o pacote no seu computador e não aceita `--ignore-scripts`.
 
 No layout raiz da aplicação, uma única vez:
 
 ```tsx
 import 'baseline-ui/styles.css'
 ```
+
+## Marca do produto
+
+Cores, letra, cantos, alturas e movimento vêm de um arquivo do próprio produto:
+
+```bash
+npx baseline-theme marca.json marca.css
+```
+
+Passo a passo em [docs/themes.md](./docs/themes.md).
 
 ## Usar com IA
 
@@ -157,11 +168,12 @@ npm install
 npm run tokens          # regenera src/tokens.css a partir de tokens/*.json
 npm run check-manifest  # valida baseline.manifest.json contra src/ e tokens/
 npm run check-contrast  # valida contraste WCAG dos tokens semânticos
-npm run build           # tokens + check-contrast + check-manifest + tsup → dist/
+npm run check-css       # nenhum valor solto no CSS dos componentes
+npm run build           # tokens + checagens + docs + tsup → dist/
 npm run typecheck
 npm run test             # Vitest + Testing Library + jest-axe
 npm run test:coverage
 ```
 
-Componente novo = **três entregas**: TSX + CSS (só tokens) + entrada no
-manifest. O build cobra a terceira automaticamente.
+Componente novo = **seis entregas**, listadas no [AGENTS.md](./AGENTS.md) e
+cobradas pelo build e pelos testes.

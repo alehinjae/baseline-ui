@@ -8,8 +8,8 @@ export function Variants() {
       <Badge variant="green">Green</Badge>
       <Badge variant="orange">Orange</Badge>
       <Badge variant="red">Red</Badge>
-      <Badge variant="purple">Purple</Badge>
-      <Badge variant="pink">Pink</Badge>
+      <Badge variant="category-1">Category 1</Badge>
+      <Badge variant="category-2">Category 2</Badge>
     </div>
   )
 }

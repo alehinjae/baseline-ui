@@ -10,7 +10,7 @@
   font-family: var(--bl-font-sans);
   font-size: var(--bl-font-size-xs);
   font-weight: var(--bl-font-weight-medium);
-  line-height: 1.4;
+  line-height: var(--bl-line-height-compact);
   padding: 0 var(--bl-space-2);
   border-radius: var(--bl-radius-sm);
   /* 1px: mesma convenção do Alert — não é decisão de escala (triagem — ADR 0011) */
@@ -43,13 +43,34 @@
   color: var(--bl-color-danger-soft-text);
   border-color: var(--bl-color-danger-soft-border);
 }
-.bl-badge[data-bl-variant='purple'] {
-  background: var(--bl-color-purple-soft-bg);
-  color: var(--bl-color-purple-soft-text);
-  border-color: var(--bl-color-purple-soft-border);
+/* purple e pink são os nomes antigos de category-1 e category-2, até a 1.0 */
+.bl-badge:is([data-bl-variant='category-1'], [data-bl-variant='purple']) {
+  background: var(--bl-color-category-1-soft-bg);
+  color: var(--bl-color-category-1-soft-text);
+  border-color: var(--bl-color-category-1-soft-border);
 }
-.bl-badge[data-bl-variant='pink'] {
-  background: var(--bl-color-pink-soft-bg);
-  color: var(--bl-color-pink-soft-text);
-  border-color: var(--bl-color-pink-soft-border);
+.bl-badge:is([data-bl-variant='category-2'], [data-bl-variant='pink']) {
+  background: var(--bl-color-category-2-soft-bg);
+  color: var(--bl-color-category-2-soft-text);
+  border-color: var(--bl-color-category-2-soft-border);
+}
+.bl-badge[data-bl-variant='category-3'] {
+  background: var(--bl-color-category-3-soft-bg);
+  color: var(--bl-color-category-3-soft-text);
+  border-color: var(--bl-color-category-3-soft-border);
+}
+.bl-badge[data-bl-variant='category-4'] {
+  background: var(--bl-color-category-4-soft-bg);
+  color: var(--bl-color-category-4-soft-text);
+  border-color: var(--bl-color-category-4-soft-border);
+}
+.bl-badge[data-bl-variant='category-5'] {
+  background: var(--bl-color-category-5-soft-bg);
+  color: var(--bl-color-category-5-soft-text);
+  border-color: var(--bl-color-category-5-soft-border);
+}
+.bl-badge[data-bl-variant='category-6'] {
+  background: var(--bl-color-category-6-soft-bg);
+  color: var(--bl-color-category-6-soft-text);
+  border-color: var(--bl-color-category-6-soft-border);
 }

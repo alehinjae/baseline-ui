@@ -19,7 +19,9 @@ obrigatórias, teclado e exemplos testados. Não adivinhe props a partir de
 bibliotecas parecidas. Nomes que **não** existem aqui (Input, Modal,
 Select...) e o que usar no lugar estão em `docs/components/README.md`.
 Nunca sobrescreva estilo com CSS/classes arbitrárias fora do que os
-tokens (`var(--bl-*)`) permitem — quebra o contrato do design system.
+tokens (`var(--bl-*)`) permitem — quebra o contrato do design system. Para
+mudar cor, letra, canto ou movimento do produto inteiro, use um arquivo de
+marca: [docs/themes.md](./docs/themes.md).
 
 ### Armadilhas reais já descobertas nesta base (não são intuitivas)
 
@@ -32,8 +34,10 @@ tokens (`var(--bl-*)`) permitem — quebra o contrato do design system.
   consumidor precisa bypassar o `data-bl-cols` do baseline-ui — o
   seletor de atributo tem especificidade maior que uma classe Tailwind
   solta e sempre vence, travando o grid num número fixo de colunas
-  independente de breakpoint. Ver `nbd-scheduler/components/core/grid.tsx`
-  como referência de fix.
+  independente de breakpoint.
+- **Regra de tag fora de camada vence os componentes**: `a { color: inherit }`
+  solto no CSS do produto muda a cor do `ButtonLink`. Ponha regras de tag numa
+  camada antes de `baseline` (ver ADR 0019).
 - **`Switch` tem hit-area real de 44×44**, mas o trilho visual continua
   compacto (36×20) — não assuma que o tamanho visual = área clicável ao
   fazer layout ao redor dele (ver ADR 0010).
@@ -55,8 +59,9 @@ Componente novo = 6 entregas, todas cobradas automaticamente pelo build
 ou pela suíte de testes:
 
 1. `src/components/<Nome>/<Nome>.tsx` — TSX
-2. `src/components/<Nome>/<Nome>.css` — só `var(--bl-*)`, nunca valor
-   bruto (cor, px, etc. hardcoded)
+2. `src/components/<Nome>/<Nome>.css` — só `var(--bl-*)`. `check-css` falha o
+   build com cor, px ou duração solta. Altura de controle vem de
+   `size.control-*`: no toque, ela vira 44px sozinha
 3. Entrada em `baseline.manifest.json` — `check-manifest.mjs` falha o
    build se divergir do que `src/index.ts` exporta
 4. `src/components/<Nome>/<Nome>.test.tsx` — comportamento + variantes +
@@ -70,6 +75,15 @@ ou pela suíte de testes:
 
 Depois disso, `npm run docs` regenera a documentação automaticamente —
 nunca edite `docs/components/*.md` à mão, é sobrescrito no próximo build.
+
+### Neutro para qualquer produto
+
+- Nada aqui cita um produto ou o negócio dele: nem código, nem exemplo. Se uma
+  ideia só serve a um produto, ela mora nele.
+- Só muda a aparência? É marca, e não componente nem variante nova.
+- Muda o conteúdo? Aceite `children`, e não uma opção por produto.
+- Os testes passam pela marca fictícia (`examples/theme/feira.theme.json`). Se
+  ela exigir mudar o componente, ele não está neutro (ADR 0018).
 
 ### Texto longo e toque
 
@@ -88,6 +102,8 @@ componentes do manifest, numa tela de 320px. Para ver um caso, rode
   controle parece preso.
 - **Todo controle tem `:active`, diferente do `:hover`.** No toque não existe
   cursor: essa é a única confirmação antes de a ação acontecer.
+- **Todo controle tem 44px ou mais no toque.** O dedo cobre o alvo, e um alvo
+  menor faz a pessoa acertar o vizinho.
 - **Campo de texto tem 16px ou mais em `@media (pointer: coarse)`.** Abaixo
   disso, o iPhone amplia a página quando o campo recebe foco.
 - **Erro novo vira caso novo.** Ao corrigir uma falha desse tipo, inclua no
@@ -96,8 +112,9 @@ componentes do manifest, numa tela de 320px. Para ver um caso, rode
 ### Antes de abrir PR
 
 ```bash
-npm run build          # tokens → contraste → manifest → docs → tsup → MCP
+npm run build          # tokens → contraste → manifest → CSS → docs → tsup → MCP
 npm run test
+npm run test:scripts   # marca e regras de CSS
 npm run test:mcp       # tools do servidor MCP
 npm run check-package  # empacota e usa o resultado fora do repositório
 npm run lint

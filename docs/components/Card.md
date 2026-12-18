@@ -120,3 +120,5 @@ Arquivo: [`examples/Card/clicavel.tsx`](../../examples/Card/clicavel.tsx)
 | `space.3`             | `tokens/primitives.json`                            |
 | `space.4`             | `tokens/primitives.json`                            |
 | `space.6`             | `tokens/primitives.json`                            |
+| `duration.fast`       | `tokens/primitives.json`                            |
+| `easing.standard`     | `tokens/primitives.json`                            |

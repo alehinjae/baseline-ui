@@ -14,6 +14,9 @@ código é a fonte, Figma é uma _saída_ — igual ao CSS.
 | `$type: color`                                      | Variable de cor                                        |
 | `$type: dimension` (space, radius, font-size)       | Variable numérica (px)                                 |
 | `$type: fontWeight`                                 | Variable numérica                                      |
+| `$type: number`                                     | Variable numérica                                      |
+| `$type: duration`, `cubicBezier`                    | Sem Variable nativa — vira anotação                    |
+| marca de um produto (`docs/themes.md`)              | Modos próprios nas duas coleções                       |
 | `$type: fontFamily`                                 | Sem Variable nativa — vira Text Style                  |
 | `$type: shadow`                                     | Sem Variable nativa — vira Effect Style                |
 

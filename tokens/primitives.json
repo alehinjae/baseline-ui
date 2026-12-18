@@ -1,5 +1,5 @@
 {
-  "$description": "Camada 1 — primitivos. Valores brutos, sem significado de uso. Nenhum componente consome daqui diretamente; só a camada semântica referencia. No Figma, vira a coleção de Variables 'Primitives' (modo único). Paleta zinc/red herdada do Tailwind — proveniência documentada no ADR 0004. Os matizes de status/categoria (blue, green, orange, purple, pink) entraram na fase 2 (ADR 0007) com 6 paradas cada: 50/200 (fundos e bordas suaves no claro), 400 (texto/preenchimento no escuro), 600/700 (preenchimento/texto no claro), 950 (fundo suave no escuro).",
+  "$description": "Camada 1 — primitivos. Valores brutos, sem significado de uso. Nenhum componente consome daqui diretamente; só a camada semântica referencia. No Figma, vira a coleção de Variables 'Primitives' (modo único). Paleta zinc/red herdada do Tailwind — proveniência documentada no ADR 0004. Os matizes de status/categoria (blue, green, orange, purple, pink, teal, indigo, lime, yellow) entraram nas specs da fase 2 e 0010 (ADRs 0007 e 0018) com 6 paradas cada: 50/200 (fundos e bordas suaves no claro), 400 (texto/preenchimento no escuro), 600/700 (preenchimento/texto no claro), 950 (fundo suave no escuro).",
   "color": {
     "$type": "color",
     "white": { "$value": "#ffffff" },
@@ -65,17 +65,52 @@
       "600": { "$value": "#db2777" },
       "700": { "$value": "#be185d" },
       "950": { "$value": "#500724" }
+    },
+    "teal": {
+      "50": { "$value": "#f0fdfa" },
+      "200": { "$value": "#99f6e4" },
+      "400": { "$value": "#2dd4bf" },
+      "600": { "$value": "#0d9488" },
+      "700": { "$value": "#0f766e" },
+      "950": { "$value": "#042f2e" }
+    },
+    "indigo": {
+      "50": { "$value": "#eef2ff" },
+      "200": { "$value": "#c7d2fe" },
+      "400": { "$value": "#818cf8" },
+      "600": { "$value": "#4f46e5" },
+      "700": { "$value": "#4338ca" },
+      "950": { "$value": "#1e1b4b" }
+    },
+    "lime": {
+      "50": { "$value": "#f7fee7" },
+      "200": { "$value": "#d9f99d" },
+      "400": { "$value": "#a3e635" },
+      "600": { "$value": "#65a30d" },
+      "700": { "$value": "#4d7c0f" },
+      "950": { "$value": "#1a2e05" }
+    },
+    "yellow": {
+      "50": { "$value": "#fefce8" },
+      "200": { "$value": "#fef08a" },
+      "400": { "$value": "#facc15" },
+      "600": { "$value": "#ca8a04" },
+      "700": { "$value": "#a16207" },
+      "950": { "$value": "#422006" }
     }
   },
   "space": {
-    "$type": "dimension",
     "1": { "$value": "4px" },
     "2": { "$value": "8px" },
     "3": { "$value": "12px" },
     "4": { "$value": "16px" },
     "5": { "$value": "24px" },
     "6": { "$value": "32px" },
-    "7": { "$value": "40px" }
+    "7": { "$value": "40px" },
+    "8": { "$value": "48px" },
+    "9": { "$value": "64px" },
+    "10": { "$value": "96px" },
+    "$type": "dimension"
   },
   "radius": {
     "$type": "dimension",
@@ -102,7 +137,9 @@
     "md": { "$value": "14px" },
     "lg": { "$value": "16px" },
     "xl": { "$value": "18px" },
-    "2xl": { "$value": "24px" }
+    "2xl": { "$value": "24px" },
+    "3xl": { "$value": "32px" },
+    "4xl": { "$value": "40px" }
   },
   "font-weight": {
     "$type": "fontWeight",
@@ -137,5 +174,56 @@
         }
       ]
     }
+  },
+  "line-height": {
+    "$type": "number",
+    "tight": { "$value": 1.2 },
+    "compact": { "$value": 1.4 },
+    "normal": { "$value": 1.5 }
+  },
+  "size": {
+    "$type": "dimension",
+    "control-sm": { "$value": "28px" },
+    "control-md": { "$value": "36px" },
+    "control-lg": { "$value": "44px" },
+    "control-touch": {
+      "$description": "Menor alvo em tela de toque. Nenhuma marca pode diminuir (ADR 0019).",
+      "$value": "44px"
+    },
+    "icon-sm": { "$value": "16px" },
+    "icon-md": { "$value": "20px" },
+    "icon-lg": { "$value": "24px" },
+    "dialog": { "$value": "420px" },
+    "reading": { "$value": "680px" },
+    "page": { "$value": "1280px" }
+  },
+  "duration": {
+    "$type": "duration",
+    "fast": { "$description": "Resposta ao cursor e ao toque.", "$value": "120ms" },
+    "base": { "$description": "Abrir, fechar e trocar de estado.", "$value": "150ms" },
+    "slow": { "$description": "Valor que muda de tamanho, como uma barra.", "$value": "300ms" },
+    "spin": { "$description": "Uma volta do indicador de espera.", "$value": "800ms" },
+    "loop": { "$description": "Um ciclo da barra sem valor.", "$value": "1400ms" }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "standard": { "$value": [0.25, 0.1, 0.25, 1] },
+    "symmetric": { "$value": [0.42, 0, 0.58, 1] }
+  },
+  "layer": {
+    "$type": "number",
+    "header": { "$value": 10 },
+    "drawer": { "$value": 20 },
+    "dialog": { "$value": 30 },
+    "popup": { "$value": 40 },
+    "toast": { "$value": 50 }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "$description": "Não viram variável CSS: @media e @container não aceitam var(). scripts/check-css.mjs garante que só estes números aparecem neles.",
+    "sm": { "$value": "640px" },
+    "md": { "$value": "768px" },
+    "lg": { "$value": "1024px" },
+    "xl": { "$value": "1280px" }
   }
 }

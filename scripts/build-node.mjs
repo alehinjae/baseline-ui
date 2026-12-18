@@ -2,6 +2,7 @@
 // instala o baseline-ui roda o servidor sem baixar o SDK do MCP.
 // dist/ e mcp-server/ ficam no mesmo nível, então o caminho relativo de
 // mcp-server/data.mjs até os dados vale nos dois lugares.
+// O mesmo vale para dist/theme.js, o comando baseline-theme (ADR 0018).
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -9,18 +10,22 @@ import { build } from 'esbuild'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 
-const { metafile } = await build({
-  absWorkingDir: root,
-  entryPoints: ['mcp-server/index.mjs'],
-  outfile: 'dist/mcp.js',
-  bundle: true,
-  platform: 'node',
-  format: 'esm',
-  target: 'node20',
-  minify: true,
-  metafile: true,
-  logLevel: 'warning',
-})
+const bundle = (entry, outfile) =>
+  build({
+    absWorkingDir: root,
+    entryPoints: [entry],
+    outfile,
+    bundle: true,
+    platform: 'node',
+    format: 'esm',
+    target: 'node20',
+    minify: true,
+    metafile: true,
+    logLevel: 'warning',
+  })
+
+const { metafile } = await bundle('mcp-server/index.mjs', 'dist/mcp.js')
+await bundle('scripts/theme-cli.mjs', 'dist/theme.js')
 
 // as licenças das bibliotecas embutidas exigem que o aviso vá junto
 const packages = new Map()
@@ -37,4 +42,6 @@ const notices = [...packages].sort().map(([title, dir]) => {
 })
 writeFileSync(join(root, 'dist/mcp.LICENSES.txt'), `${notices.join('\n\n---\n\n')}\n`)
 
-console.log(`dist/mcp.js: servidor MCP com ${packages.size} bibliotecas embutidas`)
+console.log(
+  `dist/mcp.js: servidor MCP com ${packages.size} bibliotecas embutidas; dist/theme.js pronto`,
+)

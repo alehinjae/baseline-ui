@@ -46,7 +46,22 @@ try {
     }
   }
 
-  // 2 — o servidor sobe sem node_modules e responde com os dados do pacote
+  // 2 — os componentes, o CSS e o comando de marca funcionam fora daqui
+  for (const file of ['dist/index.js', 'dist/index.d.ts', 'dist/styles.css']) {
+    check(existsSync(join(pkg, file)), `${file} não foi no pacote`)
+  }
+  const brandCss = join(temp, 'marca.css')
+  execFileSync(
+    process.execPath,
+    [join(pkg, 'dist/theme.js'), join(pkg, 'examples/theme/feira.theme.json'), brandCss],
+    { stdio: ['ignore', 'ignore', 'inherit'] },
+  )
+  check(
+    readFileSync(brandCss, 'utf8').includes('@layer baseline.theme'),
+    'baseline-theme não gerou o CSS da marca',
+  )
+
+  // 3 — o servidor sobe sem node_modules e responde com os dados do pacote
   await client.connect(
     new StdioClientTransport({
       command: process.execPath,

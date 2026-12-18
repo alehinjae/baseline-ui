@@ -1,0 +1,38 @@
+# Ao criar a etiqueta de uma versão, monta o pacote e o anexa à versão no
+# GitHub (ADR 0020). Quem instala por ele não roda build nem script nenhum.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: A etiqueta é a versão do package.json
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+
+      # o prepare do npm ci já monta o pacote
+      - run: npm ci
+
+      - run: npm run test
+
+      - run: npm run test:scripts
+
+      - run: npm run check-package
+
+      - run: npm pack --ignore-scripts
+
+      - run: gh release create "$GITHUB_REF_NAME" "baseline-ui-${GITHUB_REF_NAME#v}.tgz" --title "$GITHUB_REF_NAME" --notes "Mudanças em CHANGELOG.md."
+        env:
+          GH_TOKEN: ${{ github.token }}

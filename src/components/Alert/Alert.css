@@ -13,7 +13,7 @@
 
 .bl-alert-icon {
   font-weight: var(--bl-font-weight-semibold);
-  line-height: 1.5;
+  line-height: var(--bl-line-height-normal);
   user-select: none;
 }
 
@@ -30,7 +30,7 @@
 }
 
 .bl-alert-content {
-  line-height: 1.5;
+  line-height: var(--bl-line-height-normal);
 }
 
 .bl-alert[data-bl-variant='info'] {

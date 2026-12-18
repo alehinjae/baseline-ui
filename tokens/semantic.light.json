@@ -1,5 +1,5 @@
 {
-  "$description": "Camada 2 — semânticos, modo claro (tema white: branco + cinzas zinc, contraste verificado por scripts/check-contrast.mjs no build — ADR 0006). Todo valor é um alias {caminho} para um primitivo; é isto que os componentes consomem. No Figma, vira a coleção de Variables 'Semantic', modo 'Light'. Este arquivo e o semantic.dark.json precisam ter exatamente as mesmas chaves — o build falha se divergirem. Fase 2 (ADR 0007): tokens de status (info/success/warning + danger-soft) para Alert/Progress/Badge, e matizes decorativos (purple/pink) para categorias visuais como os tipos do calendário de planejamento.",
+  "$description": "Camada 2 — semânticos, modo claro (tema white: branco + cinzas zinc, contraste verificado por scripts/check-contrast.mjs no build — ADR 0006). Todo valor é um alias {caminho} para um primitivo; é isto que os componentes consomem. No Figma, vira a coleção de Variables 'Semantic', modo 'Light'. Este arquivo e o semantic.dark.json precisam ter exatamente as mesmas chaves — o build falha se divergirem. Fase 2 (ADR 0007): tokens de status (info/success/warning + danger-soft) para Alert/Progress/Badge, e seis cores de categoria sem significado próprio (category-1 a 6, ADR 0018).",
   "color": {
     "$type": "color",
     "bg": { "$value": "{color.white}" },
@@ -27,11 +27,23 @@
     "warning-soft-text": { "$value": "{color.orange.700}" },
     "warning-soft-border": { "$value": "{color.orange.200}" },
     "warning-solid": { "$value": "{color.orange.600}" },
-    "purple-soft-bg": { "$value": "{color.purple.50}" },
-    "purple-soft-text": { "$value": "{color.purple.700}" },
-    "purple-soft-border": { "$value": "{color.purple.200}" },
-    "pink-soft-bg": { "$value": "{color.pink.50}" },
-    "pink-soft-text": { "$value": "{color.pink.700}" },
-    "pink-soft-border": { "$value": "{color.pink.200}" }
+    "category-1-soft-bg": { "$value": "{color.purple.50}" },
+    "category-1-soft-text": { "$value": "{color.purple.700}" },
+    "category-1-soft-border": { "$value": "{color.purple.200}" },
+    "category-2-soft-bg": { "$value": "{color.pink.50}" },
+    "category-2-soft-text": { "$value": "{color.pink.700}" },
+    "category-2-soft-border": { "$value": "{color.pink.200}" },
+    "category-3-soft-bg": { "$value": "{color.teal.50}" },
+    "category-3-soft-text": { "$value": "{color.teal.700}" },
+    "category-3-soft-border": { "$value": "{color.teal.200}" },
+    "category-4-soft-bg": { "$value": "{color.indigo.50}" },
+    "category-4-soft-text": { "$value": "{color.indigo.700}" },
+    "category-4-soft-border": { "$value": "{color.indigo.200}" },
+    "category-5-soft-bg": { "$value": "{color.lime.50}" },
+    "category-5-soft-text": { "$value": "{color.lime.700}" },
+    "category-5-soft-border": { "$value": "{color.lime.200}" },
+    "category-6-soft-bg": { "$value": "{color.yellow.50}" },
+    "category-6-soft-text": { "$value": "{color.yellow.700}" },
+    "category-6-soft-border": { "$value": "{color.yellow.200}" }
   }
 }

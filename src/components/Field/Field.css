@@ -19,8 +19,10 @@
   /* border-strong (≥3:1): a borda delimita o campo de entrada — WCAG 1.4.11 */
   border: 1px solid var(--bl-color-border-strong);
   border-radius: var(--bl-radius-md);
+  box-sizing: border-box;
+  min-height: var(--bl-size-control-md);
   padding: var(--bl-space-2) var(--bl-space-3);
-  transition: border-color 0.12s ease;
+  transition: border-color var(--bl-duration-fast) var(--bl-easing-standard);
 }
 /* abaixo de 16px, o iPhone amplia a página quando o campo recebe foco */
 @media (pointer: coarse) {

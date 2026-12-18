@@ -31,13 +31,13 @@ design values from `--bl-*` custom properties on `:root` (defined in
 | Family | Examples                                                                                                                     |
 | ------ | ---------------------------------------------------------------------------------------------------------------------------- |
 | Color  | `--bl-color-bg`, `--bl-color-text`, `--bl-color-border`, `--bl-color-accent`, `--bl-color-danger`, `--bl-color-info-soft-bg` |
-| Space  | `--bl-space-1` … `--bl-space-7` (drives `Stack`/`Grid` `gap`, `Card` `padding`)                                              |
+| Space  | `--bl-space-1` … `--bl-space-10` (drives `Stack`/`Grid` `gap`, `Card` `padding`)                                             |
 | Radius | `--bl-radius-md`, `--bl-radius-lg`                                                                                           |
 | Shadow | `--bl-shadow-card`, `--bl-shadow-popup`                                                                                      |
 | Font   | `--bl-font-sans`, `--bl-font-weight-medium`                                                                                  |
 
 Colors are two-layer tokens (W3C format): a `primitive` scale (`zinc`,
-`red`, `blue`, `green`, `orange`, `purple`, `pink`) aliased by a `semantic`
+`red`, `blue`, `green`, `orange`, …) aliased by a `semantic`
 layer (`bg`, `text`, `border`, `danger-soft-bg`, `info-soft-text`, …) that
 switches per light/dark theme. Never reach for a primitive color directly in
 a composition — use the semantic name, the same way the components
