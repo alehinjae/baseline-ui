@@ -21,3 +21,4 @@
 2026-12-18 02:20 [Claude Code] início — entrega 3 do site: Fundamentos, Usar com IA, Qualidade e Novidades
 2026-12-18 02:34 [Claude Code] fim — entrega 3 do site construída na branch site-foundations, sem commit: Fundamentos, IA, Qualidade e Novidades, mais testes de foco, movimento e área de toque em navegador real. Aguarda aprovação do visual.
 2026-12-18 02:51 [Claude Code] início — visual da entrega 3 aprovado; commit, PR e publicação no site fechado
+2026-12-18 03:03 [Claude Code] fim — entrega 3 na main (PR #10) e no ar, com acesso fechado. A junção não disparou a publicação automática: publicado por disparo manual no Workers Builds. Falta liberar o repositório para o aplicativo da Cloudflare no GitHub (causa provável).
