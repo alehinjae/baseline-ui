@@ -10,3 +10,8 @@
 2026-12-18 00:30 [Claude Code] fim — spec 0007 pronta, sem commit: servidor MCP embutido em dist/mcp.js (arquivo único, sem dependência nova), guias e docs no pacote, check-package no CI; ADR 0015 (proposta) substitui o 0012. Testado por instalação Git em projetos vazios com npm e pnpm. 102/102 testes + 10 do MCP. Falta conectar num produto.
 2026-12-18 00:46 [Claude Code] fim — PR #7 mesclado na main (b681f39): specs 0006 e 0007, ButtonLink, correções de componentes e MCP no pacote. CI do PR verde. Falta: marcar ADRs 0013–0015 como aceitos, criar versão nova e conectar o MCP num produto.
 2026-12-18 00:49 [Claude Code] início — preparar a versão 0.10.0
+2026-12-18 00:57 [Claude Code] fim — versão 0.10.0 publicada: PR #8 na main (51f1984) e tag v0.10.0. Falta conectar o MCP num produto e criar a página própria.
+2026-12-18 01:05 [Claude Code] fim — plano do site do baseline-ui escrito (spec 0008, rascunho), com protótipo descartável testado em Astro. Nada construído nem publicado; aguarda aprovação de endereço, acesso e visual.
+2026-12-18 01:12 [Claude Code] início — spec 0008 aprovada: construir a entrega 1 do site (Visão e Componentes)
+2026-12-18 01:25 [Claude Code] fim — entrega 1 da spec 0008 pronta em site/: Visão, tela geral e uma página por componente, com 42 testes em navegador real e job no CI. Sem commit e sem publicação; aguarda aprovação do visual.
+2026-12-18 01:34 [Claude Code] visual da entrega 1 do site aprovado; PR aberto. Próximo: publicar fechado em baseline.injae.me.

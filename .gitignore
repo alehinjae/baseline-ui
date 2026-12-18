@@ -5,6 +5,12 @@ coverage/
 .DS_Store
 audit/
 
+# site
+.astro/
+.wrangler/
+test-results/
+playwright-report/
+
 # design-sync (claude.ai/design)
 .ds-sync/
 ds-bundle/

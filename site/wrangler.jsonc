@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "baseline-ui",
+  "compatibility_date": "2026-12-17",
+  // só arquivos estáticos: não há código rodando no servidor
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+  },
+  "routes": [{ "pattern": "baseline.injae.me", "custom_domain": true }],
+  // o acesso é controlado no endereço acima: nenhum outro pode abrir o site
+  "workers_dev": false,
+  "preview_urls": false,
+}

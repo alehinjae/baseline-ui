@@ -1,0 +1,18 @@
+# Site do baseline-ui
+
+Mostra os componentes ao vivo e a visão do projeto. Lê o manifest e os
+exemplos da raiz: para mudar o que aparece sobre um componente, mude lá.
+
+```bash
+cd site
+npm install
+npm run dev      # abre em http://localhost:4321
+npm run check    # tipos
+npm run build    # gera dist/
+npm run test     # Playwright sobre o dist/, com o Chrome instalado
+```
+
+A cada mudança na `main`, a Cloudflare gera e publica o site em
+`baseline.injae.me`. O acesso é fechado por uma regra do Cloudflare Access.
+
+As decisões estão no [ADR 0016](../docs/decisions/0016-site-neste-repositorio-com-astro.md).

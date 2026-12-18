@@ -1,0 +1,42 @@
+---
+import { ButtonLink } from 'baseline-ui'
+import Exemplo from '../components/Exemplo'
+import Base from '../layouts/Base.astro'
+import { componentes, endereco } from '../lib/dados'
+---
+
+<Base
+  descricao="Design system em React com acessibilidade verificada no build. Veja todos os componentes ao vivo."
+  secao="componentes"
+>
+  <div class="abertura">
+    <h1>Acessibilidade não é revisada, é compilada.</h1>
+    <p>
+      O baseline-ui é um design system em React com {componentes.length} componentes. Se o contraste das
+      cores quebra ou um componente foge do próprio contrato, o build falha.
+    </p>
+    <div class="abertura-acoes">
+      <ButtonLink size="lg" href="#componentes">Ver os componentes</ButtonLink>
+      <ButtonLink size="lg" variant="outline" href="/visao/">Ler a visão</ButtonLink>
+    </div>
+  </div>
+
+  <h2 id="componentes" class="galeria-titulo">Componentes</h2>
+  <ul class="galeria">
+    {
+      componentes.map(({ nome, usage }) => (
+        <li>
+          <div class="galeria-previa" data-previa>
+            <div>
+              <Exemplo client:visible arquivo={usage.examples[0].file} />
+            </div>
+          </div>
+          <h3>
+            <a href={endereco(nome)}>{nome}</a>
+          </h3>
+          <p>{usage.summary}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

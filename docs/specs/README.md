@@ -38,8 +38,9 @@ Template em [`_template/`](./_template/).
 | [0005](./0005-baseline-ui-mcp/spec.md)                   | baseline-ui-mcp                   | done   | Servidor MCP expondo manifest + tokens + garantias                              |
 | [0006](./0006-usage-rules-and-examples/spec.md)          | usage-rules-and-examples          | done   | Regras de uso e exemplos testados no manifest, nas docs e no MCP                |
 | [0007](./0007-mcp-in-the-package/spec.md)                | mcp-in-the-package                | active | Servidor MCP e guias para IA dentro do pacote instalado                         |
+| [0008](./0008-showcase-site/spec.md)                     | showcase-site                     | active | Site do baseline-ui: componentes ao vivo, fundamentos, IA e qualidade           |
 
-Ordem de execução: 0001 → 0002 → 0003 → 0004 → 0005 → 0006 → 0007 — cada `spec.md`
+Ordem de execução: 0001 → 0002 → 0003 → 0004 → 0005 → 0006 → 0007 → 0008 — cada `spec.md`
 explica o porquê da posição na fila na própria seção "Por que essa
 ordem".
 

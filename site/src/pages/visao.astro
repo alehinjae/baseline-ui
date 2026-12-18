@@ -1,0 +1,177 @@
+---
+import { Badge } from 'baseline-ui'
+import Base from '../layouts/Base.astro'
+import { componentes } from '../lib/dados'
+
+// use-render só troca a tag: não traz comportamento
+const comMotor = componentes.filter((c) => c.base && !c.base.endsWith('/use-render')).length
+
+const situacoes = {
+  pronta: { texto: 'Pronta', cor: 'green' },
+  parcial: { texto: 'Parcial', cor: 'orange' },
+  ideia: { texto: 'Ideia', cor: 'gray' },
+} as const
+
+// De cima para baixo, como uma construção: a base fica no fim.
+const planos = [
+  {
+    id: 'liquido',
+    nome: 'Líquido',
+    resumo: 'Cada marca decide.',
+    camadas: [
+      {
+        numero: 6,
+        nome: 'Efeitos',
+        oQue: 'Onda, distorção, brilho.',
+        hoje: 'Serão opcionais e só carregam quando usados.',
+        situacao: 'ideia',
+      },
+      {
+        numero: 5,
+        nome: 'Material',
+        oQue: 'Opaco, vidro, fluido.',
+        hoje: 'Toda superfície ainda é opaca.',
+        situacao: 'ideia',
+      },
+      {
+        numero: 4,
+        nome: 'Movimento',
+        oQue: 'Duração, curva, mola.',
+        hoje: 'Existe em cada componente, mas ainda não virou token.',
+        situacao: 'parcial',
+      },
+      {
+        numero: 3,
+        nome: 'Tokens',
+        oQue: 'Cor, espaço, letra, canto, sombra.',
+        hoje: 'Claro e escuro funcionam. Trocar de marca é o próximo passo.',
+        situacao: 'parcial',
+      },
+    ],
+  },
+  {
+    id: 'solido',
+    nome: 'Sólido',
+    resumo: 'Igual em toda marca.',
+    camadas: [
+      {
+        numero: 2,
+        nome: 'Estado',
+        oQue: 'Aberto, marcado, desativado.',
+        hoje: 'O componente avisa, e as camadas de cima reagem.',
+        situacao: 'pronta',
+      },
+      {
+        numero: 1,
+        nome: 'Comportamento',
+        oQue: 'Teclado, foco, leitor de tela.',
+        hoje: `${comMotor} componentes usam o Base UI; os outros, HTML comum.`,
+        situacao: 'pronta',
+      },
+    ],
+  },
+] as const
+---
+
+<Base
+  titulo="Visão"
+  descricao="Sólido no que importa, livre no resto: as camadas do baseline-ui, o papel da IA e para onde ele vai."
+  secao="visao"
+>
+  <article class="visao">
+    <div class="abertura">
+      <h1>Sólido no que importa,<br />livre no resto.</h1>
+      <p>
+        O que um componente é e como ele funciona fica fixo. A aparência pode mudar à vontade: de uma
+        marca para outra, de um ano para outro, e um dia pelas mãos de uma IA.
+      </p>
+    </div>
+
+    <section>
+      <h2>Seis camadas, dois planos</h2>
+      <p class="texto">
+        Um botão continua sendo um botão em qualquer marca: recebe foco, responde ao teclado e diz o
+        próprio nome. Isso é sólido. Cor, forma e movimento são líquidos. Quando os dois entram em
+        conflito, o sólido vence: um botão nunca pode parecer pronto para o clique sem estar.
+      </p>
+
+      <div class="planos">
+        {
+          planos.map((plano) => (
+            <section class="plano" data-plano={plano.id} aria-labelledby={`plano-${plano.id}`}>
+              <header>
+                <h3 id={`plano-${plano.id}`}>{plano.nome}</h3>
+                <p>{plano.resumo}</p>
+              </header>
+              <ol reversed start={plano.camadas[0].numero}>
+                {plano.camadas.map((camada) => (
+                  <li>
+                    <span class="camada-numero" aria-hidden="true">
+                      {camada.numero}
+                    </span>
+                    <div class="camada-nome">
+                      <h4>{camada.nome}</h4>
+                      <p>{camada.oQue}</p>
+                    </div>
+                    <p class="camada-hoje">{camada.hoje}</p>
+                    <Badge variant={situacoes[camada.situacao].cor}>
+                      {situacoes[camada.situacao].texto}
+                    </Badge>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))
+        }
+      </div>
+    </section>
+
+    <section>
+      <h2>A IA propõe, o contrato decide</h2>
+      <div class="texto">
+        <p>
+          Uma IA pode criar a aparência de uma tela em segundos. Ela também pode apagar o contraste,
+          esconder o foco ou inventar um componente. Por isso, o que importa está escrito de um jeito
+          que uma máquina consegue ler e conferir.
+        </p>
+        <p>
+          <strong>Hoje,</strong> uma IA já consulta os componentes, os tokens e as regras pelo servidor
+          MCP, e o build reprova cores sem contraste. <strong>O próximo passo</strong> é ela variar o visual
+          de um componente, com um validador que só deixa passar o que respeita o contrato.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>O acordo de todo efeito</h2>
+      <p class="texto">
+        O botão não conhece a onda que passa por ele. Ele só avisa que foi pressionado, e o efeito
+        desenha. Para entrar aqui, todo efeito terá de cumprir seis pontos:
+      </p>
+      <ul class="marcada texto">
+        <li>Não altera foco, clique nem leitura de tela.</li>
+        <li>Mantém o texto legível no pior momento da animação.</li>
+        <li>Respeita quem pede menos movimento.</li>
+        <li>Tem uma versão simples para navegadores sem suporte.</li>
+        <li>Tem limite de peso e só carrega quando usado.</li>
+        <li>Se falhar, o componente continua funcionando.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Feito para durar</h2>
+      <div class="texto">
+        <p>
+          Bibliotecas passam, e os padrões da web ficam. O que torna este projeto duradouro não é ser
+          dono de cada linha, é ser dono do contrato.
+        </p>
+        <p>
+          <strong>Hoje,</strong> o comportamento de {comMotor} dos {componentes.length} componentes se apoia
+          no Base UI, mantido por uma equipe dedicada. <strong>A direção</strong> é fazer dele um motor substituível:
+          testes próprios definem como cada peça deve se comportar, e uma base nossa pode entrar, uma
+          peça por vez, quando passar nos mesmos testes.
+        </p>
+      </div>
+    </section>
+  </article>
+</Base>

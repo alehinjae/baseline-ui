@@ -17,6 +17,7 @@ export default tseslint.config(
       'coverage/**',
       'audit/**',
       'node_modules/**',
+      'site/{dist,.astro,.wrangler,test-results,playwright-report}/**',
       'src/tokens.css',
       // gerado pelo Claude Design (claude.ai/design) sincronizando com o
       // design system — não é código nosso, já ignorado no .gitignore
@@ -29,7 +30,12 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   {
     // scripts/*.mjs e configs de build/teste rodam em Node, não no navegador
-    files: ['scripts/**/*.mjs', 'mcp-server/**/*.mjs', '*.config.{js,ts,mjs}', 'eslint.config.js'],
+    files: [
+      'scripts/**/*.mjs',
+      'mcp-server/**/*.mjs',
+      '**/*.config.{js,ts,mjs}',
+      'eslint.config.js',
+    ],
     languageOptions: { globals: globals.node },
   },
   {
