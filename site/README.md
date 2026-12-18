@@ -12,4 +12,7 @@ npm run build    # gera dist/
 npm run test     # Playwright sobre o dist/, com o Chrome instalado
 ```
 
+A cada mudança na `main`, a Cloudflare gera e publica o site em
+`baseline.injae.me`. O acesso é fechado por uma regra do Cloudflare Access.
+
 As decisões estão no [ADR 0016](../docs/decisions/0016-site-neste-repositorio-com-astro.md).
