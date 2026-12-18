@@ -1,52 +1,59 @@
-# baseline-ui-mcp
+# Servidor MCP do baseline-ui
 
-Servidor MCP do baseline-ui. Expõe `baseline.manifest.json`,
-`tokens/*.json` e `docs/guarantees.json` como tools consultáveis, pra um
-agente de IA não precisar ler arquivos direto do `node_modules`. Ver
-[docs/specs/0005-baseline-ui-mcp/](../docs/specs/0005-baseline-ui-mcp/)
-e [ADR 0012](../docs/decisions/0012-mcp-server-como-subpacote-separado.md)
-(por que é um subpacote separado, com dependências próprias).
+Dá a um agente de IA as regras de uso, os exemplos, os tokens e as garantias
+de acessibilidade do baseline-ui, na versão instalada no projeto. Vem pronto
+no pacote, em `dist/mcp.js`: não há nada a mais para instalar e ele não
+acessa a rede ([ADR 0015](../docs/decisions/0015-mcp-embutido-no-pacote.md)).
+
+## Conectar num projeto
+
+1. Instale ou atualize o baseline-ui.
+2. Crie ou complete o `.mcp.json` na raiz do projeto:
+
+   ```json
+   {
+     "mcpServers": {
+       "baseline-ui": {
+         "command": "node",
+         "args": ["node_modules/baseline-ui/dist/mcp.js"]
+       }
+     }
+   }
+   ```
+
+3. Reabra o agente e aprove o servidor, se ele perguntar.
+4. No `AGENTS.md` ou `CLAUDE.md` do projeto, acrescente:
+
+   ```md
+   Antes de criar ou mudar interface, consulte o MCP `baseline-ui`:
+   `list_components` e depois `get_component` para cada componente usado.
+   ```
+
+Outros clientes MCP usam o mesmo comando, na configuração de cada um.
+
+**Com pnpm**, a instalação pelo GitHub precisa de permissão para montar o
+pacote. No `package.json` do projeto:
+`"pnpm": { "onlyBuiltDependencies": ["baseline-ui"] }`.
+
+**Com uma cópia do pacote dentro do projeto**, copie tudo o que
+`npm pack` gera, e não só `dist/`: o servidor lê o manifest, os exemplos, os
+tokens e `docs/guarantees.json`.
 
 ## Tools
 
-- `list_components` — resumo dos 14 componentes (tipo, partes, props, estados).
-- `get_component(name)` — contrato completo de um componente, idêntico ao
-  que está em `baseline.manifest.json`.
-- `get_tokens()` — tokens primitivos e semânticos, modos claro e escuro.
-- `get_guarantees(component?)` — garantias de acessibilidade verificadas
-  (foco, contraste, motion, área de toque), citando o ADR/script que
-  comprova cada uma. Sem argumento, retorna o mapa inteiro.
+- `list_components`: o que existe e para que serve.
+- `get_component(name)`: quando usar, regras, teclado, exemplos com código e
+  contrato técnico. Para nomes que não existem, como `Modal`, diz o que usar.
+- `get_tokens()`: tokens primitivos e semânticos, nos modos claro e escuro.
+- `get_guarantees(component?)`: garantias de acessibilidade verificadas, com
+  o ADR ou script que comprova cada uma.
 
-## Instalar e rodar
+## Desenvolver
 
-Dentro desta pasta (as dependências do MCP não entram no
-`package.json` raiz do baseline-ui — ver ADR 0012):
-
-```bash
-npm install
-```
-
-## Registrar num projeto consumidor
-
-No `.mcp.json` do projeto que consome o baseline-ui:
-
-```json
-{
-  "mcpServers": {
-    "baseline-ui": {
-      "command": "node",
-      "args": ["node_modules/baseline-ui/mcp-server/index.mjs"]
-    }
-  }
-}
-```
-
-(Ajuste o caminho se o baseline-ui estiver em outro lugar — ex.: um
-clone local em vez de `node_modules`.)
-
-## Testar
+No repositório, o `.mcp.json` aponta para `mcp-server/index.mjs`, o código
+antes de ser embutido. `npm run build` gera `dist/mcp.js`.
 
 ```bash
-npm test    # tools/*.test.mjs — funções isoladas, contra os dados reais do repo
-npm run smoke  # sobe o servidor de verdade via stdio e chama as 4 tools
+npm run test:mcp       # cada tool, contra os dados reais
+npm run check-package  # empacota e conversa com o servidor fora do repositório
 ```

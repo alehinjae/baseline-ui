@@ -1,6 +1,7 @@
 // Gera docs/components/*.md a partir de baseline.manifest.json — nunca lê
-// .tsx/.css diretamente, pra não duplicar o que check-manifest.mjs já
-// garante consistente (única fonte: o manifest). Mesma disciplina de
+// o .tsx/.css dos componentes, pra não duplicar o que check-manifest.mjs já
+// garante consistente (única fonte: o manifest). Os exemplos vêm dos
+// arquivos de examples/ que o manifest cita (ADR 0013). Mesma disciplina de
 // scripts/build-tokens.mjs: saída marcada "ARQUIVO GERADO", nunca editada
 // à mão — rodar o script de novo é a única forma de atualizar.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from 'node:fs'
@@ -13,9 +14,9 @@ import { tokenFile } from './token-source.mjs'
 // `npm run build` de novo (que roda este script) produziria markdown cru
 // que reprova `npm run format:check` no CI toda vez, mesmo sem nenhuma
 // mudança real de conteúdo.
-const prettierConfig = await prettier.resolveConfig(
-  join(dirname(fileURLToPath(import.meta.url)), '..'),
-)
+// resolveConfig recebe um arquivo: com uma pasta ele não acha o .prettierrc, e
+// o código dos exemplos sairia no estilo padrão do Prettier.
+const prettierConfig = await prettier.resolveConfig(fileURLToPath(import.meta.url))
 const fmt = (content, filepath) => prettier.format(content, { ...prettierConfig, filepath })
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -42,12 +43,58 @@ function renderProps(props) {
     const on = p.on ? ` (em \`${p.on}\`)` : ''
     return `| \`${name}\`${on} | ${values} | \`${p.default}\` | \`${p.dataAttribute}\` |`
   })
-  return `## Props
+  const guides = Object.entries(props)
+    .filter(([, p]) => p.guide)
+    .map(
+      ([name, p]) => `#### Quando usar cada \`${name}\`
+
+| Valor | Quando usar |
+|---|---|
+${p.values.map((v) => `| \`${v}\` | ${p.guide[v]} |`).join('\n')}
+`,
+    )
+  return `### Props
 
 | Nome | Valores | Default | Data-attribute |
 |---|---|---|---|
 ${rows.join('\n')}
-`
+
+${guides.join('\n')}`
+}
+
+const bullets = (items) => items.map((i) => `- ${i}`).join('\n')
+
+// vira link a primeira menção solta ao componente; dentro de `código`, não dá
+// pra linkar, então o link vai no fim
+function linkTo({ instead, component }) {
+  if (!component) return instead
+  const link = `[${component}](./${component}.md)`
+  const mention = new RegExp(`(?<![\`.<\\w])${component}(?![\`.\\w]\\w)`)
+  return mention.test(instead) ? instead.replace(mention, link) : `${instead} Veja ${link}.`
+}
+
+function renderUsage(usage) {
+  const rules = (level) => usage.rules.filter((r) => r.level === level).map((r) => r.rule)
+  const sections = [
+    `## Quando usar\n\n${bullets(usage.useWhen)}`,
+    `## Quando não usar\n\n| Situação | Em vez disso |\n|---|---|\n${usage.avoidWhen
+      .map((a) => {
+        return `| ${a.when} | ${linkTo(a)} |`
+      })
+      .join('\n')}`,
+  ]
+  if (rules('must').length) sections.push(`## Obrigatório\n\n${bullets(rules('must'))}`)
+  if (rules('should').length) sections.push(`## Recomendado\n\n${bullets(rules('should'))}`)
+  if (usage.keyboard?.length) {
+    const rows = usage.keyboard.map((k) => `| ${k.keys} | ${k.action} |`).join('\n')
+    sections.push(`## Teclado\n\n| Tecla | O que faz |\n|---|---|\n${rows}`)
+  }
+  const examples = usage.examples.map((e) => {
+    const code = readFileSync(join(root, e.file), 'utf8').trim()
+    return `### ${e.title}\n\n\`\`\`tsx\n${code}\n\`\`\`\n\nArquivo: [\`${e.file}\`](../../${e.file})`
+  })
+  sections.push(`## Exemplos\n\n${examples.join('\n\n')}`)
+  return `${sections.join('\n\n')}\n`
 }
 
 function renderParts(parts) {
@@ -56,7 +103,7 @@ function renderParts(parts) {
     const note = p.note ? ` — ${p.note}` : ''
     return `| \`${name}\` | ${p.styled ? 'sim' : 'não (reexportado puro do Base UI)'} | ${cls}${note} |`
   })
-  return `## Partes
+  return `### Partes
 
 | Parte | Estilizada pelo baseline-ui | Classe CSS |
 |---|---|---|
@@ -65,7 +112,12 @@ ${rows.join('\n')}
 }
 
 function renderComponent(name, c) {
-  const lines = [header(name)]
+  const lines = [
+    header(name),
+    `${c.usage.summary}\n`,
+    renderUsage(c.usage),
+    '## Contrato técnico\n',
+  ]
 
   lines.push(
     c.base
@@ -79,7 +131,7 @@ function renderComponent(name, c) {
   if (c.props) lines.push(renderProps(c.props))
 
   if (c.states?.length) {
-    lines.push(`## Estados\n\n${c.states.map((s) => `- \`${s}\``).join('\n')}\n`)
+    lines.push(`### Estados\n\n${c.states.map((s) => `- \`${s}\``).join('\n')}\n`)
   }
 
   if (c.tokens?.length) {
@@ -92,7 +144,7 @@ function renderComponent(name, c) {
     const rows = [...byFile.entries()]
       .map(([file, toks]) => toks.map((t) => `| \`${t}\` | \`${file}\` |`).join('\n'))
       .join('\n')
-    lines.push(`## Tokens consumidos\n\n| Token | Origem |\n|---|---|\n${rows}\n`)
+    lines.push(`### Tokens consumidos\n\n| Token | Origem |\n|---|---|\n${rows}\n`)
   }
 
   return lines.join('\n')
@@ -108,7 +160,17 @@ const index = `<!-- ARQUIVO GERADO — não edite à mão. Fonte: baseline.manif
 
 # Componentes (${names.length})
 
-${names.map((n) => `- [${n}](./${n}.md)`).join('\n')}
+| Componente | Para que serve |
+|---|---|
+${names.map((n) => `| [${n}](./${n}.md) | ${manifest.components[n].usage.summary} |`).join('\n')}
+
+## O que ainda não existe
+
+Nomes comuns em outras bibliotecas que o baseline-ui **não** exporta.
+
+| Nome | O que fazer |
+|---|---|
+${manifest.notAvailable.map((n) => `| \`${n.name}\` | ${n.instead} |`).join('\n')}
 `
 const indexPath = join(outDir, 'README.md')
 writeFileSync(indexPath, await fmt(index, indexPath))

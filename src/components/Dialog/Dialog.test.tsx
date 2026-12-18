@@ -1,6 +1,7 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { createRef } from 'react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Button } from '../Button/Button'
 import * as Dialog from './Dialog'
 
@@ -37,7 +38,9 @@ describe('Dialog', () => {
     render(<Example />)
     await userEvent.click(screen.getByRole('button', { name: 'Abrir' }))
     const dialog = screen.getByRole('dialog')
-    expect(dialog.contains(document.activeElement)).toBe(true)
+    // o Base UI move o foco no quadro de animação seguinte
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Cancelar' })).toHaveFocus())
+    expect(dialog).toContainElement(document.activeElement as HTMLElement)
   })
 
   it('fecha com Escape e devolve o foco ao trigger', async () => {
@@ -55,5 +58,59 @@ describe('Dialog', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Abrir' }))
     await userEvent.click(screen.getByRole('button', { name: 'Cancelar' }))
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('className soma à classe do baseline-ui em todas as partes estilizadas', () => {
+    render(
+      <Dialog.Root open>
+        <Dialog.Portal>
+          <Dialog.Backdrop className="a" data-testid="backdrop" />
+          <Dialog.Popup className="b">
+            <Dialog.Title className="c">Título</Dialog.Title>
+            <Dialog.Description className="d">Descrição</Dialog.Description>
+          </Dialog.Popup>
+        </Dialog.Portal>
+      </Dialog.Root>,
+    )
+    expect(screen.getByTestId('backdrop')).toHaveClass('bl-dialog-backdrop', 'a')
+    expect(screen.getByRole('dialog')).toHaveClass('bl-dialog-popup', 'b')
+    expect(screen.getByText('Título')).toHaveClass('bl-dialog-title', 'c')
+    expect(screen.getByText('Descrição')).toHaveClass('bl-dialog-description', 'd')
+  })
+
+  describe('com conteúdo mais alto que a tela', () => {
+    afterEach(() => vi.restoreAllMocks())
+
+    // jsdom não calcula layout: simula um popup que precisa rolar
+    function simulateOverflow() {
+      vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(900)
+      vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(400)
+    }
+
+    it('foca o próprio popup, para abrir no topo e não no botão do fim', async () => {
+      simulateOverflow()
+      render(<Example />)
+      await userEvent.click(screen.getByRole('button', { name: 'Abrir' }))
+      await waitFor(() => expect(screen.getByRole('dialog')).toHaveFocus())
+    })
+
+    it('respeita o initialFocus e o ref de quem usa', async () => {
+      simulateOverflow()
+      const popup = createRef<HTMLDivElement>()
+      const target = createRef<HTMLButtonElement>()
+      render(
+        <Dialog.Root defaultOpen>
+          <Dialog.Portal>
+            <Dialog.Popup ref={popup} initialFocus={target}>
+              <Dialog.Title>Título</Dialog.Title>
+              <button>Primeiro</button>
+              <button ref={target}>Escolhido</button>
+            </Dialog.Popup>
+          </Dialog.Portal>
+        </Dialog.Root>,
+      )
+      await waitFor(() => expect(screen.getByRole('button', { name: 'Escolhido' })).toHaveFocus())
+      expect(popup.current).toBe(screen.getByRole('dialog'))
+    })
   })
 })

@@ -17,16 +17,131 @@
       }
     }
   },
+  "notAvailable": [
+    { "name": "Input", "instead": "Use `Field.Control`." },
+    {
+      "name": "Textarea",
+      "instead": "Use `<Field.Control render={<textarea />} />`."
+    },
+    { "name": "Label", "instead": "Use `Field.Label`." },
+    {
+      "name": "Form",
+      "instead": "Use um `<form>` comum, com o padrão do exemplo `Field/formulario`."
+    },
+    { "name": "Modal", "instead": "Use Dialog." },
+    { "name": "AlertDialog", "instead": "Use Dialog com `disablePointerDismissal`." },
+    { "name": "Link", "instead": "Use `<a>`. Para dar cara de botão, use ButtonLink." },
+    { "name": "IconButton", "instead": "Use Button com `aria-label`." },
+    { "name": "Heading", "instead": "Use Text com `variant=\"h1\"` a `h4`." },
+    { "name": "Box", "instead": "Use Stack, Grid ou Card." },
+    { "name": "Tag", "instead": "Use Badge." },
+    {
+      "name": "Select",
+      "instead": "Ainda não existe. Use o componente do seu produto, vestido com os tokens `--bl-*`."
+    },
+    {
+      "name": "Checkbox",
+      "instead": "Ainda não existe. Use o componente do seu produto, vestido com os tokens `--bl-*`."
+    },
+    {
+      "name": "Radio",
+      "instead": "Ainda não existe. Use o componente do seu produto, vestido com os tokens `--bl-*`."
+    },
+    {
+      "name": "Menu",
+      "instead": "Ainda não existe. Use o componente do seu produto, vestido com os tokens `--bl-*`."
+    },
+    {
+      "name": "Tooltip",
+      "instead": "Ainda não existe. Use o componente do seu produto, vestido com os tokens `--bl-*`."
+    },
+    {
+      "name": "Popover",
+      "instead": "Ainda não existe. Use o componente do seu produto, vestido com os tokens `--bl-*`."
+    },
+    {
+      "name": "Toast",
+      "instead": "Ainda não existe. Para mensagens na própria tela, use Alert."
+    },
+    {
+      "name": "Table",
+      "instead": "Ainda não existe. Use `<table>` com os tokens `--bl-*`."
+    }
+  ],
   "components": {
     "Button": {
       "kind": "single",
       "base": "@base-ui/react/button",
+      "usage": {
+        "summary": "Dispara uma ação na própria tela: salvar, enviar, abrir um diálogo.",
+        "useWhen": ["A pessoa confirma, envia, cria, remove ou abre algo."],
+        "avoidWhen": [
+          {
+            "when": "O clique leva a outra página ou endereço.",
+            "instead": "Use ButtonLink.",
+            "component": "ButtonLink"
+          },
+          {
+            "when": "A escolha liga ou desliga algo na hora.",
+            "instead": "Use Switch.",
+            "component": "Switch"
+          },
+          {
+            "when": "A pessoa alterna entre seções da mesma tela.",
+            "instead": "Use Tabs.",
+            "component": "Tabs"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Dentro de um formulário, o botão de envio precisa de `type=\"submit\"`. O padrão é `type=\"button\"`, que não envia nada."
+          },
+          {
+            "level": "must",
+            "rule": "Não renderize um link pelo Button (`render={<a />}`): o `<a>` recebe atributos de botão e pode ser anunciado como botão. Use ButtonLink."
+          },
+          {
+            "level": "must",
+            "rule": "Botão só com ícone precisa de `aria-label`."
+          },
+          {
+            "level": "should",
+            "rule": "Use no máximo um `solid` por grupo de ações."
+          },
+          {
+            "level": "should",
+            "rule": "Comece o texto com o verbo da ação: “Salvar rascunho”, e não “OK”."
+          },
+          {
+            "level": "should",
+            "rule": "Enquanto a ação roda, use `disabled` com `focusableWhenDisabled`, para o foco não se perder."
+          }
+        ],
+        "keyboard": [{ "keys": "Enter ou Espaço", "action": "Aciona o botão." }],
+        "examples": [
+          {
+            "title": "Grupo de ações",
+            "file": "examples/Button/acoes.tsx"
+          },
+          {
+            "title": "Ação em andamento",
+            "file": "examples/Button/enviando.tsx"
+          }
+        ]
+      },
       "cssClass": "bl-button",
       "props": {
         "variant": {
           "values": ["solid", "outline", "ghost", "danger"],
           "default": "solid",
-          "dataAttribute": "data-bl-variant"
+          "dataAttribute": "data-bl-variant",
+          "guide": {
+            "solid": "Ação principal da tela ou do grupo.",
+            "outline": "Ação secundária, ao lado da principal.",
+            "ghost": "Ação discreta, como cancelar ou fechar.",
+            "danger": "Ação que apaga ou é difícil de desfazer."
+          }
         },
         "size": {
           "values": ["sm", "md", "lg"],
@@ -58,9 +173,180 @@
         "focus-ring.offset"
       ]
     },
+    "ButtonLink": {
+      "kind": "single",
+      "base": "@base-ui/react/use-render",
+      "usage": {
+        "summary": "Leva a outra página ou endereço, com a aparência de um botão.",
+        "useWhen": ["Um link precisa do destaque de um botão, como “Ver planos” ou “Criar conta”."],
+        "avoidWhen": [
+          {
+            "when": "O clique faz algo na própria tela, como salvar ou abrir um diálogo.",
+            "instead": "Use Button.",
+            "component": "Button"
+          },
+          {
+            "when": "O link está no meio de um texto.",
+            "instead": "Use um `<a>` comum."
+          },
+          {
+            "when": "O destino ainda não está disponível.",
+            "instead": "Use Text para explicar o motivo: link não tem estado desabilitado.",
+            "component": "Text"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Passe `href`, ou um `render` com o link do seu roteador. Sem destino, ele não recebe foco."
+          },
+          {
+            "level": "must",
+            "rule": "Com `render`, o elemento precisa gerar um `<a>` e repassar as props que recebe, como `<ButtonLink render={<Link href=\"/planos\" />}>`."
+          },
+          {
+            "level": "should",
+            "rule": "Diga o destino no texto: “Ver planos”, e não “Clique aqui”."
+          },
+          {
+            "level": "should",
+            "rule": "Use no máximo um `solid` por grupo de ações, somando Button e ButtonLink."
+          }
+        ],
+        "keyboard": [
+          {
+            "keys": "Enter",
+            "action": "Segue o link. Espaço rola a página, como em qualquer link."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Navegação com destaque",
+            "file": "examples/ButtonLink/navegacao.tsx"
+          }
+        ]
+      },
+      "cssClass": "bl-button-link",
+      "props": {
+        "variant": {
+          "values": ["solid", "outline", "ghost", "danger"],
+          "default": "solid",
+          "dataAttribute": "data-bl-variant",
+          "guide": {
+            "solid": "Destino principal da tela.",
+            "outline": "Destino secundário, ao lado do principal.",
+            "ghost": "Destino discreto.",
+            "danger": "Evite: navegar não apaga nada. Existe por paridade com o Button."
+          }
+        },
+        "size": {
+          "values": ["sm", "md", "lg"],
+          "default": "md",
+          "dataAttribute": "data-bl-size"
+        }
+      },
+      "states": ["hover", "focus-visible"],
+      "tokens": [
+        "color.accent",
+        "color.accent-text",
+        "color.text",
+        "color.border-strong",
+        "color.bg-subtle",
+        "color.danger",
+        "color.danger-text",
+        "space.1",
+        "space.2",
+        "space.3",
+        "space.4",
+        "space.5",
+        "radius.md",
+        "font.sans",
+        "font-size.sm",
+        "font-size.md",
+        "font-size.lg",
+        "font-weight.medium",
+        "focus-ring.width",
+        "focus-ring.offset"
+      ]
+    },
     "Dialog": {
       "kind": "compound",
       "base": "@base-ui/react/dialog",
+      "usage": {
+        "summary": "Interrompe a tela para uma decisão ou tarefa curta, com o foco preso dentro dele.",
+        "useWhen": [
+          "Confirmar algo difícil de desfazer.",
+          "Concluir uma tarefa curta sem sair da página, como renomear."
+        ],
+        "avoidWhen": [
+          {
+            "when": "É só um aviso, sem decisão.",
+            "instead": "Use Alert.",
+            "component": "Alert"
+          },
+          {
+            "when": "A tarefa tem várias etapas ou pede consultar o resto da tela.",
+            "instead": "Use uma página própria."
+          },
+          {
+            "when": "A informação é opcional e ligada a um trecho da tela.",
+            "instead": "Use Accordion.",
+            "component": "Accordion"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Inclua sempre `Dialog.Title`: é ele que dá nome ao diálogo para leitores de tela."
+          },
+          {
+            "level": "must",
+            "rule": "Inclua um `Dialog.Close` dentro do `Dialog.Popup`: leitores de tela por toque dependem dele para sair."
+          },
+          {
+            "level": "must",
+            "rule": "Mantenha `Backdrop` e `Popup` dentro de `Dialog.Portal`."
+          },
+          {
+            "level": "should",
+            "rule": "Em confirmação destrutiva, use `disablePointerDismissal` e repita a ação no botão: “Excluir projeto”, e não “Sim”."
+          },
+          {
+            "level": "should",
+            "rule": "Para estilizar `Trigger` e `Close`, passe `render={<Button />}`: sozinhos eles não têm estilo."
+          },
+          {
+            "level": "should",
+            "rule": "Com formulário, controle `open` e feche só depois que o envio der certo."
+          },
+          {
+            "level": "should",
+            "rule": "Prefira conteúdo curto. Se passar da altura da tela, o `Popup` rola por dentro e o foco começa nele, para a leitura partir do título."
+          }
+        ],
+        "keyboard": [
+          {
+            "keys": "Enter ou Espaço",
+            "action": "No gatilho, abre o diálogo e leva o foco para dentro: ao primeiro controle ou, se o conteúdo precisa rolar, ao próprio diálogo."
+          },
+          { "keys": "Tab e Shift+Tab", "action": "Percorre os controles sem sair do diálogo." },
+          { "keys": "Esc", "action": "Fecha e devolve o foco ao gatilho." }
+        ],
+        "examples": [
+          {
+            "title": "Confirmar uma exclusão",
+            "file": "examples/Dialog/confirmar-exclusao.tsx"
+          },
+          {
+            "title": "Formulário curto",
+            "file": "examples/Dialog/formulario.tsx"
+          },
+          {
+            "title": "Texto que pode passar da altura da tela",
+            "file": "examples/Dialog/texto-longo.tsx"
+          }
+        ]
+      },
       "parts": {
         "Root": { "styled": false },
         "Trigger": { "styled": false },
@@ -87,6 +373,7 @@
         "space.2",
         "space.4",
         "space.5",
+        "space.6",
         "font.sans",
         "font-size.md",
         "font-size.lg",
@@ -96,6 +383,65 @@
     "Field": {
       "kind": "compound",
       "base": "@base-ui/react/field",
+      "usage": {
+        "summary": "Campo de texto com rótulo, ajuda e erro ligados entre si.",
+        "useWhen": [
+          "A pessoa digita texto, e-mail, número, senha ou data.",
+          "Um Switch precisa de rótulo e de texto de ajuda."
+        ],
+        "avoidWhen": [
+          {
+            "when": "A resposta é só sim ou não e vale na hora.",
+            "instead": "Use Switch, com o Field em volta para dar o rótulo.",
+            "component": "Switch"
+          },
+          {
+            "when": "A escolha vem de uma lista fechada.",
+            "instead": "O baseline-ui ainda não tem Select. Veja `notAvailable` no manifest."
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Todo campo tem `Field.Label`. O `placeholder` é só exemplo e some quando a pessoa digita."
+          },
+          {
+            "level": "must",
+            "rule": "Não conte com `Field.Error` no modo padrão (`onSubmit`) dentro de um `<form>` comum: ele não aparece. Use `validationMode=\"onBlur\"` ou controle com `invalid` e `match`."
+          },
+          {
+            "level": "must",
+            "rule": "Com `onBlur`, campo obrigatório vazio só mostra erro depois que a pessoa digita e apaga. Para cobrar campos nunca tocados, valide no envio."
+          },
+          {
+            "level": "should",
+            "rule": "Use `noValidate` no `<form>` quando controlar o erro, para o balão do navegador não aparecer."
+          },
+          {
+            "level": "should",
+            "rule": "Diga no erro como corrigir: “Informe um e-mail válido”, e não “Campo inválido”."
+          },
+          {
+            "level": "should",
+            "rule": "Para texto longo, use `<Field.Control render={<textarea />} />`."
+          }
+        ],
+        "keyboard": [{ "keys": "Tab", "action": "Entra no campo e segue para o próximo." }],
+        "examples": [
+          {
+            "title": "Formulário com erro no envio",
+            "file": "examples/Field/formulario.tsx"
+          },
+          {
+            "title": "Validar ao sair do campo",
+            "file": "examples/Field/validar-ao-sair.tsx"
+          },
+          {
+            "title": "Texto longo",
+            "file": "examples/Field/texto-longo.tsx"
+          }
+        ]
+      },
       "parts": {
         "Root": { "styled": true, "cssClass": "bl-field" },
         "Label": { "styled": true, "cssClass": "bl-field-label" },
@@ -127,6 +473,46 @@
     "Switch": {
       "kind": "compound",
       "base": "@base-ui/react/switch",
+      "usage": {
+        "summary": "Liga ou desliga uma configuração, com efeito imediato.",
+        "useWhen": ["A mudança vale na hora, sem botão de salvar."],
+        "avoidWhen": [
+          {
+            "when": "A pessoa escolhe entre duas opções que não são ligado e desligado.",
+            "instead": "Dê nome às duas opções. Switch só comunica ligado ou desligado."
+          },
+          {
+            "when": "A pessoa dispara uma ação, como sincronizar agora.",
+            "instead": "Use Button.",
+            "component": "Button"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Dê um nome ao Switch: coloque-o num `Field.Root` com `Field.Label`, ou passe `aria-label`."
+          },
+          {
+            "level": "must",
+            "rule": "Inclua sempre `Switch.Thumb` dentro de `Switch.Root`."
+          },
+          {
+            "level": "should",
+            "rule": "Escreva o rótulo como a coisa ligada (“Avisos por e-mail”) e não mude o texto conforme o estado."
+          },
+          {
+            "level": "should",
+            "rule": "Reserve 44×44 px no layout: a área de toque é maior que o trilho visível, de 36×20."
+          }
+        ],
+        "keyboard": [{ "keys": "Espaço ou Enter", "action": "Alterna entre ligado e desligado." }],
+        "examples": [
+          {
+            "title": "Preferência com rótulo e ajuda",
+            "file": "examples/Switch/preferencia.tsx"
+          }
+        ]
+      },
       "parts": {
         "Root": { "styled": true, "cssClass": "bl-switch" },
         "Thumb": { "styled": true, "cssClass": "bl-switch-thumb" }
@@ -145,6 +531,65 @@
     "Tabs": {
       "kind": "compound",
       "base": "@base-ui/react/tabs",
+      "usage": {
+        "summary": "Alterna entre seções do mesmo assunto, mostrando uma por vez.",
+        "useWhen": ["As seções são do mesmo nível e a pessoa não precisa compará-las."],
+        "avoidWhen": [
+          {
+            "when": "Cada item leva a outra página.",
+            "instead": "Use uma navegação com links."
+          },
+          {
+            "when": "A pessoa precisa ver duas seções ao mesmo tempo.",
+            "instead": "Use Accordion com `multiple`, ou mostre tudo na página.",
+            "component": "Accordion"
+          },
+          {
+            "when": "As etapas têm ordem obrigatória.",
+            "instead": "Use páginas ou passos em sequência."
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Cada `Tabs.Tab` tem um `Tabs.Panel` com o mesmo `value`."
+          },
+          {
+            "level": "must",
+            "rule": "Defina `defaultValue` (ou `value`) com uma aba que existe."
+          },
+          {
+            "level": "should",
+            "rule": "Dê nome ao grupo com `aria-label` em `Tabs.List`."
+          },
+          {
+            "level": "should",
+            "rule": "Use poucas abas, com rótulos de uma ou duas palavras: a lista não quebra linha nem rola."
+          },
+          {
+            "level": "should",
+            "rule": "Separe a lista do painel com um Stack dentro do `Tabs.Root`: o Panel não define espaço nem cor de texto."
+          }
+        ],
+        "keyboard": [
+          { "keys": "Tab", "action": "Entra na aba ativa e depois vai para o painel." },
+          {
+            "keys": "← e →",
+            "action": "Move o foco entre as abas e volta ao início no fim da lista."
+          },
+          { "keys": "Home e End", "action": "Vai para a primeira ou a última aba." },
+          {
+            "keys": "Enter ou Espaço",
+            "action": "Abre a aba em foco. As setas, sozinhas, não abrem."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Seções da conta",
+            "file": "examples/Tabs/secoes.tsx"
+          }
+        ]
+      },
       "parts": {
         "Root": { "styled": true, "cssClass": "bl-tabs" },
         "List": { "styled": true, "cssClass": "bl-tabs-list" },
@@ -174,6 +619,59 @@
     "Accordion": {
       "kind": "compound",
       "base": "@base-ui/react/accordion",
+      "usage": {
+        "summary": "Lista de títulos que abrem e fecham o próprio conteúdo.",
+        "useWhen": [
+          "A maioria das pessoas precisa só de uma ou duas seções, como em perguntas frequentes."
+        ],
+        "avoidWhen": [
+          {
+            "when": "Todo mundo precisa ler tudo.",
+            "instead": "Mostre o conteúdo aberto, com títulos em Text.",
+            "component": "Text"
+          },
+          {
+            "when": "As seções são do mesmo nível e só uma aparece por vez.",
+            "instead": "Use Tabs.",
+            "component": "Tabs"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Mantenha a ordem `Item` › `Header` › `Trigger`, com o `Panel` ao lado do `Header`."
+          },
+          {
+            "level": "must",
+            "rule": "Não aplique `padding` no `Accordion.Panel`: a altura dele é animada e o conteúdo salta. Ponha o espaço num elemento dentro dele."
+          },
+          {
+            "level": "should",
+            "rule": "O `Header` é um `<h3>`. Se a página pedir outro nível, troque com `render={<h2 />}`."
+          },
+          {
+            "level": "should",
+            "rule": "Use `multiple` quando fizer sentido comparar respostas. O padrão deixa um item aberto por vez."
+          },
+          {
+            "level": "should",
+            "rule": "Não coloque informação obrigatória só dentro de um item fechado."
+          }
+        ],
+        "keyboard": [
+          { "keys": "Enter ou Espaço", "action": "Abre ou fecha o item em foco." },
+          {
+            "keys": "Tab e Shift+Tab",
+            "action": "Vai de um título a outro. As setas não movem o foco."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Perguntas frequentes",
+            "file": "examples/Accordion/perguntas.tsx"
+          }
+        ]
+      },
       "parts": {
         "Root": { "styled": true, "cssClass": "bl-accordion" },
         "Item": { "styled": true, "cssClass": "bl-accordion-item" },
@@ -201,6 +699,48 @@
     "Progress": {
       "kind": "compound",
       "base": "@base-ui/react/progress",
+      "usage": {
+        "summary": "Mostra quanto de uma tarefa já foi feito.",
+        "useWhen": [
+          "Dá para medir o andamento: envio de arquivos, importação, uso de um limite.",
+          "O total ainda está sendo calculado e logo haverá um número: passe `value={null}` até lá."
+        ],
+        "avoidWhen": [
+          {
+            "when": "Nunca haverá um número para mostrar.",
+            "instead": "Use Spinner.",
+            "component": "Spinner"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Com `value={null}`, passe `getAriaValueText` com um texto em português: o padrão é anunciado em inglês."
+          },
+          {
+            "level": "must",
+            "rule": "Dê um nome à barra, com `Progress.Label` ou `aria-label` no `Root`."
+          },
+          {
+            "level": "should",
+            "rule": "`Label` e `Value` não têm estilo: use Text junto, como no exemplo."
+          },
+          {
+            "level": "should",
+            "rule": "Diga o resultado em texto também. A cor da variante, sozinha, não basta."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Envio com rótulo e porcentagem",
+            "file": "examples/Progress/envio.tsx"
+          },
+          {
+            "title": "Total ainda desconhecido",
+            "file": "examples/Progress/preparando.tsx"
+          }
+        ]
+      },
       "parts": {
         "Root": { "styled": true, "cssClass": "bl-progress" },
         "Track": { "styled": true, "cssClass": "bl-progress-track" },
@@ -213,7 +753,14 @@
           "values": ["default", "info", "success", "warning", "danger"],
           "default": "default",
           "dataAttribute": "data-bl-variant",
-          "on": "Root"
+          "on": "Root",
+          "guide": {
+            "default": "Andamento comum.",
+            "info": "Andamento informativo, sem julgamento.",
+            "success": "Terminou bem.",
+            "warning": "Perto do limite, pede atenção.",
+            "danger": "Falhou ou passou do limite."
+          }
         }
       },
       "states": ["progressing", "complete", "indeterminate"],
@@ -230,12 +777,66 @@
     "Card": {
       "kind": "single",
       "base": null,
+      "usage": {
+        "summary": "Superfície que agrupa informações de um mesmo item.",
+        "useWhen": ["Cada bloco é um item independente: um projeto, um plano, um resumo."],
+        "avoidWhen": [
+          {
+            "when": "O objetivo é só dar espaço entre elementos.",
+            "instead": "Use Stack ou Grid.",
+            "component": "Stack"
+          },
+          {
+            "when": "É uma mensagem de estado do sistema.",
+            "instead": "Use Alert.",
+            "component": "Alert"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "`interactive` só muda o visual: não dá foco nem teclado. Envolva o Card em um `<a>`, e não use `onClick` no próprio Card."
+          },
+          {
+            "level": "must",
+            "rule": "Não coloque botões ou links dentro de um Card que já está dentro de um link."
+          },
+          {
+            "level": "must",
+            "rule": "Envolva textos soltos em Text: o Card não define fonte."
+          },
+          {
+            "level": "should",
+            "rule": "Evite Card dentro de Card. Para separar partes, use Stack."
+          },
+          {
+            "level": "should",
+            "rule": "Use `padding=\"none\"` só quando o conteúdo já tem o próprio espaço, como imagem ou Accordion."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Resumo com uma ação",
+            "file": "examples/Card/resumo.tsx"
+          },
+          {
+            "title": "Cartão inteiro clicável",
+            "file": "examples/Card/clicavel.tsx"
+          }
+        ]
+      },
       "cssClass": "bl-card",
       "props": {
         "padding": {
           "values": ["none", "sm", "md", "lg"],
           "default": "md",
-          "dataAttribute": "data-bl-padding"
+          "dataAttribute": "data-bl-padding",
+          "guide": {
+            "none": "O conteúdo encosta na borda.",
+            "sm": "Itens compactos, em listas densas.",
+            "md": "Uso geral.",
+            "lg": "Destaque, com pouco conteúdo."
+          }
         },
         "interactive": {
           "values": [true, false],
@@ -259,6 +860,48 @@
     "Text": {
       "kind": "single",
       "base": null,
+      "usage": {
+        "summary": "Todo texto da interface: títulos, parágrafos e legendas.",
+        "useWhen": [
+          "Há texto solto dentro de Card, Stack, Grid ou Tabs.Panel, que não definem cor nem tamanho de texto."
+        ],
+        "avoidWhen": [
+          {
+            "when": "É o rótulo de um campo.",
+            "instead": "Use `Field.Label`.",
+            "component": "Field"
+          },
+          {
+            "when": "É uma etiqueta curta de categoria.",
+            "instead": "Use Badge.",
+            "component": "Badge"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Escolha a variante pelo visual e a tag pela estrutura. Use `as` quando as duas não combinarem, sem pular níveis de título."
+          },
+          {
+            "level": "must",
+            "rule": "Use um só `<h1>` por página."
+          },
+          {
+            "level": "must",
+            "rule": "Dentro de outro parágrafo, título ou botão, use `as=\"span\"`: as variantes `body` geram `<p>`."
+          },
+          {
+            "level": "should",
+            "rule": "`body-sm` e `muted-sm` têm 12 px: deixe para legendas, não para leitura corrida."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Hierarquia de uma página",
+            "file": "examples/Text/hierarquia.tsx"
+          }
+        ]
+      },
       "cssClass": "bl-text",
       "props": {
         "variant": {
@@ -274,7 +917,18 @@
             "muted-md"
           ],
           "default": "body-md",
-          "dataAttribute": "data-bl-variant"
+          "dataAttribute": "data-bl-variant",
+          "guide": {
+            "h1": "Título da página.",
+            "h2": "Título de seção.",
+            "h3": "Título de bloco ou cartão.",
+            "h4": "Título menor, dentro de um bloco.",
+            "body-lg": "Texto de abertura ou destaque.",
+            "body-md": "Texto comum.",
+            "body-sm": "Texto de apoio pequeno, em cor suave e peso médio.",
+            "muted-md": "Texto secundário, no tamanho comum.",
+            "muted-sm": "Legenda ou data, em linha (`<span>`)."
+          }
         }
       },
       "states": [],
@@ -295,6 +949,46 @@
     "Badge": {
       "kind": "single",
       "base": null,
+      "usage": {
+        "summary": "Etiqueta curta que classifica um item.",
+        "useWhen": ["Marcar categoria, tipo ou situação de um item numa lista ou num cartão."],
+        "avoidWhen": [
+          {
+            "when": "É uma mensagem que pede atenção ou ação.",
+            "instead": "Use Alert.",
+            "component": "Alert"
+          },
+          {
+            "when": "A pessoa precisa clicar.",
+            "instead": "Use Button com `size=\"sm\"`.",
+            "component": "Button"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "O texto precisa fazer sentido sem a cor."
+          },
+          {
+            "level": "should",
+            "rule": "Use uma ou duas palavras, sem ponto final."
+          },
+          {
+            "level": "should",
+            "rule": "Mantenha a mesma cor para a mesma categoria no produto inteiro."
+          },
+          {
+            "level": "should",
+            "rule": "Evite `red` e `orange` em categorias neutras: parecem erro e aviso."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Categorias de um item",
+            "file": "examples/Badge/categorias.tsx"
+          }
+        ]
+      },
       "cssClass": "bl-badge",
       "props": {
         "variant": {
@@ -337,12 +1031,67 @@
     "Alert": {
       "kind": "single",
       "base": null,
+      "usage": {
+        "summary": "Mensagem sobre o estado do sistema, perto de onde importa.",
+        "useWhen": ["Algo deu errado, terminou ou merece cuidado antes de seguir."],
+        "avoidWhen": [
+          {
+            "when": "O erro é de um campo só.",
+            "instead": "Use `Field.Error`.",
+            "component": "Field"
+          },
+          {
+            "when": "A pessoa precisa decidir antes de continuar.",
+            "instead": "Use Dialog.",
+            "component": "Dialog"
+          },
+          {
+            "when": "É uma etiqueta de categoria.",
+            "instead": "Use Badge.",
+            "component": "Badge"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "O Alert tem `role=\"alert\"`, que interrompe o leitor de tela. Se o aviso já está na página ao abrir, passe `role=\"note\"`. Se é um sucesso sem urgência, `role=\"status\"`."
+          },
+          {
+            "level": "must",
+            "rule": "Diga o que aconteceu e o que fazer, não só “Erro”."
+          },
+          {
+            "level": "should",
+            "rule": "Mostre um Alert por vez em cada área."
+          },
+          {
+            "level": "should",
+            "rule": "`title` é um parágrafo em negrito, não um título do documento."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Erro com saída",
+            "file": "examples/Alert/erro-ao-salvar.tsx"
+          },
+          {
+            "title": "Aviso fixo na página",
+            "file": "examples/Alert/aviso-fixo.tsx"
+          }
+        ]
+      },
       "cssClass": "bl-alert",
       "props": {
         "variant": {
           "values": ["info", "success", "warning", "danger"],
           "default": "info",
-          "dataAttribute": "data-bl-variant"
+          "dataAttribute": "data-bl-variant",
+          "guide": {
+            "info": "Informação que ajuda a seguir.",
+            "success": "Algo terminou bem.",
+            "warning": "Risco ou limite próximo. Ainda dá para evitar.",
+            "danger": "Falhou ou bloqueia a pessoa."
+          }
         }
       },
       "states": [],
@@ -373,6 +1122,41 @@
     "Spinner": {
       "kind": "single",
       "base": null,
+      "usage": {
+        "summary": "Indica espera sem previsão de término.",
+        "useWhen": ["Carregar uma área ou aguardar uma resposta curta."],
+        "avoidWhen": [
+          {
+            "when": "Dá para medir o andamento.",
+            "instead": "Use Progress.",
+            "component": "Progress"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Sem texto ao lado, troque o `label` padrão por algo específico, como `label=\"Carregando projetos\"`."
+          },
+          {
+            "level": "must",
+            "rule": "Com texto ao lado, passe `aria-hidden=\"true\"`, para a espera não ser anunciada duas vezes."
+          },
+          {
+            "level": "should",
+            "rule": "Dentro de Button, use `size=\"sm\"`. A cor acompanha o texto do botão."
+          },
+          {
+            "level": "should",
+            "rule": "Mostre um Spinner por área, não um por item da lista."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Carregando uma lista",
+            "file": "examples/Spinner/carregando-lista.tsx"
+          }
+        ]
+      },
       "cssClass": "bl-spinner",
       "props": {
         "size": {
@@ -387,6 +1171,41 @@
     "Stack": {
       "kind": "single",
       "base": null,
+      "usage": {
+        "summary": "Empilha elementos em coluna ou linha, com espaço igual entre eles.",
+        "useWhen": ["Organizar campos, botões ou blocos em uma só direção."],
+        "avoidWhen": [
+          {
+            "when": "O conteúdo se alinha em linhas e colunas.",
+            "instead": "Use Grid.",
+            "component": "Grid"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Espaço só pela escala: `gap` de 0 a 7. Não use pixels nem margens nos filhos."
+          },
+          {
+            "level": "must",
+            "rule": "Envolva textos soltos em Text: o Stack não define fonte."
+          },
+          {
+            "level": "should",
+            "rule": "Em linha, use `wrap` quando os itens puderem não caber na tela."
+          },
+          {
+            "level": "should",
+            "rule": "Aproxime o que é do mesmo grupo (`gap` 1 a 3) e afaste grupos diferentes (4 a 7)."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Cabeçalho de página",
+            "file": "examples/Stack/cabecalho.tsx"
+          }
+        ]
+      },
       "cssClass": "bl-stack",
       "props": {
         "direction": {
@@ -414,6 +1233,49 @@
     "Grid": {
       "kind": "single",
       "base": null,
+      "usage": {
+        "summary": "Distribui itens em colunas de mesma largura.",
+        "useWhen": ["Mostrar uma coleção de itens parecidos, como cartões."],
+        "avoidWhen": [
+          {
+            "when": "Os itens seguem uma só direção.",
+            "instead": "Use Stack.",
+            "component": "Stack"
+          },
+          {
+            "when": "São dados para comparar linha a linha.",
+            "instead": "Use uma `<table>`. O baseline-ui ainda não tem tabela."
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "`cols` é fixo em qualquer tela. Para mudar por tamanho, defina `gridTemplateColumns` em `style`, como no exemplo."
+          },
+          {
+            "level": "must",
+            "rule": "Se preferir `className` (com Tailwind, por exemplo), passe também `data-bl-cols={undefined}`. Sem isso, as colunas fixas vencem a sua classe."
+          },
+          {
+            "level": "must",
+            "rule": "Envolva textos soltos em Text: o Grid não define fonte."
+          },
+          {
+            "level": "should",
+            "rule": "Use a mesma escala de `gap` do Stack."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Três colunas fixas",
+            "file": "examples/Grid/cartoes.tsx"
+          },
+          {
+            "title": "Colunas que se ajustam à tela",
+            "file": "examples/Grid/responsivo.tsx"
+          }
+        ]
+      },
       "cssClass": "bl-grid",
       "props": {
         "cols": {

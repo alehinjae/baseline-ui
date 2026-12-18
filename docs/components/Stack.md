@@ -4,11 +4,57 @@
 
 # Stack
 
+Empilha elementos em coluna ou linha, com espaço igual entre eles.
+
+## Quando usar
+
+- Organizar campos, botões ou blocos em uma só direção.
+
+## Quando não usar
+
+| Situação                                  | Em vez disso           |
+| ----------------------------------------- | ---------------------- |
+| O conteúdo se alinha em linhas e colunas. | Use [Grid](./Grid.md). |
+
+## Obrigatório
+
+- Espaço só pela escala: `gap` de 0 a 7. Não use pixels nem margens nos filhos.
+- Envolva textos soltos em Text: o Stack não define fonte.
+
+## Recomendado
+
+- Em linha, use `wrap` quando os itens puderem não caber na tela.
+- Aproxime o que é do mesmo grupo (`gap` 1 a 3) e afaste grupos diferentes (4 a 7).
+
+## Exemplos
+
+### Cabeçalho de página
+
+```tsx
+import { Button, Stack, Text } from 'baseline-ui'
+
+export default function CabecalhoDaPagina() {
+  return (
+    <Stack direction="row" align="center" justify="between" wrap>
+      <Stack gap={1}>
+        <Text variant="h1">Projetos</Text>
+        <Text variant="muted-md">12 ativos</Text>
+      </Stack>
+      <Button>Novo projeto</Button>
+    </Stack>
+  )
+}
+```
+
+Arquivo: [`examples/Stack/cabecalho.tsx`](../../examples/Stack/cabecalho.tsx)
+
+## Contrato técnico
+
 **Tipo:** `single` — componente puro, sem motor headless (não há comportamento interativo a herdar).
 
 **Classe CSS:** `bl-stack`
 
-## Props
+### Props
 
 | Nome        | Valores                                         | Default     | Data-attribute      |
 | ----------- | ----------------------------------------------- | ----------- | ------------------- |
@@ -17,7 +63,7 @@
 | `align`     | `start`, `center`, `end`, `stretch`, `baseline` | `undefined` | `data-bl-align`     |
 | `justify`   | `start`, `center`, `end`, `between`, `around`   | `undefined` | `data-bl-justify`   |
 
-## Tokens consumidos
+### Tokens consumidos
 
 | Token     | Origem                   |
 | --------- | ------------------------ |

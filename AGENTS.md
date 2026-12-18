@@ -13,8 +13,11 @@ import { Button, Dialog, Field, Switch /* ... */ } from 'baseline-ui'
 import 'baseline-ui/styles.css' // uma vez, no layout raiz
 ```
 
-Antes de inventar uma prop ou variante, confira `docs/components/<Nome>.md`
-(gerado, sempre atual) — não adivinhe a partir de bibliotecas parecidas.
+Antes de usar um componente, leia `docs/components/<Nome>.md` (gerado) ou
+chame `get_component` no MCP: quando usar, quando não usar, regras
+obrigatórias, teclado e exemplos testados. Não adivinhe props a partir de
+bibliotecas parecidas. Nomes que **não** existem aqui (Input, Modal,
+Select...) e o que usar no lugar estão em `docs/components/README.md`.
 Nunca sobrescreva estilo com CSS/classes arbitrárias fora do que os
 tokens (`var(--bl-*)`) permitem — quebra o contrato do design system.
 
@@ -37,18 +40,16 @@ tokens (`var(--bl-*)`) permitem — quebra o contrato do design system.
 
 ## Consultando via MCP
 
-Em vez de ler `baseline.manifest.json`/`tokens/*.json` direto do
-`node_modules`, um agente pode registrar
-[`mcp-server/`](./mcp-server/README.md) no seu próprio `.mcp.json` e
-consultar via tools: `list_components`, `get_component(name)`,
-`get_tokens()`, `get_guarantees(component?)` — a última expõe garantias
-de acessibilidade verificadas (não aspiracionais), citando o ADR/script
-que comprova cada uma. Ver
-[docs/specs/0005-baseline-ui-mcp/](./docs/specs/0005-baseline-ui-mcp/).
+O pacote já traz o servidor MCP pronto, em `dist/mcp.js`, sem nada a mais
+para instalar. [Como conectar](./mcp-server/README.md). Tools:
+`list_components`, `get_component(name)`, `get_tokens()` e
+`get_guarantees(component?)` — a última expõe garantias de acessibilidade
+verificadas (não aspiracionais), citando o ADR/script que comprova cada uma.
+O servidor descreve a versão instalada no projeto.
 
 ## Se você está EDITANDO este repositório
 
-Componente novo = 4 entregas, todas cobradas automaticamente pelo build
+Componente novo = 5 entregas, todas cobradas automaticamente pelo build
 ou pela suíte de testes:
 
 1. `src/components/<Nome>/<Nome>.tsx` — TSX
@@ -58,6 +59,9 @@ ou pela suíte de testes:
    build se divergir do que `src/index.ts` exporta
 4. `src/components/<Nome>/<Nome>.test.tsx` — comportamento + variantes +
    zero violação de acessibilidade (`jest-axe`)
+5. `usage` no manifest + ao menos um `examples/<Nome>/<caso>.tsx` —
+   quando usar, quando não usar, regras, teclado e exemplo (ADR 0013).
+   Confira o comportamento real antes de escrever a regra
 
 Depois disso, `npm run docs` regenera a documentação automaticamente —
 nunca edite `docs/components/*.md` à mão, é sobrescrito no próximo build.
@@ -65,13 +69,15 @@ nunca edite `docs/components/*.md` à mão, é sobrescrito no próximo build.
 ### Antes de abrir PR
 
 ```bash
-npm run build   # tokens → check-contrast → check-manifest → docs → tsup
+npm run build          # tokens → contraste → manifest → docs → tsup → MCP
 npm run test
+npm run test:mcp       # tools do servidor MCP
+npm run check-package  # empacota e usa o resultado fora do repositório
 npm run lint
 npm run format:check
 ```
 
-Todos os quatro rodam no CI (`.github/workflows/ci.yml`) e bloqueiam o
+Todos rodam no CI (`.github/workflows/ci.yml`) e bloqueiam o
 merge se falharem.
 
 ### Quando algo é uma "spec" vs uma "ADR"

@@ -62,3 +62,7 @@ de graça via `ComponentProps<typeof BaseButton>`, que inclui `render`. Ou
 seja: `<Button render={<a href="/x" />}>` já funciona no nosso componente
 sem nenhum código extra. Essa é a prova prática de que "wrapper fino sobre
 Base UI" preserva os superpoderes da fundação.
+
+> **Correção (2026-12-18, spec 0006):** o exemplo com `<a>` renderiza, mas
+> não deve ser usado: o link recebe atributos de botão, e o próprio Base UI
+> orienta a não renderizar links pelo Button. Use `ButtonLink` (ADR 0014).

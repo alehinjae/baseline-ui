@@ -5,6 +5,50 @@ Como o pacote é instalado via `github:alehinjae/baseline-ui` (sem registro
 npm), a "versão" aqui é a de `package.json`/`baseline.manifest.json` — para
 fixar uma exata, use `npm install github:alehinjae/baseline-ui#<sha>`.
 
+## [Não lançado]
+
+### Adicionado
+
+- **Spec 0006 (usage-rules-and-examples)**: cada componente do manifest
+  ganha `usage` — quando usar, quando não usar, regras `must`/`should`,
+  teclado e exemplos — e as variantes com significado ganham `guide`.
+- `examples/`: 24 exemplos em código, com tipos, lint, teste de
+  acessibilidade e de comportamento (ADR 0013). Vão no pacote.
+- `notAvailable` no manifest: nomes comuns em outras bibliotecas que não
+  existem aqui, com a alternativa.
+- `check-manifest` cobra regras e exemplos no build; as docs geradas e o
+  MCP (`list_components`, `get_component`) passam a mostrá-los.
+- `ButtonLink`: link de verdade com as variantes e os tamanhos do Button;
+  `render` aceita o link do roteador (ADR 0014).
+- **Spec 0007 (mcp-in-the-package)**: o servidor MCP vai pronto no pacote,
+  em `dist/mcp.js`, num arquivo só e sem dependências a instalar
+  (ADR 0015). Também vão `AGENTS.md`, `llms.txt`, `docs/` e este arquivo.
+- O MCP informa a versão instalada e orienta o agente ao conectar.
+- `npm run check-package`: empacota e usa o resultado fora do repositório.
+
+### Mudou
+
+- `mcp-server/` deixa de ser um subpacote: um `npm install` na raiz basta.
+  O servidor agora é configurado por `node_modules/baseline-ui/dist/mcp.js`;
+  o caminho ensinado antes nunca chegou a existir no pacote instalado.
+
+### Corrigido
+
+- `Progress` com `value={null}` aparecia como 100%. Agora um trecho passa
+  pela barra; com `prefers-reduced-motion`, fica parado no centro.
+- `Dialog`: `className` em `Backdrop`, `Popup`, `Title` e `Description`
+  substituía o estilo do baseline-ui; agora soma. Nessas partes ele passa a
+  aceitar só texto, como nos demais componentes, e não mais função.
+- `Dialog.Popup` mais alto que a tela rola por dentro, e o foco começa no
+  próprio Popup para a leitura partir do título. `initialFocus` continua
+  valendo quando informado.
+- `Dialog.Popup` usa `box-sizing: border-box`: sem um reset de CSS no
+  produto, ele passava dos 420px e saía da tela no celular.
+- `Spinner` dentro de `Button` segue a cor do texto: no `solid`, a parte
+  que gira sumia.
+- O teste de foco do Dialog, que falhava de vez em quando, espera o quadro
+  em que o Base UI move o foco.
+
 ## [0.9.0] — 2026-08-22
 
 ### Adicionado

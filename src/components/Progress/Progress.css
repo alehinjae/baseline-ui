@@ -22,6 +22,25 @@
   transition: width 0.3s ease;
 }
 
+/* sem valor (value={null}) não há porcentagem a mostrar: um trecho passa pela
+   barra. O repouso é no centro, e não na ponta, porque é o que aparece com
+   prefers-reduced-motion: encostado no início, pareceria 40% concluído. */
+.bl-progress-indicator[data-indeterminate] {
+  width: 40%;
+  margin-inline: auto;
+  animation: bl-progress-indeterminate 1.4s ease-in-out infinite;
+}
+
+/* 175% da própria largura (40%) = 70% da barra: sai inteiro de cada lado */
+@keyframes bl-progress-indeterminate {
+  from {
+    transform: translateX(-175%);
+  }
+  to {
+    transform: translateX(175%);
+  }
+}
+
 /* variante de cor declarada no Root, pintada no Indicator descendente.
    Todos os pares preenchimento×trilho são verificados no build (1.4.11). */
 .bl-progress[data-bl-variant='info'] .bl-progress-indicator {
