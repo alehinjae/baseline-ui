@@ -26,7 +26,7 @@ Alterna entre seções do mesmo assunto, mostrando uma por vez.
 ## Recomendado
 
 - Dê nome ao grupo com `aria-label` em `Tabs.List`.
-- Use poucas abas, com rótulos de uma ou duas palavras: a lista não quebra linha nem rola.
+- Use poucas abas, com rótulos de uma ou duas palavras: as que não cabem rolam para o lado e podem passar despercebidas.
 - Separe a lista do painel com um Stack dentro do `Tabs.Root`: o Panel não define espaço nem cor de texto.
 
 ## Teclado
@@ -89,6 +89,7 @@ Arquivo: [`examples/Tabs/secoes.tsx`](../../examples/Tabs/secoes.tsx)
 
 - `active`
 - `hover`
+- `pressed`
 - `focus-visible`
 - `disabled`
 

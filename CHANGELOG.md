@@ -6,6 +6,32 @@ npm), a "versão" aqui é a de `package.json`/`baseline.manifest.json` — para
 fixar uma exata, use a tag (`npm install github:alehinjae/baseline-ui#v0.10.0`)
 ou, nas versões sem tag, o commit (`#<sha>`).
 
+## [Não publicado]
+
+### Adicionado
+
+- **Spec 0009 (long-text-and-touch)**: todo componente tem um caso de texto
+  longo (`<Nome>.stress.tsx`), medido em navegador real numa tela de 320px.
+  `check-manifest` recusa componente sem esse caso (ADR 0017).
+- Button, ButtonLink, Tabs, Accordion, Switch e Card `interactive` mudam de
+  aparência ao serem pressionados.
+- Três garantias novas: texto longo, resposta ao toque e letra do campo.
+
+### Mudou
+
+- `Tabs.List` rola por dentro quando as abas não cabem, em vez de alargar a
+  página.
+- `Badge` não é mais espremida ao lado de um texto comprido.
+- `Field.Control` tem 16px em telas de toque; com mouse, continua com 14px.
+- A aparência de cursor em cima só vale onde existe cursor.
+
+### Corrigido
+
+- Palavra longa, como um e-mail, quebra de linha em vez de passar da tela.
+  `Stack` em linha precisa de `wrap` para isso; Button e Badge ficam de fora.
+- `Accordion`: uma palavra longa ficava cortada no título e no painel.
+- `Dialog.Actions`: os botões descem de linha quando não cabem.
+
 ## [0.10.0] — 2026-12-18
 
 ### Adicionado

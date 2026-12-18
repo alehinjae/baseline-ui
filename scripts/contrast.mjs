@@ -38,6 +38,7 @@ export const requirements = [
     min: 4.5,
     context: 'texto sobre superfície sutil (hover de botão ghost/outline)',
   },
+  { fg: 'color.text', bg: 'color.border', min: 4.5, context: 'título do Accordion pressionado' },
   { fg: 'color.text-muted', bg: 'color.bg', min: 4.5, context: 'texto secundário (descrições)' },
   {
     fg: 'color.text-muted',

@@ -23,7 +23,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/components/**/*.tsx'],
-      exclude: ['src/components/**/*.test.tsx'],
+      exclude: ['src/components/**/*.{test,stress}.tsx'],
     },
   },
 })

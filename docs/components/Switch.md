@@ -72,6 +72,7 @@ Arquivo: [`examples/Switch/preferencia.tsx`](../../examples/Switch/preferencia.t
 
 - `checked`
 - `unchecked`
+- `pressed`
 - `focus-visible`
 - `disabled`
 

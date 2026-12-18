@@ -20,6 +20,7 @@ Etiqueta curta que classifica um item.
 ## Obrigatório
 
 - O texto precisa fazer sentido sem a cor.
+- Não ponha dado de uma pessoa, como e-mail ou link. A etiqueta não quebra uma palavra longa, e ela passaria da tela. Use Text.
 
 ## Recomendado
 

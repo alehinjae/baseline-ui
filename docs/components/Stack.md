@@ -20,6 +20,7 @@ Empilha elementos em coluna ou linha, com espaço igual entre eles.
 
 - Espaço só pela escala: `gap` de 0 a 7. Não use pixels nem margens nos filhos.
 - Envolva textos soltos em Text: o Stack não define fonte.
+- Em linha com texto que você não controla, como nome ou e-mail, use `wrap`. Sem ele, uma palavra maior que a tela alarga a página, porque o texto não pode ser espremido até quebrar letra por letra.
 
 ## Recomendado
 

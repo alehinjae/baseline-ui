@@ -12,7 +12,8 @@
   transition:
     background-color 0.12s ease,
     border-color 0.12s ease,
-    opacity 0.12s ease;
+    opacity 0.12s ease,
+    transform 0.12s ease;
 }
 
 .bl-button[data-disabled] {
@@ -39,10 +40,6 @@
   background: var(--bl-color-accent);
   color: var(--bl-color-accent-text);
 }
-.bl-button[data-bl-variant='solid']:not([data-disabled]):hover {
-  opacity: 0.85;
-}
-
 .bl-button[data-bl-variant='outline'] {
   background: transparent;
   /* border-strong (≥3:1 sobre o fundo): a borda é o que identifica o botão
@@ -50,24 +47,29 @@
   border-color: var(--bl-color-border-strong);
   color: var(--bl-color-text);
 }
-.bl-button[data-bl-variant='outline']:not([data-disabled]):hover {
-  background: var(--bl-color-bg-subtle);
-}
-
 .bl-button[data-bl-variant='ghost'] {
   background: transparent;
   color: var(--bl-color-text);
 }
-.bl-button[data-bl-variant='ghost']:not([data-disabled]):hover {
-  background: var(--bl-color-bg-subtle);
-}
-
 .bl-button[data-bl-variant='danger'] {
   background: var(--bl-color-danger);
   color: var(--bl-color-danger-text);
 }
-.bl-button[data-bl-variant='danger']:not([data-disabled]):hover {
-  opacity: 0.85;
+
+/* só onde existe cursor: no toque, o navegador deixa o :hover ligado depois
+   que o dedo sai, e o botão pareceria preso (ADR 0017) */
+@media (hover: hover) and (pointer: fine) {
+  .bl-button:is([data-bl-variant='solid'], [data-bl-variant='danger']):not([data-disabled]):hover {
+    opacity: 0.85;
+  }
+  .bl-button:is([data-bl-variant='outline'], [data-bl-variant='ghost']):not([data-disabled]):hover {
+    background: var(--bl-color-bg-subtle);
+  }
+}
+
+/* resposta ao pressionar, igual no mouse e no toque */
+.bl-button:not([data-disabled]):active {
+  transform: scale(0.97);
 }
 
 /* foco visível mesmo quando o botão está desabilitado (focusableWhenDisabled do

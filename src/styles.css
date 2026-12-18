@@ -2,6 +2,7 @@
    no layout raiz da aplicação: import 'baseline-ui/styles.css' */
 @import './tokens.css';
 @import './reduced-motion.css';
+@import './long-text.css';
 @import './components/Button/Button.css';
 @import './components/ButtonLink/ButtonLink.css';
 @import './components/Dialog/Dialog.css';

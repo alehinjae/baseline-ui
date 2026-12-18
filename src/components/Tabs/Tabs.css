@@ -11,10 +11,19 @@
   background: var(--bl-color-bg-subtle);
   border-radius: var(--bl-radius-md);
   padding: var(--bl-space-1);
-  width: max-content;
+  /* abas demais rolam dentro da lista, sem alargar a página. O espaço interno
+     é o que sobra para o anel de foco não ser cortado pela rolagem. */
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
 }
 
 .bl-tabs-tab {
+  flex-shrink: 0;
+  white-space: nowrap;
   border: none;
   background: transparent;
   color: var(--bl-color-text-muted);
@@ -26,11 +35,18 @@
   cursor: pointer;
   transition:
     background-color 0.12s ease,
-    color 0.12s ease;
+    color 0.12s ease,
+    transform 0.12s ease;
 }
 
-.bl-tabs-tab:hover:not([data-active]) {
-  color: var(--bl-color-text);
+@media (hover: hover) and (pointer: fine) {
+  .bl-tabs-tab:hover:not([data-active]) {
+    color: var(--bl-color-text);
+  }
+}
+
+.bl-tabs-tab:not([data-disabled]):active {
+  transform: scale(0.97);
 }
 
 /* estado ativo vem do motor via data-active — sem prop drilling */

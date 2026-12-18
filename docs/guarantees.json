@@ -24,6 +24,26 @@
       "guarantee": "com prefers-reduced-motion, transições e animações dos componentes são desativadas",
       "check": "browser",
       "source": "site/tests/garantias.e2e.ts; a regra fica em src/reduced-motion.css (Spec 0002)"
+    },
+    "longText": {
+      "title": "Texto longo",
+      "guarantee": "numa tela de 320px, o caso de texto longo de cada componente não passa da tela nem do espaço interno do próprio componente",
+      "check": "browser",
+      "source": "site/tests/resistencia.e2e.ts; os casos ficam em src/components/<Nome>/<Nome>.stress.tsx (ADR 0017)"
+    },
+    "touch": {
+      "title": "Resposta ao toque",
+      "guarantee": "todo controle dos casos muda de aparência ao ser pressionado e não guarda a aparência de cursor depois do toque, num celular simulado",
+      "check": "browser",
+      "source": "site/tests/resistencia.e2e.ts (ADR 0017)"
+    }
+  },
+  "Field": {
+    "inputSize": {
+      "title": "Letra do campo no celular",
+      "guarantee": "o texto do campo tem pelo menos 16px em telas de toque, para o iPhone não ampliar a página",
+      "check": "browser",
+      "source": "site/tests/resistencia.e2e.ts (ADR 0017); o tamanho é medido, o iPhone em si não foi testado"
     }
   },
   "Switch": {

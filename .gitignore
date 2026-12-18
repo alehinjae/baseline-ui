@@ -6,6 +6,7 @@ coverage/
 audit/
 
 # site
+dist-casos/
 .astro/
 .wrangler/
 test-results/

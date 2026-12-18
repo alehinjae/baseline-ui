@@ -25,7 +25,14 @@
 .bl-card[data-bl-interactive] {
   cursor: pointer;
 }
-.bl-card[data-bl-interactive]:hover {
+@media (hover: hover) and (pointer: fine) {
+  .bl-card[data-bl-interactive]:hover {
+    border-color: var(--bl-color-border-strong);
+    box-shadow: var(--bl-shadow-popup);
+  }
+}
+
+.bl-card[data-bl-interactive]:active {
   border-color: var(--bl-color-border-strong);
-  box-shadow: var(--bl-shadow-popup);
+  box-shadow: none;
 }

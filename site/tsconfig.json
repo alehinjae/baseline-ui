@@ -11,5 +11,5 @@
     }
   },
   "include": [".astro/types.d.ts", "src", "tests", "*.config.*"],
-  "exclude": ["dist"]
+  "exclude": ["dist", "dist-casos"]
 }

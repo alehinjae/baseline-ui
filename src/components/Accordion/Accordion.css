@@ -24,6 +24,8 @@
   align-items: center;
   gap: var(--bl-space-3);
   text-align: left;
+  /* o título é o único item flexível aqui: pode quebrar em qualquer ponto */
+  overflow-wrap: anywhere;
   border: none;
   background: transparent;
   color: var(--bl-color-text);
@@ -35,8 +37,14 @@
   transition: background-color 0.12s ease;
 }
 
-.bl-accordion-trigger:hover {
-  background: var(--bl-color-bg-subtle);
+@media (hover: hover) and (pointer: fine) {
+  .bl-accordion-trigger:hover {
+    background: var(--bl-color-bg-subtle);
+  }
+}
+
+.bl-accordion-trigger:not([data-disabled]):active {
+  background: var(--bl-color-border);
 }
 
 .bl-accordion-trigger:focus-visible {

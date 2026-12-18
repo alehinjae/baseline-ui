@@ -4,6 +4,7 @@ audit/
 node_modules/
 src/tokens.css
 package-lock.json
+dist-casos/
 .astro/
 .wrangler/
 test-results/

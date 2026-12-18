@@ -98,6 +98,7 @@ Arquivo: [`examples/Accordion/perguntas.tsx`](../../examples/Accordion/perguntas
 
 - `open`
 - `hover`
+- `pressed`
 - `focus-visible`
 - `disabled`
 - `starting-style`

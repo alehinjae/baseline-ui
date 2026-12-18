@@ -22,3 +22,9 @@
 2026-12-18 02:34 [Claude Code] fim — entrega 3 do site construída na branch site-foundations, sem commit: Fundamentos, IA, Qualidade e Novidades, mais testes de foco, movimento e área de toque em navegador real. Aguarda aprovação do visual.
 2026-12-18 02:51 [Claude Code] início — visual da entrega 3 aprovado; commit, PR e publicação no site fechado
 2026-12-18 03:03 [Claude Code] fim — entrega 3 na main (PR #10) e no ar, com acesso fechado. A junção não disparou a publicação automática: publicado por disparo manual no Workers Builds. Falta liberar o repositório para o aplicativo da Cloudflare no GitHub (causa provável).
+2026-12-18 03:07 [Claude Code] publicação automática confirmada: com o repositório liberado no GitHub, o envio de 82fa561 à main atualizou o site sozinho.
+2026-12-18 03:13 [Claude Code] início — estudar o aiforui.dev e comparar com o baseline-ui (linha registrada só no fim do estudo)
+2026-12-18 03:13 [Claude Code] fim — estudo em docs/research/2026-12-aiforui.md, sem commit. Teste com textos longos a 320px achou falhas em Tabs, Alert, Card, Stack, Dialog e Badge, mais toque no celular; nada foi corrigido. Aguarda escolha do que adotar.
+2026-12-18 10:28 [Claude Code] início — corrigir textos longos e toque no celular, com testes e regras para os próximos componentes (branch long-text-and-touch)
+2026-12-18 10:43 [Claude Code] fim — spec 0009 na branch long-text-and-touch, sem commit: textos longos e toque corrigidos, caso .stress.tsx obrigatório por componente, testes em navegador real e regras (ADR 0017). Tudo passa localmente; falta celular de verdade.
+2026-12-18 10:50 [Claude Code] commit e PR da spec 0009 a pedido; a main e o site não mudam até a junção.
