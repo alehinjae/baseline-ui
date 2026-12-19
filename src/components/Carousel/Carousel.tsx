@@ -59,9 +59,11 @@ export function Carousel({
     onIndexChange,
     single,
   })
-  // os vizinhos só são montados quando alguém chega perto
-  const [awake, setAwake] = useState(false)
-  const isSeen = useSeen(first - (awake ? 1 : 0), last + (awake ? 1 : 0))
+  // um por vez, os vizinhos só são montados quando alguém chega perto;
+  // na faixa, um pedaço deles já está à vista
+  const [awake, setAwake] = useState(!single)
+  const near = awake ? 1 : 0
+  const isSeen = useSeen(first - near, last + near)
   const wake = () => setAwake(true)
 
   // Um por vez, o que está fora da vista sai do teclado e do leitor de tela.

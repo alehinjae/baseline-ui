@@ -75,6 +75,12 @@ describe('Carousel', () => {
     expect(screen.queryByText('Três')).not.toBeInTheDocument()
   })
 
+  it('lazy na faixa: monta também o vizinho, que aparece pela metade', () => {
+    render(<Example lazy layout="strip" />)
+    expect(screen.getByText('Dois')).toBeInTheDocument()
+    expect(screen.queryByText('Três')).not.toBeInTheDocument()
+  })
+
   it('um item só: sem botões e sem contagem', () => {
     render(
       <Carousel aria-label="Passeio">
