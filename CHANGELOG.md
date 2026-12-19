@@ -16,6 +16,8 @@ ou, nas versões sem tag, o commit (`#<sha>`).
 - **Spec 0014 (screen-structures)**: `Drawer`, `Popover`, `Chip`, `Skeleton`,
   `Pagination` e `EmptyState`; e as estruturas `AppShell`, `PageHeader`,
   `Section` e `PanelLayout`.
+- **Spec 0015 (image-gallery)**: `Carousel`, para passar itens com botão, dedo ou
+  teclado, e `ImageViewer`, que abre imagens grandes por cima da página.
 - Token `font.heading`: a marca pode ter uma letra só para títulos.
 
 ### Mudou

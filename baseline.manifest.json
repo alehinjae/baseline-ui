@@ -103,6 +103,14 @@
     {
       "name": "Table",
       "instead": "Ainda não existe. Use `<table>` com os tokens `--bl-*`."
+    },
+    {
+      "name": "Slider",
+      "instead": "Para passar imagens, use Carousel. Para escolher um número, use NumberField."
+    },
+    {
+      "name": "Lightbox",
+      "instead": "Use ImageViewer."
     }
   ],
   "components": {
@@ -2542,6 +2550,209 @@
       "cssClass": "bl-pagination",
       "states": ["focus-visible", "disabled"],
       "tokens": ["space.3", "space.4", "font.sans", "font-size.sm", "color.text-muted"]
+    },
+    "Carousel": {
+      "kind": "single",
+      "base": "@base-ui/react/button",
+      "usage": {
+        "summary": "Vários itens no espaço de um, que passam com botões, com o dedo ou com o teclado.",
+        "useWhen": [
+          "São várias imagens da mesma coisa, e a primeira já diz o principal.",
+          "Uma faixa de itens parecidos, em que ver alguns já basta."
+        ],
+        "avoidWhen": [
+          {
+            "when": "A pessoa precisa comparar os itens ou ver todos.",
+            "instead": "Mostre todos numa grade.",
+            "component": "Grid"
+          },
+          {
+            "when": "Cada item é um assunto diferente.",
+            "instead": "Use abas, com o nome de cada assunto à vista.",
+            "component": "Tabs"
+          },
+          {
+            "when": "É uma lista longa de resultados.",
+            "instead": "Use Pagination.",
+            "component": "Pagination"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Dê um nome com `aria-label`: diz o que há no carrossel, e não “carrossel”."
+          },
+          {
+            "level": "must",
+            "rule": "Cada filho é um item. Em `strip`, a largura é a do próprio item."
+          },
+          {
+            "level": "should",
+            "rule": "Não deixe nada essencial só a partir do segundo item: muita gente não passa do primeiro."
+          },
+          {
+            "level": "should",
+            "rule": "Com imagens de outro lugar ou pesadas, use `lazy`: cada uma só é baixada quando está para aparecer."
+          },
+          {
+            "level": "should",
+            "rule": "Em outro idioma, passe `previousLabel`, `nextLabel`, `statusLabel` e `aria-roledescription`."
+          }
+        ],
+        "keyboard": [
+          {
+            "keys": "Seta para os lados",
+            "action": "Com o foco em qualquer parte do carrossel, passa para o item do lado."
+          },
+          {
+            "keys": "Enter ou Espaço",
+            "action": "No botão, anda para o lado dele. No fim, o botão continua com o foco, mas não age."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Uma foto por vez",
+            "file": "examples/Carousel/fotos.tsx"
+          },
+          {
+            "title": "Faixa de itens",
+            "file": "examples/Carousel/faixa.tsx"
+          }
+        ]
+      },
+      "cssClass": "bl-carousel",
+      "props": {
+        "layout": {
+          "values": ["single", "strip"],
+          "default": "single",
+          "dataAttribute": "data-bl-layout",
+          "guide": {
+            "single": "Um item por vez, na largura toda.",
+            "strip": "Vários à vista, cada um com a própria largura; o botão passa todos os que estavam à vista."
+          }
+        },
+        "lazy": {
+          "values": [true, false],
+          "default": false
+        }
+      },
+      "states": ["hover", "pressed", "focus-visible", "disabled"],
+      "tokens": [
+        "font.sans",
+        "focus-ring.width",
+        "color.accent",
+        "focus-ring.offset",
+        "space.2",
+        "size.control-md",
+        "color.text",
+        "color.bg",
+        "color.border",
+        "radius.full",
+        "shadow.card",
+        "duration.fast",
+        "easing.standard",
+        "color.bg-subtle",
+        "space.1",
+        "font-size.xs",
+        "font-weight.medium",
+        "line-height.tight"
+      ]
+    },
+    "ImageViewer": {
+      "kind": "single",
+      "base": "@base-ui/react/dialog",
+      "usage": {
+        "summary": "Abre imagens grandes por cima da página, com botões dos lados e miniaturas embaixo.",
+        "useWhen": ["A imagem na página é pequena ou cortada, e vale ver de perto."],
+        "avoidWhen": [
+          {
+            "when": "A imagem já aparece inteira e em bom tamanho.",
+            "instead": "Deixe só a imagem."
+          },
+          {
+            "when": "É preciso decidir algo ou preencher um formulário.",
+            "instead": "Use Dialog.",
+            "component": "Dialog"
+          },
+          {
+            "when": "Basta passar as imagens sem sair da página.",
+            "instead": "Use Carousel.",
+            "component": "Carousel"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Abra a partir de um botão com nome: a imagem dentro de um `<button>`, por exemplo."
+          },
+          {
+            "level": "must",
+            "rule": "Dê a cada imagem um `alt` que diga o que ela mostra."
+          },
+          {
+            "level": "should",
+            "rule": "Abra na imagem que a pessoa clicou, com `index`."
+          },
+          {
+            "level": "should",
+            "rule": "Se houver uma versão pequena, passe em `thumbnail`: sem ela, as miniaturas baixam a imagem inteira."
+          },
+          {
+            "level": "should",
+            "rule": "Em outro idioma, passe os textos: `closeLabel`, `previousLabel`, `nextLabel`, `loadingLabel`, `errorLabel`, `statusLabel` e `thumbnailLabel`."
+          }
+        ],
+        "keyboard": [
+          {
+            "keys": "Seta para os lados",
+            "action": "Passa para a imagem do lado, com o foco em qualquer parte da janela."
+          },
+          {
+            "keys": "Tab e Shift+Tab",
+            "action": "Percorre os controles sem sair da janela. As miniaturas contam como um ponto só."
+          },
+          {
+            "keys": "Esc",
+            "action": "Fecha e devolve o foco a quem abriu."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Ver as fotos em tamanho grande",
+            "file": "examples/ImageViewer/ampliar.tsx"
+          }
+        ]
+      },
+      "cssClass": "bl-image-viewer",
+      "states": ["open", "starting-style", "ending-style", "hover", "pressed", "focus-visible"],
+      "tokens": [
+        "layer.dialog",
+        "font.sans",
+        "color.text",
+        "color.bg",
+        "duration.base",
+        "easing.standard",
+        "space.3",
+        "space.1",
+        "space.4",
+        "font.heading",
+        "font-size.lg",
+        "font-weight.semibold",
+        "line-height.compact",
+        "size.control-lg",
+        "radius.md",
+        "space.2",
+        "radius.sm",
+        "font-size.md",
+        "color.text-muted",
+        "space.9",
+        "color.bg-subtle",
+        "color.border",
+        "color.accent",
+        "color.border-strong",
+        "focus-ring.width",
+        "focus-ring.offset"
+      ]
     },
     "EmptyState": {
       "kind": "single",

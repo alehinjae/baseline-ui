@@ -1,0 +1,147 @@
+.bl-image-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--bl-layer-dialog);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding-block-end: env(safe-area-inset-bottom);
+  font-family: var(--bl-font-sans);
+  color: var(--bl-color-text);
+  background: var(--bl-color-bg);
+  outline: 0;
+  transition: opacity var(--bl-duration-base) var(--bl-easing-standard);
+}
+.bl-image-viewer[data-starting-style],
+.bl-image-viewer[data-ending-style] {
+  opacity: 0;
+}
+
+.bl-image-viewer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bl-space-3);
+  padding: var(--bl-space-1) var(--bl-space-1) var(--bl-space-1) var(--bl-space-4);
+}
+.bl-image-viewer-title {
+  min-width: 0;
+  margin: 0;
+  font-family: var(--bl-font-heading);
+  font-size: var(--bl-font-size-lg);
+  font-weight: var(--bl-font-weight-semibold);
+  line-height: var(--bl-line-height-compact);
+}
+.bl-image-viewer-close {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--bl-size-control-lg);
+  height: var(--bl-size-control-lg);
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: var(--bl-radius-md);
+  cursor: pointer;
+}
+
+.bl-image-viewer-stage {
+  flex: 1;
+  min-height: 0;
+}
+.bl-image-viewer-slide {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  box-sizing: border-box;
+  height: 100%;
+  padding-inline: var(--bl-space-2);
+}
+.bl-image-viewer-slide > * {
+  grid-area: 1 / 1;
+}
+/* nunca maior que o arquivo: esticar só mostraria borrão */
+.bl-image-viewer-image {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: var(--bl-radius-sm);
+}
+.bl-image-viewer-image[data-bl-state='loading'] {
+  opacity: 0;
+}
+.bl-image-viewer-error {
+  margin: 0;
+  font-size: var(--bl-font-size-md);
+  color: var(--bl-color-text-muted);
+  text-align: center;
+}
+
+.bl-image-viewer-thumbnails {
+  display: flex;
+  flex: none;
+  gap: var(--bl-space-2);
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  /* a folga deixa caber o contorno do foco */
+  padding: var(--bl-space-3) var(--bl-space-4);
+  scrollbar-width: none;
+}
+.bl-image-viewer-thumbnails::-webkit-scrollbar {
+  display: none;
+}
+/* centraliza quando cabe tudo, sem cortar o começo quando não cabe */
+.bl-image-viewer-thumbnail:first-child {
+  margin-inline-start: auto;
+}
+.bl-image-viewer-thumbnail:last-child {
+  margin-inline-end: auto;
+}
+.bl-image-viewer-thumbnail {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--bl-space-9);
+  height: var(--bl-size-control-lg);
+  padding: 0;
+  overflow: hidden;
+  background: var(--bl-color-bg-subtle);
+  border: 1px solid var(--bl-color-border);
+  border-radius: var(--bl-radius-sm);
+  cursor: pointer;
+}
+.bl-image-viewer-thumbnail > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bl-image-viewer-thumbnail[aria-current] {
+  border-color: var(--bl-color-accent);
+  box-shadow: 0 0 0 1px var(--bl-color-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bl-image-viewer-close:hover {
+    background: var(--bl-color-bg-subtle);
+  }
+  .bl-image-viewer-thumbnail:hover {
+    border-color: var(--bl-color-border-strong);
+  }
+}
+.bl-image-viewer-close:active {
+  background: var(--bl-color-border);
+}
+/* a imagem cobre o fundo: quem responde ao toque é ela */
+.bl-image-viewer-thumbnail:active {
+  opacity: 0.6;
+}
+.bl-image-viewer-close:focus-visible,
+.bl-image-viewer-thumbnail:focus-visible {
+  outline: var(--bl-focus-ring-width) solid var(--bl-color-accent);
+  outline-offset: var(--bl-focus-ring-offset);
+}
+/* encostado na borda da tela: o contorno fica para dentro */
+.bl-image-viewer-close:focus-visible {
+  outline-offset: calc(-1 * var(--bl-focus-ring-offset));
+}

@@ -60,6 +60,12 @@ export type { SkeletonProps, SkeletonVariant } from './components/Skeleton/Skele
 export { Pagination } from './components/Pagination/Pagination'
 export type { PaginationProps } from './components/Pagination/Pagination'
 
+export { Carousel } from './components/Carousel/Carousel'
+export type { CarouselProps, CarouselLayout } from './components/Carousel/Carousel'
+
+export { ImageViewer } from './components/ImageViewer/ImageViewer'
+export type { ImageViewerProps, ViewerImage } from './components/ImageViewer/ImageViewer'
+
 export { EmptyState } from './components/EmptyState/EmptyState'
 export type { EmptyStateProps } from './components/EmptyState/EmptyState'
 

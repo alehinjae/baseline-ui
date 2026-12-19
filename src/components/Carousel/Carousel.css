@@ -1,0 +1,103 @@
+.bl-carousel {
+  position: relative;
+  min-width: 0;
+  font-family: var(--bl-font-sans);
+}
+
+.bl-carousel-viewport {
+  display: flex;
+  height: 100%;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  /* os botões e a contagem já dizem que há mais */
+  scrollbar-width: none;
+}
+.bl-carousel-viewport::-webkit-scrollbar {
+  display: none;
+}
+.bl-carousel-viewport:focus-visible {
+  outline: var(--bl-focus-ring-width) solid var(--bl-color-accent);
+  outline-offset: var(--bl-focus-ring-offset);
+}
+
+.bl-carousel-slide {
+  flex: none;
+  min-width: 0;
+  max-width: 100%;
+  scroll-snap-align: start;
+}
+.bl-carousel[data-bl-layout='single'] .bl-carousel-slide {
+  width: 100%;
+  /* um gesto forte passa um item, e não vários */
+  scroll-snap-stop: always;
+}
+.bl-carousel[data-bl-layout='strip'] .bl-carousel-viewport {
+  gap: var(--bl-space-2);
+}
+
+.bl-carousel-button {
+  position: absolute;
+  inset-block-start: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--bl-size-control-md);
+  height: var(--bl-size-control-md);
+  padding: 0;
+  color: var(--bl-color-text);
+  background: var(--bl-color-bg);
+  border: 1px solid var(--bl-color-border);
+  border-radius: var(--bl-radius-full);
+  box-shadow: var(--bl-shadow-card);
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition: opacity var(--bl-duration-fast) var(--bl-easing-standard);
+}
+.bl-carousel-button[data-bl-direction='previous'] {
+  inset-inline-start: var(--bl-space-2);
+}
+.bl-carousel-button[data-bl-direction='next'] {
+  inset-inline-end: var(--bl-space-2);
+}
+.bl-carousel-button:dir(rtl) .bl-icon {
+  transform: scaleX(-1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .bl-carousel-button:hover {
+    background: var(--bl-color-bg-subtle);
+  }
+}
+.bl-carousel-button:active {
+  background: var(--bl-color-border);
+}
+.bl-carousel-button:focus-visible {
+  outline: var(--bl-focus-ring-width) solid var(--bl-color-accent);
+  outline-offset: var(--bl-focus-ring-offset);
+}
+/* no fim, o botão some, mas continua lá: um clique a mais não cai no item */
+.bl-carousel-button[data-disabled] {
+  cursor: default;
+}
+.bl-carousel-button[data-disabled]:not(:focus-visible) {
+  opacity: 0;
+}
+
+.bl-carousel-status {
+  position: absolute;
+  inset-block-end: var(--bl-space-2);
+  inset-inline-end: var(--bl-space-2);
+  max-width: calc(100% - 2 * var(--bl-space-2));
+  box-sizing: border-box;
+  padding: var(--bl-space-1) var(--bl-space-2);
+  font-size: var(--bl-font-size-xs);
+  font-weight: var(--bl-font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--bl-line-height-tight);
+  color: var(--bl-color-text);
+  background: var(--bl-color-bg);
+  border-radius: var(--bl-radius-full);
+  pointer-events: none;
+}
