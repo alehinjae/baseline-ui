@@ -40,8 +40,12 @@
 
 /* a margem no fim é o lugar do botão de fechar */
 .bl-drawer-title {
+  box-sizing: border-box;
   margin: 0;
-  padding: var(--bl-space-3) var(--bl-space-4);
+  /* na altura do botão de fechar, que muda de tamanho no toque */
+  min-height: calc(var(--bl-size-control-lg) + 2 * var(--bl-space-1));
+  align-content: center;
+  padding: var(--bl-space-2) var(--bl-space-4);
   margin-inline-end: var(--bl-space-8);
   font-family: var(--bl-font-heading);
   font-size: var(--bl-font-size-xl);

@@ -581,22 +581,22 @@
         "color.bg",
         "shadow.popup",
         "duration.slow",
-        "space.3",
+        "size.control-lg",
+        "space.1",
+        "space.2",
         "space.4",
         "space.8",
         "font.heading",
         "font-size.xl",
         "font-weight.semibold",
         "line-height.compact",
-        "space.1",
-        "size.control-lg",
         "radius.md",
         "color.bg-subtle",
         "color.border",
         "focus-ring.width",
         "color.accent",
         "focus-ring.offset",
-        "space.2"
+        "space.3"
       ]
     },
     "Popover": {

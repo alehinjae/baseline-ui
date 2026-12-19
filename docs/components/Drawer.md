@@ -137,19 +137,19 @@ Arquivo: [`examples/Drawer/filtros.tsx`](../../examples/Drawer/filtros.tsx)
 | `font.sans`            | `tokens/primitives.json`                            |
 | `shadow.popup`         | `tokens/primitives.json`                            |
 | `duration.slow`        | `tokens/primitives.json`                            |
-| `space.3`              | `tokens/primitives.json`                            |
+| `size.control-lg`      | `tokens/primitives.json`                            |
+| `space.1`              | `tokens/primitives.json`                            |
+| `space.2`              | `tokens/primitives.json`                            |
 | `space.4`              | `tokens/primitives.json`                            |
 | `space.8`              | `tokens/primitives.json`                            |
 | `font.heading`         | `tokens/primitives.json`                            |
 | `font-size.xl`         | `tokens/primitives.json`                            |
 | `font-weight.semibold` | `tokens/primitives.json`                            |
 | `line-height.compact`  | `tokens/primitives.json`                            |
-| `space.1`              | `tokens/primitives.json`                            |
-| `size.control-lg`      | `tokens/primitives.json`                            |
 | `radius.md`            | `tokens/primitives.json`                            |
 | `focus-ring.width`     | `tokens/primitives.json`                            |
 | `focus-ring.offset`    | `tokens/primitives.json`                            |
-| `space.2`              | `tokens/primitives.json`                            |
+| `space.3`              | `tokens/primitives.json`                            |
 | `color.text`           | `tokens/semantic.light.json (e semantic.dark.json)` |
 | `color.bg`             | `tokens/semantic.light.json (e semantic.dark.json)` |
 | `color.bg-subtle`      | `tokens/semantic.light.json (e semantic.dark.json)` |
