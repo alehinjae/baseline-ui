@@ -3,10 +3,18 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Como o pacote é instalado via `github:alehinjae/baseline-ui` (sem registro
 npm), a "versão" aqui é a de `package.json`/`baseline.manifest.json` — para
-fixar uma exata, use a tag (`npm install github:alehinjae/baseline-ui#v0.13.0`)
+fixar uma exata, use a tag (`npm install github:alehinjae/baseline-ui#v0.13.1`)
 ou, nas versões sem tag, o commit (`#<sha>`).
 
 ## [Não lançado]
+
+## [0.13.1] — 2026-12-18
+
+### Mudou
+
+- `Carousel` e `ImageViewer`: com botão, seta ou miniatura, o item novo aparece no
+  lugar do antigo, sem atravessar a tela, que dava tontura (ADR 0025). Com o dedo,
+  continua acompanhando o gesto.
 
 ## [0.13.0] — 2026-12-18
 
