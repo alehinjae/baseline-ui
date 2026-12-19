@@ -78,12 +78,12 @@ Depois da fase 2: `ButtonLink`, um link de verdade com as variantes do
 ## Instalação
 
 ```bash
-npm install https://github.com/alehinjae/baseline-ui/releases/download/v0.13.0/baseline-ui-0.13.0.tgz
+npm install https://github.com/alehinjae/baseline-ui/releases/download/v0.13.1/baseline-ui-0.13.1.tgz
 ```
 
 É o pacote pronto da versão: não roda nenhum script na instalação
 ([ADR 0020](./docs/decisions/0020-pacote-pronto-em-cada-versao.md)). Pelo
-código, `npm install github:alehinjae/baseline-ui#v0.13.0` também funciona, mas
+código, `npm install github:alehinjae/baseline-ui#v0.13.1` também funciona, mas
 monta o pacote no seu computador e não aceita `--ignore-scripts`.
 
 No layout raiz da aplicação, uma única vez:

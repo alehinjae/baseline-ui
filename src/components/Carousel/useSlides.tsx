@@ -40,6 +40,55 @@ function measure(viewport: HTMLElement | null, single: boolean) {
   }
 }
 
+/**
+ * Troca os itens à vista sem atravessar a tela: um deslize do tamanho da janela dá
+ * tontura. O item novo aparece por cima do antigo, parado no lugar (ADR 0025).
+ */
+function crossfade(viewport: HTMLElement, move: () => void) {
+  const style = getComputedStyle(viewport)
+  const time = style.getPropertyValue('--bl-duration-base').trim()
+  const duration = parseFloat(time) * (time.endsWith('ms') ? 1 : 1000)
+  // com menos movimento, o token é quase zero
+  if (!viewport.animate || !(duration >= 1)) return move()
+
+  const slides = [...viewport.children]
+  slides.forEach((slide) => slide.getAnimations().forEach((running) => running.cancel()))
+  const inView = () => {
+    const area = viewport.getBoundingClientRect()
+    return slides.filter((slide) => {
+      const box = slide.getBoundingClientRect()
+      return box.right > area.left + 1 && box.left < area.right - 1
+    })
+  }
+  const leaving = inView()
+  const from = viewport.scrollLeft
+  move()
+  const shift = viewport.scrollLeft - from
+  if (!shift) return
+
+  const entering = inView()
+  const timing = {
+    duration,
+    easing: style.getPropertyValue('--bl-easing-standard').trim() || 'ease',
+  }
+  entering.forEach((slide) => slide.animate({ opacity: [0, 1] }, timing))
+  // o antigo só some na segunda metade: assim o fundo não pisca entre os dois.
+  // Fora do encaixe, senão o navegador voltaria para ele no fim.
+  const still = { transform: `translateX(${shift}px)`, scrollSnapAlign: 'none' }
+  leaving
+    .filter((slide) => !entering.includes(slide))
+    .forEach((slide) =>
+      slide.animate(
+        [
+          { ...still, opacity: 1 },
+          { ...still, opacity: 1 },
+          { ...still, opacity: 0 },
+        ],
+        timing,
+      ),
+    )
+}
+
 export function useSlides({ count, index, defaultIndex = 0, onIndexChange, single }: Options) {
   const viewport = useRef<HTMLDivElement>(null)
   const [own, setOwn] = useState(defaultIndex)
@@ -47,10 +96,8 @@ export function useSlides({ count, index, defaultIndex = 0, onIndexChange, singl
   const [shown, setShown] = useState(first)
   const last = single ? first : Math.max(first, Math.min(shown, count - 1))
 
-  // o que a tela mostra ou já está indo mostrar; index diferente disto veio de fora
+  // o que a tela mostra; index diferente disto veio de fora
   const aim = useRef<number | null>(null)
-  const travelling = useRef(false)
-  const settle = useRef<ReturnType<typeof setTimeout>>(undefined)
 
   const change = (next: number) => {
     aim.current = next
@@ -64,78 +111,46 @@ export function useSlides({ count, index, defaultIndex = 0, onIndexChange, singl
     setShown(now.last)
     change(now.first)
   }
+  // o efeito do tamanho só roda uma vez, mas usa sempre a versão atual
+  const latest = useRef(sync)
+  useEffect(() => {
+    latest.current = sync
+  })
+
   const scrollTo = useCallback(
-    (target: number, behavior: ScrollBehavior) => {
-      const now = measure(viewport.current, Boolean(single))
-      if (now) viewport.current?.scrollTo?.({ left: now.left(target), behavior })
+    (target: number, fade: boolean) => {
+      const area = viewport.current
+      const now = measure(area, Boolean(single))
+      if (!area || !now) return
+      const move = () => area.scrollTo?.({ left: now.left(target), behavior: 'instant' })
+      if (fade) crossfade(area, move)
+      else move()
     },
     [single],
   )
-  // quem saiu chega: medir no meio do caminho daria a posição antiga
-  const arrive = () => {
-    clearTimeout(settle.current)
-    if (travelling.current) scrollTo(aim.current ?? 0, 'instant')
-    travelling.current = false
-    sync()
-  }
-  // os efeitos abaixo só rodam quando a causa muda, mas usam sempre a versão atual
-  const latest = useRef(arrive)
-  useEffect(() => {
-    latest.current = arrive
-  })
-  // a rolagem acabou quando fica um instante sem dar notícia
-  const waitToSettle = useCallback(() => {
-    clearTimeout(settle.current)
-    settle.current = setTimeout(() => latest.current(), 120)
-  }, [])
-
   const goTo = (target: number) => {
     const limit = measure(viewport.current, Boolean(single))?.lastStart ?? count - 1
     const next = Math.max(0, Math.min(target, limit))
-    travelling.current = true
     change(next)
-    scrollTo(next, 'auto')
-    waitToSettle()
+    scrollTo(next, true)
   }
 
-  // um passo desliza; um salto vai direto, sem passar por tudo no caminho
+  // ao montar, o item pedido já está no lugar
   useEffect(() => {
-    const from = aim.current ?? 0
-    if (first === from) return
-    const step = aim.current !== null && Math.abs(first - from) === 1
+    if (first === (aim.current ?? 0)) return
+    const mounted = aim.current !== null
     aim.current = first
-    travelling.current = true
-    scrollTo(first, step ? 'auto' : 'instant')
-    waitToSettle()
-  }, [first, scrollTo, waitToSettle])
+    scrollTo(first, mounted)
+  }, [first, scrollTo])
 
   useEffect(() => {
     if (!viewport.current || typeof ResizeObserver === 'undefined') return
     const observer = new ResizeObserver(() => latest.current())
     observer.observe(viewport.current)
-    return () => {
-      observer.disconnect()
-      clearTimeout(settle.current)
-    }
+    return () => observer.disconnect()
   }, [])
 
-  // no caminho até o destino, as posições do meio não são escolha de ninguém
-  const onScroll = () => {
-    if (!travelling.current) sync()
-    waitToSettle()
-  }
-  // dali em diante, quem manda na posição é a pessoa
-  const release = () => {
-    travelling.current = false
-  }
-
-  return {
-    viewport,
-    first,
-    last,
-    goTo,
-    scrollProps: { onScroll, onPointerDown: release, onWheel: release },
-  }
+  return { viewport, first, last, goTo, scrollProps: { onScroll: sync } }
 }
 
 /** Quem já apareceu continua montado; quem está longe espera a vez. */

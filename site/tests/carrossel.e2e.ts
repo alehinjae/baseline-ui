@@ -32,6 +32,28 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       await expect(um.getByRole('status')).toHaveText('1 de 3')
     })
 
+    test('Carousel: o botão troca o item sem deslizar', async ({ page }) => {
+      await abrir(page, 'carousel')
+      const um = page.getByRole('group', { name: 'Avaliações' })
+      await expect.poll(() => noComeco(um)).toBe(1)
+      const { paradas, animados } = await um.evaluate(async (carrossel) => {
+        const area = carrossel.querySelector('.bl-carousel-viewport')!
+        const inicio = area.getBoundingClientRect().left
+        const paradas = new Set<number>()
+        carrossel.querySelector<HTMLElement>('[data-bl-direction="next"]')!.click()
+        const animados = [...area.children].map((item) => item.getAnimations().length)
+        const fim = performance.now() + 400
+        while (performance.now() < fim) {
+          // onde está, na tela, o item que chegou
+          paradas.add(Math.round(area.children[2].getBoundingClientRect().left - inicio))
+          await new Promise(requestAnimationFrame)
+        }
+        return { paradas: [...paradas], animados }
+      })
+      expect(paradas).toEqual([0])
+      expect(animados).toEqual(reducedMotion === 'reduce' ? [0, 0, 0] : [0, 1, 1])
+    })
+
     test('ImageViewer: setas, miniaturas e botões mostram a mesma imagem', async ({ page }) => {
       await abrir(page, 'imageviewer')
       const palco = page.locator('.bl-image-viewer-stage')

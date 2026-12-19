@@ -10,7 +10,6 @@
   overflow: auto hidden;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
   /* os botões e a contagem já dizem que há mais */
   scrollbar-width: none;
 }
