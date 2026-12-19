@@ -64,12 +64,6 @@ export function useSlides({ count, index, defaultIndex = 0, onIndexChange, singl
     setShown(now.last)
     change(now.first)
   }
-  // os efeitos abaixo só rodam quando a causa muda, mas usam sempre a versão atual
-  const latest = useRef(sync)
-  useEffect(() => {
-    latest.current = sync
-  })
-
   const scrollTo = useCallback(
     (target: number, behavior: ScrollBehavior) => {
       const now = measure(viewport.current, Boolean(single))
@@ -77,12 +71,31 @@ export function useSlides({ count, index, defaultIndex = 0, onIndexChange, singl
     },
     [single],
   )
+  // quem saiu chega: medir no meio do caminho daria a posição antiga
+  const arrive = () => {
+    clearTimeout(settle.current)
+    if (travelling.current) scrollTo(aim.current ?? 0, 'instant')
+    travelling.current = false
+    sync()
+  }
+  // os efeitos abaixo só rodam quando a causa muda, mas usam sempre a versão atual
+  const latest = useRef(arrive)
+  useEffect(() => {
+    latest.current = arrive
+  })
+  // a rolagem acabou quando fica um instante sem dar notícia
+  const waitToSettle = useCallback(() => {
+    clearTimeout(settle.current)
+    settle.current = setTimeout(() => latest.current(), 120)
+  }, [])
+
   const goTo = (target: number) => {
     const limit = measure(viewport.current, Boolean(single))?.lastStart ?? count - 1
     const next = Math.max(0, Math.min(target, limit))
     travelling.current = true
     change(next)
     scrollTo(next, 'auto')
+    waitToSettle()
   }
 
   // um passo desliza; um salto vai direto, sem passar por tudo no caminho
@@ -93,7 +106,8 @@ export function useSlides({ count, index, defaultIndex = 0, onIndexChange, singl
     aim.current = first
     travelling.current = true
     scrollTo(first, step ? 'auto' : 'instant')
-  }, [first, scrollTo])
+    waitToSettle()
+  }, [first, scrollTo, waitToSettle])
 
   useEffect(() => {
     if (!viewport.current || typeof ResizeObserver === 'undefined') return
@@ -108,17 +122,20 @@ export function useSlides({ count, index, defaultIndex = 0, onIndexChange, singl
   // no caminho até o destino, as posições do meio não são escolha de ninguém
   const onScroll = () => {
     if (!travelling.current) sync()
-    clearTimeout(settle.current)
-    settle.current = setTimeout(() => {
-      travelling.current = false
-      latest.current()
-    }, 120)
+    waitToSettle()
   }
-  const onPointerDown = () => {
+  // dali em diante, quem manda na posição é a pessoa
+  const release = () => {
     travelling.current = false
   }
 
-  return { viewport, first, last, goTo, scrollProps: { onScroll, onPointerDown } }
+  return {
+    viewport,
+    first,
+    last,
+    goTo,
+    scrollProps: { onScroll, onPointerDown: release, onWheel: release },
+  }
 }
 
 /** Quem já apareceu continua montado; quem está longe espera a vez. */

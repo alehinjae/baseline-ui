@@ -37,6 +37,8 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       const palco = page.locator('.bl-image-viewer-stage')
       const contagem = page.locator('.bl-carousel-status')
       await expect.poll(() => noComeco(palco)).toBe(2)
+      // antes de o foco entrar na janela, a tecla iria para a página de trás
+      await expect(page.getByRole('button', { name: 'Fechar' })).toBeFocused()
       await page.keyboard.press('ArrowRight')
       await expect.poll(() => noComeco(palco)).toBe(3)
       await page.getByRole('button', { name: 'Imagem 7 de 7' }).click()
@@ -52,16 +54,46 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
   })
 }
 
+test('Carousel: com a página ocupada, o passo não volta atrás', async ({ page }) => {
+  await abrir(page, 'carousel')
+  const um = page.getByRole('group', { name: 'Avaliações' })
+  await expect.poll(() => noComeco(um)).toBe(1)
+  const passos = await um.evaluateHandle((carrossel) => {
+    const contagem = carrossel.querySelector('.bl-carousel-status')!
+    const vistos: (string | null)[] = []
+    new MutationObserver(() => vistos.push(contagem.textContent)).observe(contagem, {
+      characterData: true,
+      childList: true,
+      subtree: true,
+    })
+    // uma rolagem acabou agora há pouco, vem o passo, e a página trava por um instante
+    carrossel.querySelector('.bl-carousel-viewport')!.dispatchEvent(new Event('scroll'))
+    carrossel.querySelector<HTMLElement>('[data-bl-direction="next"]')!.click()
+    const fim = performance.now() + 300
+    while (performance.now() < fim);
+    return vistos
+  })
+  await expect.poll(() => noComeco(um)).toBe(2)
+  await expect(um.getByRole('status')).toHaveText('3 de 3')
+  expect(new Set(await passos.jsonValue())).toEqual(new Set(['3 de 3']))
+})
+
 test('Carousel: a faixa passa tudo o que estava à vista e chega ao fim', async ({ page }) => {
+  // estreita, para os itens não caberem juntos em nenhum sistema
+  await page.setViewportSize({ width: 320, height: 700 })
   await abrir(page, 'carousel')
   const faixa = page.getByRole('group', { name: 'Recentes' })
   const proximo = faixa.getByRole('button', { name: 'Próximo' })
-  for (let i = 0; i < 4 && !(await proximo.getAttribute('aria-disabled')); i++) {
+  const contagem = faixa.getByRole('status')
+  await expect(contagem).toHaveText('2 de 3')
+  await expect(proximo).toHaveAttribute('aria-disabled', 'false')
+  for (let i = 0; i < 3 && (await proximo.getAttribute('aria-disabled')) === 'false'; i++) {
+    const antes = (await contagem.textContent()) ?? ''
     await proximo.click()
-    await page.waitForTimeout(500)
+    await expect(contagem).not.toHaveText(antes)
   }
   await expect(proximo).toHaveAttribute('aria-disabled', 'true')
-  await expect(faixa.getByRole('status')).toHaveText(/3 de 3$/)
+  await expect(contagem).toHaveText(/3 de 3$/)
 })
 
 test('Carousel: rolar com o dedo muda a contagem', async ({ browser }) => {
