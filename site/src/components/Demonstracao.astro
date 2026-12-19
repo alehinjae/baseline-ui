@@ -1,13 +1,14 @@
 ---
 import { Button } from 'baseline-ui'
 import { Code } from 'astro:components'
-import { codigoDe, type Exemplo as Dados } from '../lib/dados'
-import Exemplo from './Exemplo'
+import { codigoDe, type Componente, type Exemplo as Dados } from '../lib/dados'
+import Previa from './Previa.astro'
 
 interface Props {
   exemplo: Dados
+  componente: Componente
 }
-const { exemplo } = Astro.props
+const { componente, exemplo } = Astro.props
 const codigo = codigoDe(exemplo.file)
 ---
 
@@ -15,7 +16,7 @@ const codigo = codigoDe(exemplo.file)
   <h3>{exemplo.title}</h3>
   <div class="demo-quadro">
     <div class="demo-previa" data-previa>
-      <Exemplo client:visible arquivo={exemplo.file} />
+      <Previa componente={componente} exemplo={exemplo} />
     </div>
     <div class="demo-codigo">
       <details>

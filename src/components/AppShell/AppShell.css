@@ -1,0 +1,56 @@
+.bl-app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--bl-font-sans);
+  color: var(--bl-color-text);
+  background: var(--bl-color-bg);
+}
+
+.bl-app-shell-skip {
+  position: fixed;
+  inset-block-start: var(--bl-space-2);
+  inset-inline-start: var(--bl-space-2);
+  z-index: var(--bl-layer-toast);
+  padding: var(--bl-space-3) var(--bl-space-4);
+  color: var(--bl-color-accent-text);
+  background: var(--bl-color-accent);
+  border-radius: var(--bl-radius-md);
+}
+.bl-app-shell-skip:not(:focus) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+.bl-app-shell-skip:focus-visible {
+  outline: var(--bl-focus-ring-width) solid var(--bl-color-accent);
+  outline-offset: var(--bl-focus-ring-offset);
+}
+
+.bl-app-shell-header {
+  border-block-end: 1px solid var(--bl-color-border);
+}
+.bl-app-shell-footer {
+  border-block-start: 1px solid var(--bl-color-border);
+}
+/* as três faixas têm a mesma largura: o conteúdo alinha com a marca */
+.bl-app-shell-inner,
+.bl-app-shell-main {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--bl-size-page);
+  margin-inline: auto;
+  padding-inline: var(--bl-space-4);
+}
+.bl-app-shell-inner {
+  padding-block: var(--bl-space-2);
+}
+.bl-app-shell-main {
+  flex: 1;
+  padding-block: var(--bl-space-5) var(--bl-space-9);
+  outline: 0;
+}

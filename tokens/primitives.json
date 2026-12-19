@@ -128,6 +128,11 @@
     "sans": {
       "$type": "fontFamily",
       "$value": ["-apple-system", "BlinkMacSystemFont", "Segoe UI", "system-ui", "sans-serif"]
+    },
+    "heading": {
+      "$description": "Títulos. Uma marca que só muda font.sans leva os títulos junto (scripts/theme.mjs).",
+      "$type": "fontFamily",
+      "$value": ["-apple-system", "BlinkMacSystemFont", "Segoe UI", "system-ui", "sans-serif"]
     }
   },
   "font-size": {
@@ -194,6 +199,7 @@
     "icon-md": { "$value": "20px" },
     "icon-lg": { "$value": "24px" },
     "dialog": { "$value": "420px" },
+    "panel": { "$value": "280px" },
     "reading": { "$value": "680px" },
     "page": { "$value": "1280px" }
   },

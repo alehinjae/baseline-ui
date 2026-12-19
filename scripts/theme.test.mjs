@@ -33,6 +33,13 @@ test('marca só com formas não precisa repetir as cores', () => {
 
 const cinza = { color: { cinza: v('#999999') } }
 const texto = { color: { text: v('{color.cinza}') } }
+test('trocar só a letra do texto leva os títulos junto; com as duas, cada uma vale', () => {
+  const sans = { sans: { $value: ['Arial'] } }
+  assert.match(brand({ primitives: { font: sans } }).css, /--bl-font-heading: Arial/)
+  const both = { ...sans, heading: { $value: ['Georgia'] } }
+  assert.match(brand({ primitives: { font: both } }).css, /--bl-font-heading: Georgia/)
+})
+
 for (const [what, parts, message] of [
   [
     'contraste baixo',

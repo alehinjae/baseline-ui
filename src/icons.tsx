@@ -3,6 +3,9 @@
 const PATHS = {
   check: 'm5 12 5 5 9-10',
   chevronDown: 'm6 9 6 6 6-6',
+  chevronLeft: 'm15 6-6 6 6 6',
+  chevronRight: 'm9 6 6 6-6 6',
+  close: 'M6 6l12 12M18 6 6 18',
   minus: 'M6 12h12',
   plus: 'M12 6v12M6 12h12',
 }

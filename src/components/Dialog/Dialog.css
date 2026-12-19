@@ -44,6 +44,7 @@
 }
 
 .bl-dialog-title {
+  font-family: var(--bl-font-heading);
   font-size: var(--bl-font-size-lg);
   font-weight: var(--bl-font-weight-semibold);
   margin: 0 0 var(--bl-space-2);

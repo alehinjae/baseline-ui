@@ -17,7 +17,7 @@ Antes de usar um componente, leia `docs/components/<Nome>.md` (gerado) ou
 chame `get_component` no MCP: quando usar, quando não usar, regras
 obrigatórias, teclado e exemplos testados. Não adivinhe props a partir de
 bibliotecas parecidas. Nomes que **não** existem aqui (Input, Modal,
-Select...) e o que usar no lugar estão em `docs/components/README.md`.
+Tooltip...) e o que usar no lugar estão em `docs/components/README.md`.
 Nunca sobrescreva estilo com CSS/classes arbitrárias fora do que os
 tokens (`var(--bl-*)`) permitem — quebra o contrato do design system. Para
 mudar cor, letra, canto ou movimento do produto inteiro, use um arquivo de
@@ -43,6 +43,8 @@ marca: [docs/themes.md](./docs/themes.md).
   fazer layout ao redor dele (ver ADR 0010).
 - **`Select` usa `Select.Label`, e `Combobox` usa `Field.Label`**: o campo do
   primeiro é um botão; o do segundo, uma caixa de texto (Spec 0013).
+- **`PanelLayout narrow="hide"` tira o painel da página** quando falta espaço:
+  ofereça o mesmo conteúdo num `Drawer` (ADR 0022).
 - **`Stack` em linha com nome, e-mail ou link precisa de `wrap`**: sem
   ele, uma palavra maior que a tela alarga a página (ver ADR 0017).
 

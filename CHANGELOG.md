@@ -13,6 +13,16 @@ ou, nas versões sem tag, o commit (`#<sha>`).
 - **Spec 0013 (form-components)**: `Select`, `Combobox`, `ToggleGroup`,
   `NumberField` e `Checkbox`. As partes que sempre vêm juntas ficam dentro da
   peça, e por isso há menos o que montar (ADR 0021).
+- **Spec 0014 (screen-structures)**: `Drawer`, `Popover`, `Chip`, `Skeleton`,
+  `Pagination` e `EmptyState`; e as estruturas `AppShell`, `PageHeader`,
+  `Section` e `PanelLayout`.
+- Token `font.heading`: a marca pode ter uma letra só para títulos.
+
+### Mudou
+
+- O pacote tem um arquivo por componente: o produto só carrega o que usa. Só com
+  `Button`, são 3,1 KB em vez de 96 KB, sem contar o React (ADR 0023). Nada muda
+  no jeito de importar.
 
 ## [0.12.0] — 2026-12-18
 

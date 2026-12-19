@@ -1,0 +1,27 @@
+.bl-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--bl-space-2);
+  padding-block: var(--bl-space-7);
+  font-family: var(--bl-font-sans);
+  color: var(--bl-color-text);
+}
+.bl-empty-state-title {
+  max-width: 100%;
+  margin: 0;
+  font-family: var(--bl-font-heading);
+  font-size: var(--bl-font-size-xl);
+  font-weight: var(--bl-font-weight-semibold);
+  line-height: var(--bl-line-height-compact);
+}
+.bl-empty-state-text {
+  max-width: min(100%, 60ch);
+  font-size: var(--bl-font-size-md);
+  line-height: var(--bl-line-height-normal);
+  color: var(--bl-color-text-muted);
+}
+.bl-empty-state-action {
+  max-width: 100%;
+  margin-block-start: var(--bl-space-2);
+}

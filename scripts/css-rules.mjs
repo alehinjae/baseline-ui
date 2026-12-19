@@ -10,6 +10,7 @@ import { cssVar, flatten } from './tokens.mjs'
 export const ALLOWED = {
   'Accordion: 2px': 'traço da seta, desenhado dentro do próprio componente',
   'Dialog: rgba(0, 0, 0, 0.4)': 'escurece a página atrás; é igual nos dois modos',
+  'Drawer: rgba(0, 0, 0, 0.4)': 'escurece a página atrás; é igual nos dois modos',
   'Progress: 6px': 'altura da barra, só existe aqui',
   'Spinner: 2px': 'traço do círculo, proporcional ao tamanho',
   'Spinner: 3px': 'traço do círculo, proporcional ao tamanho',

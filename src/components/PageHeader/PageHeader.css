@@ -1,0 +1,34 @@
+.bl-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--bl-space-3) var(--bl-space-5);
+  font-family: var(--bl-font-sans);
+  color: var(--bl-color-text);
+}
+.bl-page-header-text {
+  min-width: 0;
+  max-width: 100%;
+}
+.bl-page-header-title {
+  margin: 0;
+  font-family: var(--bl-font-heading);
+  font-size: var(--bl-font-size-2xl);
+  font-weight: var(--bl-font-weight-bold);
+  line-height: var(--bl-line-height-tight);
+  text-wrap: balance;
+}
+.bl-page-header-description {
+  margin-block-start: var(--bl-space-1);
+  font-size: var(--bl-font-size-md);
+  line-height: var(--bl-line-height-normal);
+  color: var(--bl-color-text-muted);
+}
+.bl-page-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bl-space-2);
+  max-width: 100%;
+}

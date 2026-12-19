@@ -35,7 +35,7 @@ ensina. Candidatos confirmados no pacote:
 1. [x] **Select** — ensina posicionamento flutuante + tipagem genérica
 2. **Tabs** — ensina roving tabindex
 3. [x] **Checkbox** — completa o trio de formulário com Field
-4. **Tooltip / Popover** — ensinam a camada floating-ui-react
+4. [x] **Popover** — ensina a camada floating-ui-react; cobre o Tooltip (Spec 0014)
 5. **Menu** — composição de popup + itens tipados
 6. **Form** — integração Field×validação em nível de formulário
 7. **Toast** — a primeira API imperativa (manager), padrão diferente de tudo acima

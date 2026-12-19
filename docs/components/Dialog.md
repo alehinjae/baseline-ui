@@ -186,10 +186,7 @@ Arquivo: [`examples/Dialog/texto-longo.tsx`](../../examples/Dialog/texto-longo.t
 
 | Token                  | Origem                                              |
 | ---------------------- | --------------------------------------------------- |
-| `color.bg`             | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `color.text`           | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `color.text-muted`     | `tokens/semantic.light.json (e semantic.dark.json)` |
-| `color.border`         | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `font.heading`         | `tokens/primitives.json`                            |
 | `radius.lg`            | `tokens/primitives.json`                            |
 | `shadow.popup`         | `tokens/primitives.json`                            |
 | `space.2`              | `tokens/primitives.json`                            |
@@ -204,3 +201,7 @@ Arquivo: [`examples/Dialog/texto-longo.tsx`](../../examples/Dialog/texto-longo.t
 | `duration.base`        | `tokens/primitives.json`                            |
 | `easing.standard`      | `tokens/primitives.json`                            |
 | `size.dialog`          | `tokens/primitives.json`                            |
+| `color.bg`             | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.text`           | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.text-muted`     | `tokens/semantic.light.json (e semantic.dark.json)` |
+| `color.border`         | `tokens/semantic.light.json (e semantic.dark.json)` |

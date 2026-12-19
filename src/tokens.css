@@ -99,6 +99,7 @@
     --bl-focus-ring-width: 2px;
     --bl-focus-ring-offset: 2px;
     --bl-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --bl-font-heading: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
     --bl-font-size-xs: 12px;
     --bl-font-size-sm: 13px;
     --bl-font-size-md: 14px;
@@ -124,6 +125,7 @@
     --bl-size-icon-md: 20px;
     --bl-size-icon-lg: 24px;
     --bl-size-dialog: 420px;
+    --bl-size-panel: 280px;
     --bl-size-reading: 680px;
     --bl-size-page: 1280px;
     --bl-duration-fast: 120ms;

@@ -36,7 +36,8 @@ layout "precisa" de um valor fora da escala, ou a escala ganha um token
 novo (decisão explícita) ou o layout se ajusta — foi assim que o hardcode
 proliferou no consumidor.
 
-**4. Responsividade é do app, não do design system.** Grid define o caso
+**4. Responsividade é do app, não do design system** (revisto para estruturas
+no ADR 0022)**.** Grid define o caso
 base (`cols`); breakpoints responsivos vêm por `className` do consumidor.
 Design system que embute breakpoint impõe decisão de produto.
 

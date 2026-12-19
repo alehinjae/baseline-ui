@@ -1,0 +1,21 @@
+.bl-skeleton {
+  box-sizing: border-box;
+  width: 100%;
+  background: var(--bl-color-border);
+  border-radius: var(--bl-radius-sm);
+  animation: bl-skeleton-pulse var(--bl-duration-loop) var(--bl-easing-symmetric) infinite alternate;
+}
+/* a altura de uma letra, no meio da linha: trocado pelo texto, nada se move */
+.bl-skeleton[data-bl-variant='text'] {
+  height: 1em;
+  margin-block: calc((1lh - 1em) / 2);
+}
+.bl-skeleton[data-bl-variant='block'] {
+  height: 100%;
+  min-height: var(--bl-size-control-lg);
+}
+@keyframes bl-skeleton-pulse {
+  to {
+    opacity: 0.5;
+  }
+}

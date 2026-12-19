@@ -322,6 +322,13 @@
 .demo-previa {
   padding: clamp(1.25rem, 5vw, 3rem);
 }
+.previa-tela {
+  display: block;
+  width: 100%;
+  height: 22rem;
+  border: 1px solid var(--bl-color-border);
+  border-radius: var(--bl-radius-md);
+}
 .demo-codigo {
   position: relative;
   border-block-start: 1px solid var(--bl-color-border);

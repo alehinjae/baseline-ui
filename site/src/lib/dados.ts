@@ -17,6 +17,8 @@ export interface Prop {
 export interface Componente {
   kind: 'single' | 'compound'
   base: string | null
+  /** ocupa a página inteira: no site, aparece numa página própria */
+  page?: boolean
   usage: {
     summary: string
     useWhen: string[]
@@ -43,6 +45,10 @@ export const componentes = Object.entries(manifest.components)
   .sort((a, b) => a.nome.localeCompare(b.nome))
 
 export const endereco = (nome: string) => `/componentes/${nome.toLowerCase()}/`
+
+/** Página que mostra só o exemplo, para os que criam a própria moldura. */
+export const enderecoDaTela = (arquivo: string) =>
+  `/telas/${arquivo.replace(/^examples\/|\.tsx$/g, '').toLowerCase()}/`
 
 const codigos = import.meta.glob<string>('../../../examples/**/*.tsx', {
   query: '?raw',

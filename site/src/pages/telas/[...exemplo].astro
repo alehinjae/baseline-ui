@@ -1,0 +1,52 @@
+---
+import '../../../../src/styles.css'
+import Exemplo from '../../components/Exemplo'
+import { componentes, enderecoDaTela } from '../../lib/dados'
+import { cssDaFeira } from '../../lib/marcas'
+
+export const getStaticPaths = () =>
+  componentes
+    .filter(({ page }) => page)
+    .flatMap(({ usage }) => usage.examples)
+    .map(({ file, title }) => ({
+      params: { exemplo: enderecoDaTela(file).slice('/telas/'.length, -1) },
+      props: { file, title },
+    }))
+
+const { file, title } = Astro.props
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:inline set:html={cssDaFeira}></style>
+    <style>
+      body {
+        margin: 0;
+      }
+    </style>
+    <script is:inline>
+      // segue o tema e a marca escolhidos na página em volta, e muda junto
+      function vestir() {
+        try {
+          const raiz = document.documentElement.dataset
+          for (const [chave, atributo] of [['tema', 'blTheme'], ['marca', 'blBrand']]) {
+            const valor = localStorage.getItem(chave)
+            if (valor) raiz[atributo] = valor
+            else delete raiz[atributo]
+          }
+        } catch {}
+      }
+      vestir()
+      addEventListener('storage', vestir)
+    </script>
+  </head>
+  <body>
+    <Exemplo client:load arquivo={file} />
+  </body>
+</html>
