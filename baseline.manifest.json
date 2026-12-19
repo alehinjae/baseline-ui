@@ -2695,6 +2695,10 @@
           },
           {
             "level": "should",
+            "rule": "Se a página acompanha a posição, como um Carousel com o mesmo `index`, passe em `finalFocus` o botão da imagem atual: o que abriu pode ter saído de vista."
+          },
+          {
+            "level": "should",
             "rule": "Se houver uma versão pequena, passe em `thumbnail`: sem ela, as miniaturas baixam a imagem inteira."
           },
           {

@@ -51,6 +51,15 @@ describe('ImageViewer', () => {
     )
   })
 
+  it('ao fechar, o foco pode ir para outro lugar', async () => {
+    const other = document.body.appendChild(document.createElement('button'))
+    render(<Example finalFocus={() => other} />)
+    await open()
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(other).toHaveFocus())
+    other.remove()
+  })
+
   it('fecha ao clicar fora da imagem, e não ao clicar nela', async () => {
     render(<Example />)
     await open()

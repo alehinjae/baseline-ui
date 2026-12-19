@@ -26,6 +26,7 @@ Abre imagens grandes por cima da página, com botões dos lados e miniaturas emb
 ## Recomendado
 
 - Abra na imagem que a pessoa clicou, com `index`.
+- Se a página acompanha a posição, como um Carousel com o mesmo `index`, passe em `finalFocus` o botão da imagem atual: o que abriu pode ter saído de vista.
 - Se houver uma versão pequena, passe em `thumbnail`: sem ela, as miniaturas baixam a imagem inteira.
 - Em outro idioma, passe os textos: `closeLabel`, `previousLabel`, `nextLabel`, `loadingLabel`, `errorLabel`, `statusLabel` e `thumbnailLabel`.
 

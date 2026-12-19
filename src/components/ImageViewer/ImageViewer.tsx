@@ -1,6 +1,12 @@
 import { Button as BaseButton } from '@base-ui/react/button'
 import { Dialog as BaseDialog } from '@base-ui/react/dialog'
-import { useEffect, useState, type ImgHTMLAttributes, type KeyboardEvent } from 'react'
+import {
+  useEffect,
+  useState,
+  type ComponentProps,
+  type ImgHTMLAttributes,
+  type KeyboardEvent,
+} from 'react'
 import { Icon } from '../../icons'
 import { Carousel } from '../Carousel/Carousel'
 import { useSeen, useSlides } from '../Carousel/useSlides'
@@ -24,6 +30,8 @@ export interface ImageViewerProps {
   index?: number
   defaultIndex?: number
   onIndexChange?: (index: number) => void
+  /** para onde o foco vai ao fechar, se quem abriu não estiver mais à vista */
+  finalFocus?: ComponentProps<typeof BaseDialog.Popup>['finalFocus']
   closeLabel?: string
   previousLabel?: string
   nextLabel?: string
@@ -110,6 +118,7 @@ export function ImageViewer({
   index,
   defaultIndex = 0,
   onIndexChange,
+  finalFocus,
   closeLabel = 'Fechar',
   previousLabel = 'Imagem anterior',
   nextLabel = 'Próxima imagem',
@@ -142,6 +151,7 @@ export function ImageViewer({
         <BaseDialog.Popup
           className={`bl-image-viewer ${className}`.trim()}
           onKeyDown={handleKeyDown}
+          finalFocus={finalFocus}
         >
           <div className="bl-image-viewer-header">
             <BaseDialog.Title className="bl-image-viewer-title">{title}</BaseDialog.Title>
