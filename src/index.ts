@@ -16,10 +16,17 @@ export type { ButtonLinkProps } from './components/ButtonLink/ButtonLink'
 
 export * as Dialog from './components/Dialog/Dialog'
 export * as Field from './components/Field/Field'
+export * as Select from './components/Select/Select'
+export * as Combobox from './components/Combobox/Combobox'
+export * as ToggleGroup from './components/ToggleGroup/ToggleGroup'
+export * as NumberField from './components/NumberField/NumberField'
 export * as Switch from './components/Switch/Switch'
 export * as Tabs from './components/Tabs/Tabs'
 export * as Accordion from './components/Accordion/Accordion'
 export * as Progress from './components/Progress/Progress'
+
+export { Checkbox } from './components/Checkbox/Checkbox'
+export type { CheckboxProps } from './components/Checkbox/Checkbox'
 
 export { Card } from './components/Card/Card'
 export type { CardProps, CardPadding } from './components/Card/Card'

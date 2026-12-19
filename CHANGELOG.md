@@ -6,6 +6,14 @@ npm), a "versão" aqui é a de `package.json`/`baseline.manifest.json` — para
 fixar uma exata, use a tag (`npm install github:alehinjae/baseline-ui#v0.12.0`)
 ou, nas versões sem tag, o commit (`#<sha>`).
 
+## [Não lançado]
+
+### Adicionado
+
+- **Spec 0013 (form-components)**: `Select`, `Combobox`, `ToggleGroup`,
+  `NumberField` e `Checkbox`. As partes que sempre vêm juntas ficam dentro da
+  peça, e por isso há menos o que montar (ADR 0021).
+
 ## [0.12.0] — 2026-12-18
 
 ### Adicionado

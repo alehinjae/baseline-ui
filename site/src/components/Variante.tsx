@@ -4,9 +4,20 @@ import type { ComponentType } from 'react'
 type Pecas = Record<string, ComponentType<Record<string, unknown>>>
 
 // Props que só fazem sentido com vários itens dentro: o exemplo já mostra.
-const SEM_AMOSTRA = ['direction', 'gap', 'align', 'justify', 'cols', 'interactive']
+const SEM_AMOSTRA = [
+  'direction',
+  'gap',
+  'align',
+  'justify',
+  'cols',
+  'interactive',
+  'attached',
+  'steppers',
+]
 
-export const temAmostra = (prop: string) => !SEM_AMOSTRA.includes(prop)
+// nos compostos, só o Progress cabe numa amostra de uma linha
+export const temAmostra = (prop: string, nome: string, composto: boolean) =>
+  !SEM_AMOSTRA.includes(prop) && (!composto || nome === 'Progress')
 
 interface Props {
   nome: string
