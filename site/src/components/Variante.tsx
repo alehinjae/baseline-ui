@@ -17,6 +17,7 @@ const SEM_AMOSTRA = [
   'side',
   'splitAt',
   'narrow',
+  'layout',
 ]
 
 // nos compostos, só o Progress cabe numa amostra de uma linha

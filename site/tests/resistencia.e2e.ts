@@ -147,7 +147,8 @@ test.describe('no celular', () => {
         const alvos = page.locator(
           ':is(.bl-button, .bl-tabs-tab, .bl-accordion-trigger, .bl-switch, .bl-field-control, ' +
             '.bl-checkbox, .bl-toggle-group-item, .bl-select-trigger, .bl-combobox-control, ' +
-            '.bl-number-field-control, .bl-number-field-step, .bl-chip, .bl-drawer-close, [role="option"]):visible',
+            '.bl-number-field-control, .bl-number-field-step, .bl-chip, .bl-drawer-close, ' +
+            '.bl-carousel-button, .bl-image-viewer-close, .bl-image-viewer-thumbnail, [role="option"]):visible',
         )
         for (const alvo of await alvos.all()) {
           const { width, height } = (await alvo.boundingBox()) ?? { width: 0, height: 0 }

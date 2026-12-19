@@ -30,6 +30,8 @@
 @import './components/Chip/Chip.css' layer(baseline.components);
 @import './components/Skeleton/Skeleton.css' layer(baseline.components);
 @import './components/Pagination/Pagination.css' layer(baseline.components);
+@import './components/Carousel/Carousel.css' layer(baseline.components);
+@import './components/ImageViewer/ImageViewer.css' layer(baseline.components);
 @import './components/EmptyState/EmptyState.css' layer(baseline.components);
 @import './components/AppShell/AppShell.css' layer(baseline.components);
 @import './components/PageHeader/PageHeader.css' layer(baseline.components);
