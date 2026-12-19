@@ -95,11 +95,16 @@ test.describe('no celular', () => {
   for (const nome of nomes) {
     test(`${nome}: texto longo não passa da tela nem da própria caixa`, async ({ page }) => {
       await abrir(page, nome)
-      const texto = (await page.locator('body').innerText()).replace(/\s+/g, ' ')
-      expect(
-        texto.includes(LONG_WORD) || texto.includes(LONG_PHRASE),
-        'o caso precisa usar LONG_WORD ou LONG_PHRASE',
-      ).toBe(true)
+      // espera: o que abre por cima da página aparece um instante depois do gatilho
+      await expect
+        .poll(
+          async () => {
+            const texto = (await page.locator('body').innerText()).replace(/\s+/g, ' ')
+            return texto.includes(LONG_WORD) || texto.includes(LONG_PHRASE)
+          },
+          { message: 'o caso precisa usar LONG_WORD ou LONG_PHRASE' },
+        )
+        .toBe(true)
 
       expect(await medirSobras(page)).toEqual([])
       await page.evaluate(() => (document.documentElement.dataset.blBrand = 'feira'))
