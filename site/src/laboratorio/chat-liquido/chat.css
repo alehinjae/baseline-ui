@@ -1,0 +1,239 @@
+/* Só tokens do baseline-ui, menos as medidas tiradas do desenho. */
+.mesa,
+.curvas,
+.quadros {
+  --liquido-eu: var(--bl-color-border);
+  --liquido-ela: var(--bl-color-bg-subtle);
+}
+.mesa {
+  --campo: var(--bl-size-control-lg);
+  display: grid;
+  grid-template-columns: minmax(0, 26rem) 13rem;
+  gap: var(--bl-space-7);
+  align-items: start;
+  margin-block-start: var(--bl-space-6);
+}
+.chat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: min(36rem, 80vh);
+  overflow: hidden;
+  border: 1px solid var(--bl-color-border);
+  border-radius: var(--bl-radius-lg);
+  background: var(--bl-color-bg);
+}
+.chat-topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--bl-space-3);
+  padding: var(--bl-space-3) var(--bl-space-5);
+  border-block-end: 1px solid var(--bl-color-border);
+}
+.chat-topo h2 {
+  margin: 0;
+}
+.rolo {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  /* embaixo: o campo flutua sobre a conversa, e a gota atravessa este vão */
+  padding: var(--bl-space-4) var(--bl-space-5)
+    calc(var(--campo) + var(--bl-space-4) + var(--bl-space-5));
+}
+.rolo:focus-visible {
+  outline: var(--bl-focus-ring-width) solid var(--bl-color-accent);
+  outline-offset: calc(-1 * var(--bl-focus-ring-width));
+}
+.conteudo {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bl-space-4);
+  margin-block-start: auto;
+}
+
+.grupo {
+  position: relative;
+}
+.massa {
+  position: absolute;
+  inset-block-start: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+  fill: var(--liquido-eu);
+}
+.grupo[data-lado='ela'] .massa {
+  fill: var(--liquido-ela);
+}
+.falas {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.grupo[data-lado='ela'] .falas {
+  align-items: flex-start;
+}
+.fala {
+  box-sizing: border-box;
+  max-width: 85%;
+  margin: 0;
+  padding: var(--bl-space-2) var(--bl-space-3);
+  font-family: var(--bl-font-sans);
+  font-size: var(--bl-font-size-md);
+  line-height: var(--bl-line-height-normal);
+  color: var(--bl-color-text);
+  overflow-wrap: anywhere;
+}
+.fala > span {
+  opacity: var(--fala, 1);
+}
+
+/* digitando: a massa borbulha em volta dos pontos */
+.pontos {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: calc(var(--bl-font-size-md) * var(--bl-line-height-normal));
+  padding-inline: var(--bl-space-1);
+}
+.pontos i {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--bl-radius-full);
+  background: var(--bl-color-text-muted);
+}
+
+.compor {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0 var(--bl-space-4) var(--bl-space-4);
+  /* some com as mensagens embaixo do campo, sem cobrir a gota que sai dele */
+  background: linear-gradient(transparent 22px, var(--bl-color-bg) 22px);
+  pointer-events: none;
+}
+.campo {
+  display: flex;
+  align-items: center;
+  gap: var(--bl-space-2);
+  height: var(--campo);
+  box-sizing: border-box;
+  padding: var(--bl-space-1);
+  padding-inline-start: var(--bl-space-4);
+  border-radius: var(--bl-radius-full);
+  background: var(--liquido-eu);
+  pointer-events: auto;
+}
+.campo:has(input:focus-visible) {
+  outline: var(--bl-focus-ring-width) solid var(--bl-color-accent);
+  outline-offset: calc(-1 * var(--bl-focus-ring-width));
+}
+.campo input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-family: var(--bl-font-sans);
+  font-size: var(--bl-font-size-md);
+  color: var(--bl-color-text);
+}
+.campo input::placeholder {
+  /* text-muted é para o fundo da página; sobre este, no escuro, fica abaixo de 4,5 */
+  color: color-mix(in srgb, var(--bl-color-text) 78%, var(--liquido-eu));
+  opacity: 1;
+}
+@media (pointer: coarse) {
+  .mesa {
+    --campo: calc(var(--bl-size-control-touch) + 2 * var(--bl-space-1));
+  }
+  .campo input {
+    font-size: var(--bl-font-size-lg);
+  }
+}
+.campo .enviar {
+  flex: none;
+  padding: 0;
+  border-radius: var(--bl-radius-full);
+}
+.enviar svg {
+  width: var(--bl-size-icon-md);
+  height: var(--bl-size-icon-md);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.controles {
+  display: grid;
+  gap: var(--bl-space-5);
+}
+
+.curvas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--bl-space-5);
+  margin-block-start: var(--bl-space-5);
+}
+.curvas > div {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+  gap: var(--bl-space-1);
+}
+.curvas p {
+  margin: 0;
+}
+.amostra {
+  width: max-content;
+  margin-block: var(--bl-space-3);
+}
+.amostra .fala {
+  max-width: none;
+}
+.lente {
+  height: 25rem;
+  overflow: hidden;
+  border: 1px solid var(--bl-color-border);
+  border-radius: var(--bl-radius-md);
+}
+.lente .amostra {
+  margin: 0;
+  transform: translate(16px, -72px) scale(3.2);
+  transform-origin: 0 0;
+}
+
+.quadros {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 2.5fr;
+  gap: var(--bl-space-6) var(--bl-space-5);
+  margin-block-start: var(--bl-space-5);
+}
+.quadro {
+  padding-inline-end: var(--bl-space-2);
+}
+.quadro .fala {
+  max-width: 100%;
+}
+
+@media (max-width: 48rem) {
+  .mesa,
+  .curvas,
+  .quadros {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

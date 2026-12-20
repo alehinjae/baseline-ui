@@ -89,6 +89,11 @@ nunca edite `docs/components/*.md` à mão, é sobrescrito no próximo build.
 - Os testes passam pela marca fictícia (`examples/theme/feira.theme.json`). Se
   ela exigir mudar o componente, ele não está neutro (ADR 0018).
 
+### Ideia ainda em teste
+
+Protótipo mora no Laboratório do site, e nunca em `src/`: nenhum produto pode
+depender do que ainda vai mudar. Aprovado, é refeito com as 6 entregas (ADR 0026).
+
 ### Texto longo e toque
 
 Cada regra tem um motivo; use-o para decidir nos casos que ela não previu.

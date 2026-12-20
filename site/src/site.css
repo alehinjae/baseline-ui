@@ -556,13 +556,16 @@
     gap: 0;
   }
 }
-@media (max-width: 48rem) {
+/* o menu não cabe mais na linha do nome e dos botões */
+@media (max-width: 68rem) {
   .topo nav {
     order: 1;
     flex: 0 0 100%;
     flex-wrap: wrap;
     gap: 0 var(--bl-space-4);
   }
+}
+@media (max-width: 48rem) {
   .com-lateral {
     display: block;
     padding-block-start: var(--bl-space-2);

@@ -9,7 +9,7 @@ import '../paginas.css'
 interface Props {
   titulo?: string
   descricao: string
-  secao?: 'componentes' | 'fundamentos' | 'ia' | 'qualidade' | 'novidades' | 'visao'
+  secao?: 'componentes' | 'fundamentos' | 'ia' | 'qualidade' | 'novidades' | 'laboratorio' | 'visao'
 }
 const { titulo, descricao, secao } = Astro.props
 // A primeira linha fixa a ordem das camadas: as regras de tag do site (a, h1, p)
@@ -21,6 +21,7 @@ const menu = [
   { id: 'ia', href: '/ia/', texto: 'IA' },
   { id: 'qualidade', href: '/qualidade/', texto: 'Qualidade' },
   { id: 'novidades', href: '/novidades/', texto: 'Novidades' },
+  { id: 'laboratorio', href: '/laboratorio/', texto: 'Laboratório' },
   { id: 'visao', href: '/visao/', texto: 'Visão' },
 ]
 ---
