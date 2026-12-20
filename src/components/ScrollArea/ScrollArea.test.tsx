@@ -7,7 +7,13 @@ describe('ScrollArea', () => {
   it('rótulo, papel e foco vão para o elemento que rola', () => {
     let rola: HTMLDivElement | null = null
     render(
-      <ScrollArea aria-label="Histórico" role="region" viewportRef={(el) => (rola = el)}>
+      <ScrollArea
+        aria-label="Histórico"
+        role="region"
+        viewportRef={(el) => {
+          rola = el
+        }}
+      >
         <p>Primeira linha</p>
       </ScrollArea>,
     )
