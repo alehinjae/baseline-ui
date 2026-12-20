@@ -1,0 +1,34 @@
+---
+// Um texto do catálogo com a marcação curta já desenhada: `código`, **forte** e
+// [link](/endereço/). O elemento sai marcado para o modo textos.
+import type { HTMLTag } from 'astro/types'
+import { pedacos, textos, type Idioma } from '../textos'
+
+interface Props {
+  chave: string
+  idioma: Idioma
+  /** a tag que envolve o texto; `p` por padrão */
+  as?: HTMLTag
+  valores?: Record<string, string | number>
+  [atributo: string]: unknown
+}
+const { chave, idioma, as: Tag = 'p', valores, ...resto } = Astro.props
+const { t, m } = textos(idioma)
+const partes = pedacos(t(chave, valores), idioma)
+---
+
+<Tag {...resto} {...m(chave)}
+  >{
+    partes.map((p) =>
+      p.tipo === 'codigo' ? (
+        <code>{p.texto}</code>
+      ) : p.tipo === 'forte' ? (
+        <strong>{p.texto}</strong>
+      ) : p.tipo === 'link' ? (
+        <a href={p.href}>{p.texto}</a>
+      ) : (
+        p.texto
+      ),
+    )
+  }</Tag
+>

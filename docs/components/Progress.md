@@ -19,7 +19,7 @@ Mostra quanto de uma tarefa já foi feito.
 
 ## Obrigatório
 
-- Com `value={null}`, passe `getAriaValueText` com um texto em português: o padrão é anunciado em inglês.
+- Com `value={null}`, passe `getAriaValueText` com um texto no idioma da página: o padrão é anunciado em inglês.
 - Dê um nome à barra, com `Progress.Label` ou `aria-label` no `Root`.
 
 ## Recomendado

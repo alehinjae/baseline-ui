@@ -10,6 +10,7 @@ import {
 import { Icon } from '../../icons'
 import { Carousel } from '../Carousel/Carousel'
 import { useSeen, useSlides } from '../Carousel/useSlides'
+import { useBuiltInTexts } from '../LocaleProvider/LocaleProvider'
 import { Spinner } from '../Spinner/Spinner'
 
 export interface ViewerImage extends ImgHTMLAttributes<HTMLImageElement> {
@@ -119,15 +120,16 @@ export function ImageViewer({
   defaultIndex = 0,
   onIndexChange,
   finalFocus,
-  closeLabel = 'Fechar',
-  previousLabel = 'Imagem anterior',
-  nextLabel = 'Próxima imagem',
-  loadingLabel = 'Carregando a imagem',
-  errorLabel = 'Não foi possível abrir esta imagem.',
-  statusLabel = (position, count) => `${position} de ${count}`,
-  thumbnailLabel = (position, count) => `Imagem ${position} de ${count}`,
+  closeLabel,
+  previousLabel,
+  nextLabel,
+  loadingLabel,
+  errorLabel,
+  statusLabel,
+  thumbnailLabel,
   className = '',
 }: ImageViewerProps) {
+  const texts = useBuiltInTexts().imageViewer
   const [own, setOwn] = useState(defaultIndex)
   const count = images.length
   const current = Math.max(0, Math.min(index ?? own, count - 1))
@@ -155,7 +157,10 @@ export function ImageViewer({
         >
           <div className="bl-image-viewer-header">
             <BaseDialog.Title className="bl-image-viewer-title">{title}</BaseDialog.Title>
-            <BaseDialog.Close className="bl-image-viewer-close" aria-label={closeLabel}>
+            <BaseDialog.Close
+              className="bl-image-viewer-close"
+              aria-label={closeLabel ?? texts.close}
+            >
               <Icon name="close" />
             </BaseDialog.Close>
           </div>
@@ -165,9 +170,9 @@ export function ImageViewer({
             lazy
             index={current}
             onIndexChange={select}
-            previousLabel={previousLabel}
-            nextLabel={nextLabel}
-            statusLabel={(position) => statusLabel(position, count)}
+            previousLabel={previousLabel ?? texts.previous}
+            nextLabel={nextLabel ?? texts.next}
+            statusLabel={(position) => (statusLabel ?? texts.status)(position, count)}
           >
             {images.map((image, i) => (
               // atalho do mouse: o teclado fecha com Esc e com o botão
@@ -179,12 +184,21 @@ export function ImageViewer({
                   if (event.target === event.currentTarget) onOpenChange(false)
                 }}
               >
-                <Picture image={image} loadingLabel={loadingLabel} errorLabel={errorLabel} />
+                <Picture
+                  image={image}
+                  loadingLabel={loadingLabel ?? texts.loading}
+                  errorLabel={errorLabel ?? texts.error}
+                />
               </div>
             ))}
           </Carousel>
           {count > 1 && (
-            <Thumbnails images={images} index={current} onSelect={select} label={thumbnailLabel} />
+            <Thumbnails
+              images={images}
+              index={current}
+              onSelect={select}
+              label={thumbnailLabel ?? texts.thumbnail}
+            />
           )}
         </BaseDialog.Popup>
       </BaseDialog.Portal>

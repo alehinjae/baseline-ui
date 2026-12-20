@@ -1,6 +1,7 @@
 import type { HTMLAttributes } from 'react'
 import { Icon } from '../../icons'
 import { Button } from '../Button/Button'
+import { useBuiltInTexts } from '../LocaleProvider/LocaleProvider'
 
 export interface PaginationProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
   /** a primeira é 1 */
@@ -10,22 +11,30 @@ export interface PaginationProps extends Omit<HTMLAttributes<HTMLElement>, 'chil
   previousLabel?: string
   nextLabel?: string
   statusLabel?: (page: number, pageCount: number) => string
+  /** o nome da navegação para o leitor de tela */
+  'aria-label'?: string
 }
 
 export function Pagination({
   page,
   pageCount,
   onPageChange,
-  previousLabel = 'Anterior',
-  nextLabel = 'Próxima',
-  statusLabel = (current, total) => `Página ${current} de ${total}`,
+  previousLabel,
+  nextLabel,
+  statusLabel,
+  'aria-label': label,
   className = '',
   ...props
 }: PaginationProps) {
+  const texts = useBuiltInTexts().pagination
   // focusableWhenDisabled: na última página, o foco não some de baixo de quem
   // acabou de apertar o botão
   return (
-    <nav aria-label="Paginação" className={`bl-pagination ${className}`.trim()} {...props}>
+    <nav
+      aria-label={label ?? texts.label}
+      className={`bl-pagination ${className}`.trim()}
+      {...props}
+    >
       <Button
         variant="outline"
         disabled={page <= 1}
@@ -33,10 +42,10 @@ export function Pagination({
         onClick={() => onPageChange(page - 1)}
       >
         <Icon name="chevronLeft" />
-        {previousLabel}
+        {previousLabel ?? texts.previous}
       </Button>
       <span className="bl-pagination-status" role="status">
-        {statusLabel(page, pageCount)}
+        {(statusLabel ?? texts.status)(page, pageCount)}
       </span>
       <Button
         variant="outline"
@@ -44,7 +53,7 @@ export function Pagination({
         focusableWhenDisabled
         onClick={() => onPageChange(page + 1)}
       >
-        {nextLabel}
+        {nextLabel ?? texts.next}
         <Icon name="chevronRight" />
       </Button>
     </nav>

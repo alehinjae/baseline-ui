@@ -1,5 +1,6 @@
 import * as baseline from 'baseline-ui'
 import type { ComponentType } from 'react'
+import { usarTextos } from '../textos/cliente'
 
 type Pecas = Record<string, ComponentType<Record<string, unknown>>>
 
@@ -29,10 +30,13 @@ interface Props {
   composto: boolean
   prop: string
   valor: string | number | boolean
+  /** `dicionario(idioma, 'ficha.amostra-tamanho')`: o rótulo das amostras que não têm texto à vista */
+  textos: Record<string, string>
 }
 
 /** Mostra um valor de uma prop. Só HTML: é renderizado no build, sem JavaScript. */
-export default function Variante({ nome, composto, prop, valor }: Props) {
+export default function Variante({ nome, composto, prop, valor, textos }: Props) {
+  const { t } = usarTextos(textos)
   const peca = (baseline as unknown as Record<string, unknown>)[nome]
 
   if (composto) {
@@ -49,7 +53,10 @@ export default function Variante({ nome, composto, prop, valor }: Props) {
   const Peca = peca as ComponentType<Record<string, unknown>>
   // não tem texto dentro
   if (nome === 'Skeleton') return <Peca {...{ [prop]: valor }} />
-  if (nome === 'Spinner') return <Peca {...{ [prop]: valor }} label={`Tamanho ${valor}`} />
+  if (nome === 'Spinner')
+    return (
+      <Peca {...{ [prop]: valor }} label={t('ficha.amostra-tamanho', { valor: String(valor) })} />
+    )
   // `as`: amostra de título não pode virar título de verdade na página
   const extra = nome === 'Text' ? { as: 'span' } : {}
   return (

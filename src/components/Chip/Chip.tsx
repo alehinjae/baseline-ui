@@ -1,5 +1,6 @@
 import { useId, type ButtonHTMLAttributes, type ReactNode } from 'react'
 import { Icon } from '../../icons'
+import { useBuiltInTexts } from '../LocaleProvider/LocaleProvider'
 
 export interface ChipProps extends Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
@@ -13,13 +14,8 @@ export interface ChipProps extends Omit<
 
 // O chip inteiro é o botão: um X de 16px dentro dele seria um alvo pequeno
 // demais. O nome inclui o texto visível, como pede a WCAG 2.5.3.
-export function Chip({
-  children,
-  onRemove,
-  removeLabel = 'Remover',
-  className = '',
-  ...props
-}: ChipProps) {
+export function Chip({ children, onRemove, removeLabel, className = '', ...props }: ChipProps) {
+  const texts = useBuiltInTexts().chip
   const id = useId()
   return (
     <button
@@ -30,7 +26,7 @@ export function Chip({
       {...props}
     >
       <span id={`${id}action`} className="bl-chip-action">
-        {removeLabel}
+        {removeLabel ?? texts.remove}
       </span>
       <span id={`${id}text`} className="bl-chip-text">
         {children}

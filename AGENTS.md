@@ -45,6 +45,11 @@ marca: [docs/themes.md](./docs/themes.md).
   primeiro é um botão; o do segundo, uma caixa de texto (Spec 0013).
 - **`PanelLayout narrow="hide"` tira o painel da página** quando falta espaço:
   ofereça o mesmo conteúdo num `Drawer` (ADR 0022).
+- **Produto em inglês: `LocaleProvider locale="en"` na raiz.** Sem ele, os
+  textos que os componentes escrevem sozinhos ("Fechar", "Carregando",
+  "Página 2 de 5") saem em português (ADR 0028).
+- **`ScrollArea` precisa de altura na caixa de fora** (`height` ou
+  `max-height`), e `aria-label`/`role` vão para o elemento que rola (ADR 0029).
 - **`Stack` em linha com nome, e-mail ou link precisa de `wrap`**: sem
   ele, uma palavra maior que a tela alarga a página (ver ADR 0017).
 
@@ -88,6 +93,13 @@ nunca edite `docs/components/*.md` à mão, é sobrescrito no próximo build.
 - Muda o conteúdo? Aceite `children`, e não uma opção por produto.
 - Os testes passam pela marca fictícia (`examples/theme/feira.theme.json`). Se
   ela exigir mudar o componente, ele não está neutro (ADR 0018).
+
+### Textos do site
+
+Todo texto visível do site sai de `site/src/textos/`, em português e inglês
+(ADR 0027). Texto novo numa página pede uma entrada no catálogo; mudar uma
+regra do manifest ou um exemplo pede a tradução nova em `manifest.en.json` ou
+`exemplos.en.json`. `site/tests/textos.e2e.ts` aponta o que faltar.
 
 ### Ideia ainda em teste
 

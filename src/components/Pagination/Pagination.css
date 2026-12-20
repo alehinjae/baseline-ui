@@ -7,7 +7,14 @@
   font-family: var(--bl-font-sans);
 }
 .bl-pagination-status {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: var(--bl-font-size-sm);
   font-variant-numeric: tabular-nums;
   color: var(--bl-color-text-muted);
+}
+/* um rótulo traduzido com palavra longa quebra dentro do botão, sem passar da tela */
+.bl-pagination > .bl-button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }

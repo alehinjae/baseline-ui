@@ -1,0 +1,27 @@
+---
+import Rolagem from '../../laboratorio/barra-de-rolagem/Rolagem'
+import '../../laboratorio/barra-de-rolagem/rolagem.css'
+import Experimento from '../../layouts/Experimento.astro'
+import { dicionario, textos, type Idioma } from '../../textos'
+import T from '../T.astro'
+
+interface Props {
+  idioma: Idioma
+}
+const { idioma } = Astro.props
+const { t, m } = textos(idioma)
+---
+
+<Experimento slug="barra-de-rolagem" idioma={idioma}>
+  <T class="texto" chave="barra-de-rolagem.instrucao" idioma={idioma} />
+  <Rolagem client:load textos={dicionario(idioma, 'barra-de-rolagem')} />
+
+  <section>
+    <h2 {...m('laboratorio.falta-titulo')}>{t('laboratorio.falta-titulo')}</h2>
+    <ul class="marcada texto">
+      <T as="li" chave="barra-de-rolagem.falta.escolher" idioma={idioma} />
+      <T as="li" chave="barra-de-rolagem.falta.alvo" idioma={idioma} />
+      <T as="li" chave="barra-de-rolagem.falta.testar" idioma={idioma} />
+    </ul>
+  </section>
+</Experimento>

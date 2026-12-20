@@ -1,14 +1,17 @@
 ---
 import { Button } from 'baseline-ui'
 import { Code } from 'astro:components'
+import { textos, type Idioma } from '../textos'
 
 interface Props {
   codigo: string
   linguagem: 'bash' | 'json' | 'md'
   /** completa o nome do botão para quem não vê a tela: “Copiar o comando” */
   oQue: string
+  idioma?: Idioma
 }
-const { codigo, linguagem, oQue } = Astro.props
+const { codigo, linguagem, oQue, idioma = 'pt' } = Astro.props
+const { t, m, oculto } = textos(idioma)
 ---
 
 <div class="codigo">
@@ -19,8 +22,15 @@ const { codigo, linguagem, oQue } = Astro.props
     defaultColor={false}
   />
   <div class="demo-copiar">
-    <Button variant="ghost" size="sm" data-copiar={codigo} aria-label={`Copiar ${oQue}`}
-      >Copiar</Button
+    <Button
+      variant="ghost"
+      size="sm"
+      data-copiar={codigo}
+      data-copiado={t('codigo.copiado')}
+      data-nao-copiou={t('codigo.nao-copiou')}
+      aria-label={t('codigo.copiar-o-que', { oQue })}
+      {...oculto('codigo.copiar-o-que')}
+      {...m('codigo.copiar', 'codigo.copiado', 'codigo.nao-copiou')}>{t('codigo.copiar')}</Button
     >
   </div>
 </div>

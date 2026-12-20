@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from 'react'
 import { Icon } from '../../icons'
+import { useBuiltInTexts } from '../LocaleProvider/LocaleProvider'
 import { useSeen, useSlides } from './useSlides'
 
 export type CarouselLayout = 'single' | 'strip'
@@ -39,16 +40,16 @@ export function Carousel({
   index,
   defaultIndex,
   onIndexChange,
-  previousLabel = 'Anterior',
-  nextLabel = 'Próximo',
-  statusLabel = (first, last, count) =>
-    first === last ? `${first} de ${count}` : `${first} a ${last} de ${count}`,
+  previousLabel,
+  nextLabel,
+  statusLabel,
   className = '',
   onKeyDown,
   onPointerEnter,
   onFocus,
   ...props
 }: CarouselProps) {
+  const texts = useBuiltInTexts().carousel
   const items = Children.toArray(children)
   const count = items.length
   const single = layout === 'single'
@@ -119,7 +120,7 @@ export function Carousel({
             key={i}
             role="group"
             aria-roledescription="item"
-            aria-label={`${i + 1} de ${count}`}
+            aria-label={texts.item(i + 1, count)}
             className="bl-carousel-slide"
           >
             {!lazy || isSeen(i) ? item : null}
@@ -133,7 +134,7 @@ export function Carousel({
           <BaseButton
             className="bl-carousel-button"
             data-bl-direction="previous"
-            aria-label={previousLabel}
+            aria-label={previousLabel ?? texts.previous}
             disabled={first <= 0}
             focusableWhenDisabled
             onClick={() => move(-1)}
@@ -143,7 +144,7 @@ export function Carousel({
           <BaseButton
             className="bl-carousel-button"
             data-bl-direction="next"
-            aria-label={nextLabel}
+            aria-label={nextLabel ?? texts.next}
             disabled={last >= count - 1}
             focusableWhenDisabled
             onClick={() => move(1)}
@@ -151,7 +152,7 @@ export function Carousel({
             <Icon name="chevronRight" />
           </BaseButton>
           <div className="bl-carousel-status" role="status">
-            {statusLabel(first + 1, last + 1, count)}
+            {(statusLabel ?? texts.status)(first + 1, last + 1, count)}
           </div>
         </>
       )}

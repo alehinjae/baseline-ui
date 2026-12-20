@@ -46,8 +46,10 @@ Template em [`_template/`](./_template/).
 | [0013](./0013-form-components/spec.md)                   | form-components                   | active | Select, Combobox, ToggleGroup, NumberField e Checkbox                           |
 | [0014](./0014-screen-structures/spec.md)                 | screen-structures                 | active | Gaveta, balão, paginação, espera e lista vazia; moldura, título, seção e painel |
 | [0015](./0015-image-gallery/spec.md)                     | image-gallery                     | active | Carrossel e visualizador de imagens                                             |
+| [0016](./0016-two-languages/spec.md)                     | two-languages                     | active | Catálogo de textos, site em português e inglês, idioma dos textos prontos       |
+| [0017](./0017-scroll-area/spec.md)                       | scroll-area                       | active | Barra de rolagem que flutua, com aviso; cantos do Laboratório pelos tokens      |
 
-Ordem de execução: 0001 → 0002 → 0003 → 0004 → 0005 → 0006 → 0007 → 0008 → 0009 → 0010 → 0011 → 0012 → 0013 → 0014 → 0015 — cada `spec.md`
+Ordem de execução: 0001 → 0002 → 0003 → 0004 → 0005 → 0006 → 0007 → 0008 → 0009 → 0010 → 0011 → 0012 → 0013 → 0014 → 0015 → 0016 → 0017 — cada `spec.md`
 explica o porquê da posição na fila na própria seção "Por que essa
 ordem".
 

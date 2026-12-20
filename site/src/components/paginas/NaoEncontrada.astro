@@ -1,0 +1,31 @@
+---
+import { ButtonLink } from 'baseline-ui'
+import Base from '../../layouts/Base.astro'
+import { caminho, textos, type Idioma } from '../../textos'
+import T from '../T.astro'
+
+interface Props {
+  idioma: Idioma
+}
+const { idioma } = Astro.props
+const { t, m } = textos(idioma)
+---
+
+<Base
+  titulo={t('nao-encontrada.aba')}
+  tituloChave="nao-encontrada.aba"
+  descricao={t('nao-encontrada.buscadores')}
+  descricaoChave="nao-encontrada.buscadores"
+  idioma={idioma}
+  outra={caminho(idioma === 'pt' ? 'en' : 'pt', '/')}
+>
+  <div class="abertura">
+    <T as="h1" chave="nao-encontrada.titulo" idioma={idioma} />
+    <T chave="nao-encontrada.motivo" idioma={idioma} />
+    <div class="abertura-acoes">
+      <ButtonLink size="lg" href={caminho(idioma, '/')} {...m('nao-encontrada.ver-todos')}
+        >{t('nao-encontrada.ver-todos')}</ButtonLink
+      >
+    </div>
+  </div>
+</Base>

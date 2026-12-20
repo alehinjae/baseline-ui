@@ -3,10 +3,32 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Como o pacote é instalado via `github:alehinjae/baseline-ui` (sem registro
 npm), a "versão" aqui é a de `package.json`/`baseline.manifest.json` — para
-fixar uma exata, use a tag (`npm install github:alehinjae/baseline-ui#v0.13.1`)
+fixar uma exata, use a tag (`npm install github:alehinjae/baseline-ui#v0.14.0`)
 ou, nas versões sem tag, o commit (`#<sha>`).
 
 ## [Não lançado]
+
+## [0.14.0] — 2026-12-20
+
+### Adicionado
+
+- **Spec 0016 (two-languages)**: `LocaleProvider`, que muda o idioma dos textos que
+  os componentes escrevem sozinhos, como "Fechar", "Carregando" e "Página 2 de 5".
+  Vem com português e inglês; a prop de cada componente continua valendo por cima
+  (ADR 0028).
+- **Spec 0017 (scroll-area)**: `ScrollArea`, uma área que rola com a barra
+  flutuando por cima, sem tomar largura do conteúdo. Quando o conteúdo passa a não
+  caber, a barra aparece por um instante (ADR 0029).
+- Tokens `size.scrollbar`, `size.scrollbar-thumb`, `size.scrollbar-thumb-hover` e
+  `duration.slower`.
+
+### Mudou
+
+- `Pagination` aceita `aria-label`; antes, o nome "Paginação" era fixo.
+- `Pagination`: um rótulo com palavra longa, como pode vir de uma tradução, quebra
+  dentro do botão em vez de passar da tela.
+- Regras de uso: `Field` indica `Select` para lista fechada, e `Progress` pede o
+  texto no idioma da página.
 
 ## [0.13.1] — 2026-12-18
 

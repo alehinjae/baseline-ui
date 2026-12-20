@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 const conversa = (page: Page) => page.getByRole('log', { name: 'Mensagens' })
 
 async function abrir(page: Page) {
-  await page.goto('/laboratorio/chat-liquido/')
+  await page.goto('/laboratorio/conversa/chat-liquido/')
   await expect(page.locator('astro-island').first()).not.toHaveAttribute('ssr')
 }
 
@@ -65,4 +65,35 @@ test('com menos movimento, a mensagem já chega no lugar', async ({ page }) => {
   await enviar(page, 'Sem animação')
   await expect(conversa(page).getByText('Sem animação')).toBeVisible()
   expect(await massa(page)).toEqual(assentada)
+})
+
+test('quando a conversa começa a rolar, as mensagens não pulam e a barra avisa', async ({
+  page,
+}) => {
+  await abrir(page)
+  const janela = conversa(page)
+  const largura = () => janela.evaluate((el) => el.clientWidth)
+  // a altura do miolo, sem o deslocamento da mensagem que ainda está subindo
+  const rola = () =>
+    janela.evaluate((el) => {
+      const estilo = getComputedStyle(el)
+      const livre =
+        el.clientHeight - parseFloat(estilo.paddingTop) - parseFloat(estilo.paddingBottom)
+      return (el.firstElementChild as HTMLElement).offsetHeight > livre + 1
+    })
+  // guarda o aviso quando ele acontece: ele dura só 1,5 s
+  await page.locator('.rolo-area').evaluate((area) => {
+    const w = window as typeof window & { avisou?: boolean }
+    w.avisou = false
+    new MutationObserver(() => {
+      if (area.hasAttribute('data-bl-notice')) w.avisou = true
+    }).observe(area, { attributes: true })
+  })
+  const antes = await largura()
+  for (let i = 1; i <= 20 && !(await rola()); i++) await enviar(page, `Mensagem ${i}`)
+  expect(await rola()).toBe(true)
+  expect(await largura()).toBe(antes)
+  await expect
+    .poll(() => page.evaluate(() => (window as typeof window & { avisou?: boolean }).avisou))
+    .toBe(true)
 })

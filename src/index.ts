@@ -80,3 +80,14 @@ export type { SectionProps } from './components/Section/Section'
 
 export { PanelLayout } from './components/PanelLayout/PanelLayout'
 export type { PanelLayoutProps } from './components/PanelLayout/PanelLayout'
+
+export { LocaleProvider } from './components/LocaleProvider/LocaleProvider'
+export type {
+  LocaleProviderProps,
+  Locale,
+  BuiltInTexts,
+  BuiltInTextsOverride,
+} from './components/LocaleProvider/LocaleProvider'
+
+export { ScrollArea } from './components/ScrollArea/ScrollArea'
+export type { ScrollAreaProps } from './components/ScrollArea/ScrollArea'

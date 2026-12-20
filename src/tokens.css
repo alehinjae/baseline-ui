@@ -128,9 +128,13 @@
     --bl-size-panel: 280px;
     --bl-size-reading: 680px;
     --bl-size-page: 1280px;
+    --bl-size-scrollbar: 12px;
+    --bl-size-scrollbar-thumb: 6px;
+    --bl-size-scrollbar-thumb-hover: 10px;
     --bl-duration-fast: 120ms;
     --bl-duration-base: 150ms;
     --bl-duration-slow: 300ms;
+    --bl-duration-slower: 600ms;
     --bl-duration-spin: 800ms;
     --bl-duration-loop: 1400ms;
     --bl-easing-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
@@ -349,6 +353,7 @@
       --bl-duration-fast: 0.001ms !important;
       --bl-duration-base: 0.001ms !important;
       --bl-duration-slow: 0.001ms !important;
+      --bl-duration-slower: 0.001ms !important;
     }
   }
 }

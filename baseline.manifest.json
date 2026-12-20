@@ -1,7 +1,7 @@
 {
   "$description": "Contrato legível por máquina do baseline-ui. Descreve cada componente — partes, variantes, estados e tokens consumidos — para que uma ferramenta (script, MCP do Figma, plugin) consiga reconstruir a biblioteca como componentes/Variables no Figma sem ler o código-fonte. Mantido à mão junto com cada componente; o build falha se ele divergir do que src/ exporta (scripts/check-manifest.mjs). Ver ADR 0005 e docs/figma/mapeamento-figma.md.",
   "name": "baseline-ui",
-  "version": "0.13.1",
+  "version": "0.14.0",
   "conventions": {
     "cssVarPrefix": "--bl-",
     "cssClassPrefix": "bl-",
@@ -729,7 +729,8 @@
           },
           {
             "when": "A escolha vem de uma lista fechada.",
-            "instead": "O baseline-ui ainda não tem Select. Veja `notAvailable` no manifest."
+            "instead": "Use Select.",
+            "component": "Select"
           }
         ],
         "rules": [
@@ -1728,7 +1729,7 @@
         "rules": [
           {
             "level": "must",
-            "rule": "Com `value={null}`, passe `getAriaValueText` com um texto em português: o padrão é anunciado em inglês."
+            "rule": "Com `value={null}`, passe `getAriaValueText` com um texto no idioma da página: o padrão é anunciado em inglês."
           },
           {
             "level": "must",
@@ -3064,6 +3065,137 @@
       },
       "states": [],
       "tokens": ["space.5", "size.panel"]
+    },
+    "LocaleProvider": {
+      "kind": "single",
+      "base": null,
+      "usage": {
+        "summary": "Muda o idioma dos textos que os componentes escrevem sozinhos: Fechar, Carregando, Página 2 de 5.",
+        "useWhen": [
+          "O produto não é em português.",
+          "O produto troca de idioma: o provedor acompanha a troca."
+        ],
+        "avoidWhen": [
+          {
+            "when": "Só um componente precisa de outro texto.",
+            "instead": "Passe a prop de texto dele, como `closeLabel` ou `label`."
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Use um só, em volta do produto inteiro, perto da raiz. Sem ele, os textos prontos ficam em português."
+          },
+          {
+            "level": "must",
+            "rule": "Num idioma que não é `pt-BR` nem `en`, passe todos os textos em `texts`: o que faltar sai no idioma de `locale`."
+          },
+          {
+            "level": "should",
+            "rule": "Use o mesmo idioma do atributo `lang` da página: o leitor de tela pronuncia os textos pelo `lang`."
+          },
+          {
+            "level": "should",
+            "rule": "A prop de texto de um componente vence o provedor. Use-a só quando aquele lugar pede outra palavra."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Produto em inglês",
+            "file": "examples/LocaleProvider/em-ingles.tsx"
+          }
+        ]
+      },
+      "props": {
+        "locale": {
+          "values": ["pt-BR", "en"],
+          "guide": {
+            "pt-BR": "Português do Brasil. É o mesmo que não ter o provedor.",
+            "en": "Inglês."
+          }
+        }
+      },
+      "states": [],
+      "tokens": []
+    },
+    "ScrollArea": {
+      "kind": "single",
+      "base": "ScrollArea",
+      "usage": {
+        "summary": "Área que rola com a barra flutuando por cima, sem tomar largura do conteúdo.",
+        "useWhen": [
+          "Uma lista ou um painel com altura limitada pode passar dela.",
+          "O conteúdo cresce enquanto a pessoa olha, como uma conversa ou um histórico, e não pode pular para o lado."
+        ],
+        "avoidWhen": [
+          {
+            "when": "Uma faixa de itens que rola para o lado.",
+            "instead": "Use Carousel.",
+            "component": "Carousel"
+          },
+          {
+            "when": "A página inteira rola.",
+            "instead": "Deixe a rolagem do navegador: a barra do sistema é a que a pessoa espera ali."
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Dê a altura na caixa de fora, por `className` ou `style`: `max-height` para crescer até um limite, `height` para ocupar um espaço fixo. Sem altura, nada rola."
+          },
+          {
+            "level": "must",
+            "rule": "Dê um nome com `aria-label` e um papel com `role`, como `region` ou `log`. A área recebe foco pelo teclado, e o leitor de tela anuncia esse nome."
+          },
+          {
+            "level": "must",
+            "rule": "Não ponha uma ScrollArea dentro de outra na mesma direção: a roda do mouse fica presa na de dentro."
+          },
+          {
+            "level": "should",
+            "rule": "Para rolar até o fim, como numa conversa, use `viewportRef` e mude o `scrollTop` desse elemento."
+          },
+          {
+            "level": "should",
+            "rule": "A barra avisa sozinha quando o conteúdo passa a não caber. Não acrescente outro aviso de que há mais."
+          }
+        ],
+        "keyboard": [
+          {
+            "keys": "Tab",
+            "action": "Leva o foco à área e mostra a barra."
+          },
+          {
+            "keys": "↑ e ↓, Page Up e Page Down, Home e End",
+            "action": "Rolam a área."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Histórico que cresce",
+            "file": "examples/ScrollArea/historico.tsx"
+          }
+        ]
+      },
+      "cssClass": "bl-scroll-area",
+      "props": {},
+      "states": ["focus-visible", "hover"],
+      "tokens": [
+        "size.scrollbar",
+        "size.scrollbar-thumb",
+        "size.scrollbar-thumb-hover",
+        "duration.fast",
+        "duration.slower",
+        "radius.full",
+        "space.2",
+        "space.6",
+        "easing.standard",
+        "color.border-strong",
+        "color.text-muted",
+        "color.accent",
+        "focus-ring.width",
+        "focus-ring.offset"
+      ]
     }
   }
 }

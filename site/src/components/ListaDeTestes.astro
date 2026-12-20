@@ -1,0 +1,38 @@
+---
+import { Badge } from 'baseline-ui'
+import { porExtenso } from '../lib/datas'
+import { daCategoria, enderecoDoTeste, estados, type Categoria } from '../lib/laboratorio'
+import { caminho, textos, type Idioma } from '../textos'
+
+interface Props {
+  categoria: Categoria['id']
+  /** nível do título de cada teste: um abaixo do título que vem antes da lista */
+  titulo: 'h2' | 'h3'
+  idioma: Idioma
+}
+const { categoria, titulo: Titulo, idioma } = Astro.props
+const { t, m } = textos(idioma)
+// "Desde {data}": a data fica num <time>, no meio do texto
+const [antes, depois] = t('laboratorio.desde').split('{data}')
+---
+
+<ul class="garantias">
+  {
+    daCategoria(categoria).map((teste) => (
+      <li>
+        <Titulo class="teste-nome">
+          <a href={caminho(idioma, enderecoDoTeste(teste))} {...m(`${teste.slug}.nome`)}>
+            {t(`${teste.slug}.nome`)}
+          </a>
+        </Titulo>
+        <Badge variant={estados[teste.estado].cor} {...m(estados[teste.estado].chave)}>
+          {t(estados[teste.estado].chave)}
+        </Badge>
+        <p {...m(`${teste.slug}.resumo`)}>{t(`${teste.slug}.resumo`)}</p>
+        <small {...m('laboratorio.desde')}>
+          {antes}<time datetime={teste.desde}>{porExtenso(teste.desde, idioma)}</time>{depois}
+        </small>
+      </li>
+    ))
+  }
+</ul>

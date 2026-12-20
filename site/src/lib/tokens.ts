@@ -1,5 +1,6 @@
 import { measureContrast } from '../../../scripts/contrast.mjs'
 import { cssVar, flatten } from '../../../scripts/tokens.mjs'
+import { idiomas, type Idioma } from '../textos/tipos'
 import type { Marca } from './marcas'
 
 interface Token {
@@ -16,11 +17,15 @@ interface Par {
 }
 
 // arredonda para baixo: 4,49 não pode aparecer como 4,5
-const numero = (valor: number) =>
-  (Math.floor(valor * 10) / 10).toLocaleString('pt-BR', { minimumFractionDigits: 1 })
+const numero = (valor: number, idioma: Idioma) =>
+  (Math.floor(valor * 10) / 10).toLocaleString(idiomas[idioma].html, { minimumFractionDigits: 1 })
+
+/** A chave do uso de um par de cores na área `fundamentos` do catálogo de textos. */
+export const chaveDoUso = (fg: string, bg: string) =>
+  `uso.${fg.replace('color.', '')}.${bg.replace('color.', '')}`
 
 /** O que a página Fundamentos mostra, com os valores de uma marca. */
-export function fundamentosDe({ primitives, light, dark }: Marca) {
+export function fundamentosDe({ primitives, light, dark }: Marca, idioma: Idioma) {
   const todos = flatten(primitives) as Token[]
 
   /** Tokens de um grupo (`space`, `radius`…), com o nome curto e a variável CSS. */
@@ -44,13 +49,13 @@ export function fundamentosDe({ primitives, light, dark }: Marca) {
   const noEscuro = measureContrast(primitives, dark) as Par[]
   const pares = (measureContrast(primitives, light) as Par[]).map((par, i) => ({
     ...par,
-    uso: par.context[0].toUpperCase() + par.context.slice(1),
+    uso: `fundamentos.${chaveDoUso(par.fg, par.bg)}`,
     ehTexto: par.min >= 4.5,
     corFrente: `var(${cssVar(par.fg)})`,
     corFundo: `var(${cssVar(par.bg)})`,
-    claro: numero(par.ratio),
-    escuro: numero(noEscuro[i].ratio),
-    minimo: numero(par.min),
+    claro: numero(par.ratio, idioma),
+    escuro: numero(noEscuro[i].ratio, idioma),
+    minimo: numero(par.min, idioma),
   }))
 
   return { grupo, escalas, pares }

@@ -1,0 +1,10 @@
+---
+import CategoriaDoLaboratorio from '../../../components/paginas/CategoriaDoLaboratorio.astro'
+import { categorias } from '../../../lib/laboratorio'
+
+export function getStaticPaths() {
+  return categorias.map(({ id }) => ({ params: { categoria: id }, props: { categoria: id } }))
+}
+---
+
+<CategoriaDoLaboratorio categoria={Astro.props.categoria} idioma="en" />

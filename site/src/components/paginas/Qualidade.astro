@@ -1,0 +1,69 @@
+---
+import { Badge } from 'baseline-ui'
+import Base from '../../layouts/Base.astro'
+import { endereco } from '../../lib/dados'
+import { garantias } from '../../lib/garantias'
+import { textos, type Idioma } from '../../textos'
+import T from '../T.astro'
+
+interface Props {
+  idioma: Idioma
+}
+const { idioma } = Astro.props
+const { t, m } = textos(idioma)
+const pessoa = ['leitor', 'navegadores', 'toque', 'uso'] as const
+---
+
+<Base
+  titulo={t('qualidade.titulo')}
+  tituloChave="qualidade.titulo"
+  descricao={t('qualidade.buscadores')}
+  descricaoChave="qualidade.buscadores"
+  secao="qualidade"
+  idioma={idioma}
+>
+  <article class="pagina">
+    <header class="pagina-topo">
+      <h1 {...m('qualidade.titulo')}>{t('qualidade.titulo')}</h1>
+      <T class="resumo" chave="qualidade.resumo" idioma={idioma} />
+    </header>
+
+    <section>
+      <h2 {...m('qualidade.verificado.titulo')}>{t('qualidade.verificado.titulo')}</h2>
+      <ul class="garantias">
+        {
+          garantias.map((item) => (
+            <li>
+              <h3>
+                <span {...m(`qualidade.${item.chave}.titulo`)}>
+                  {t(`qualidade.${item.chave}.titulo`)}
+                </span>{' '}
+                {item.componente && (
+                  <T
+                    as="small"
+                    chave="qualidade.em-componente"
+                    idioma={idioma}
+                    valores={{ nome: item.componente, endereco: endereco(item.componente) }}
+                  />
+                )}
+              </h3>
+              <Badge variant="green" {...m(`qualidade.onde.${item.check}`)}>
+                {t(`qualidade.onde.${item.check}`)}
+              </Badge>
+              <p {...m(`qualidade.${item.chave}.texto`)}>{t(`qualidade.${item.chave}.texto`)}</p>
+              <small {...m(`qualidade.${item.chave}.fonte`)}>{t(`qualidade.${item.chave}.fonte`)}</small>
+            </li>
+          ))
+        }
+      </ul>
+      <T class="texto nota" chave="qualidade.onde.nota" idioma={idioma} />
+    </section>
+
+    <section>
+      <h2 {...m('qualidade.pessoa.titulo')}>{t('qualidade.pessoa.titulo')}</h2>
+      <ul class="marcada texto">
+        {pessoa.map((chave) => <T as="li" chave={`qualidade.pessoa.${chave}`} idioma={idioma} />)}
+      </ul>
+    </section>
+  </article>
+</Base>

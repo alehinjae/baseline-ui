@@ -2,37 +2,78 @@
 import { Button } from 'baseline-ui'
 import { versao } from '../lib/dados'
 import { cssDaFeira } from '../lib/marcas'
+import { caminho, idiomas, noOutroIdioma, textos, type Idioma } from '../textos'
 import '../../../src/styles.css'
 import '../site.css'
 import '../paginas.css'
 
 interface Props {
   titulo?: string
+  /** a chave do catálogo do título, para a contagem de onde cada texto aparece */
+  tituloChave?: string
   descricao: string
-  secao?: 'componentes' | 'fundamentos' | 'ia' | 'qualidade' | 'novidades' | 'laboratorio' | 'visao'
+  /** a chave do catálogo do texto para buscadores, quando a página já passou para lá */
+  descricaoChave?: string
+  secao?:
+    | 'componentes'
+    | 'fundamentos'
+    | 'ia'
+    | 'qualidade'
+    | 'novidades'
+    | 'laboratorio'
+    | 'textos'
+    | 'visao'
+  idioma?: Idioma
+  /** o endereço desta página no outro idioma; `false` quando ela não existe lá */
+  outra?: string | false
 }
-const { titulo, descricao, secao } = Astro.props
+const { titulo, tituloChave, descricao, descricaoChave, secao, idioma = 'pt' } = Astro.props
+const aqui = Astro.url.pathname
+const outra = Astro.props.outra ?? noOutroIdioma(aqui)
+const { t, m, oculto } = textos(idioma)
+const outroIdioma: Idioma = idioma === 'pt' ? 'en' : 'pt'
 // A primeira linha fixa a ordem das camadas: as regras de tag do site (a, h1, p)
 // vêm antes das do baseline-ui. Fora de camada, venceriam os componentes (ADR 0019).
 const primeiroEstilo = `@layer site, baseline;\n${cssDaFeira}`
 const menu = [
-  { id: 'componentes', href: '/', texto: 'Componentes' },
-  { id: 'fundamentos', href: '/fundamentos/', texto: 'Fundamentos' },
-  { id: 'ia', href: '/ia/', texto: 'IA' },
-  { id: 'qualidade', href: '/qualidade/', texto: 'Qualidade' },
-  { id: 'novidades', href: '/novidades/', texto: 'Novidades' },
-  { id: 'laboratorio', href: '/laboratorio/', texto: 'Laboratório' },
-  { id: 'visao', href: '/visao/', texto: 'Visão' },
-]
+  { id: 'componentes', href: '/' },
+  { id: 'fundamentos', href: '/fundamentos/' },
+  { id: 'ia', href: '/ia/' },
+  { id: 'qualidade', href: '/qualidade/' },
+  { id: 'novidades', href: '/novidades/' },
+  { id: 'laboratorio', href: '/laboratorio/' },
+  { id: 'textos', href: '/textos/' },
+  { id: 'visao', href: '/visao/' },
+].map((item) => ({ ...item, href: caminho(idioma, item.href) }))
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={idiomas[idioma].html}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{titulo ? `${titulo} · baseline-ui` : 'baseline-ui'}</title>
-    <meta name="description" content={descricao} />
+    {
+      titulo ? (
+        <title {...(tituloChave ? oculto(tituloChave) : {})}>{`${titulo} · baseline-ui`}</title>
+      ) : (
+        <title {...oculto('topo.nome')}>{t('topo.nome')}</title>
+      )
+    }
+    {
+      descricaoChave ? (
+        <meta name="description" content={t(descricaoChave)} {...oculto(descricaoChave)} />
+      ) : (
+        <meta name="description" content={descricao} />
+      )
+    }
+    {
+      outra && (
+        <>
+          <link rel="alternate" hreflang={idiomas[idioma].html} href={aqui} />
+          <link rel="alternate" hreflang={idiomas[outroIdioma].html} href={outra} />
+        </>
+      )
+    }
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <style is:inline set:html={primeiroEstilo}></style>
@@ -43,34 +84,79 @@ const menu = [
         if (tema) document.documentElement.dataset.blTheme = tema
         const marca = localStorage.getItem('marca')
         if (marca) document.documentElement.dataset.blBrand = marca
+        if (localStorage.getItem('modo-textos')) document.documentElement.classList.add('modo-textos')
       } catch {}
     </script>
   </head>
   <body>
-    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <a class="pular" href="#conteudo" {...m('topo.pular')}>{t('topo.pular')}</a>
     <header class="topo">
-      <a class="marca" href="/">baseline-ui</a>
-      <nav aria-label="Principal">
+      <a class="marca" href={idiomas[idioma].raiz} {...m('topo.nome')}>{t('topo.nome')}</a>
+      <nav aria-label={t('topo.menu-rotulo')} {...oculto('topo.menu-rotulo')}>
         {
           menu.map((item) => (
-            <a href={item.href} aria-current={item.id === secao ? 'true' : undefined}>
-              {item.texto}
+            <a
+              href={item.href}
+              aria-current={item.id === secao ? 'true' : undefined}
+              {...m(`topo.menu.${item.id}`)}
+            >
+              {t(`topo.menu.${item.id}`)}
             </a>
           ))
         }
       </nav>
       <div class="topo-aparencia">
-      <Button variant="ghost" size="sm" data-marca hidden><span>Marca</span><span data-marca-outra>Feira</span></Button>
-      <Button variant="ghost" size="sm" data-tema hidden><span>Tema</span><span data-tema-modo>escuro</span></Button>
+        {
+          outra && (
+            <a
+              class="idioma"
+              href={outra}
+              hreflang={idiomas[outroIdioma].html}
+              lang={idiomas[outroIdioma].html}
+              {...m('topo.idioma')}
+            >
+              {t('topo.idioma')}
+            </a>
+          )
+        }
+        <Button
+          variant="ghost"
+          size="sm"
+          data-marca
+          data-feira={t('topo.marca.feira')}
+          data-padrao={t('topo.marca.padrao')}
+          hidden
+          {...m('topo.marca.feira', 'topo.marca.padrao')}><span data-rotulo>{t('topo.marca.feira')}</span></Button
+        >
+        <Button
+          variant="ghost"
+          size="sm"
+          data-tema
+          data-claro={t('topo.tema.claro')}
+          data-escuro={t('topo.tema.escuro')}
+          hidden
+          {...m('topo.tema.escuro', 'topo.tema.claro')}><span data-rotulo>{t('topo.tema.escuro')}</span></Button
+        >
       </div>
     </header>
 
     <main id="conteudo" tabindex="-1"><slot /></main>
 
     <footer class="rodape">
-      <p>Versão {versao}. Feito com os próprios componentes.</p>
-      <a href="https://github.com/alehinjae/baseline-ui">Código no GitHub</a>
+      <p {...m('rodape.versao')}>{t('rodape.versao', { versao })}</p>
+      <a href="https://github.com/alehinjae/baseline-ui" {...m('rodape.github')}>
+        {t('rodape.github')}
+      </a>
     </footer>
+
+    {/* ligado na página Textos: marca os textos e mostra de onde cada um vem */}
+    <div class="modo-aviso" data-modo-aviso hidden>
+      <span {...m('modo.ligado')}>{t('modo.ligado')}</span>
+      <Button variant="outline" size="sm" data-modo-desligar {...m('modo.desligar')}
+        >{t('modo.desligar')}</Button
+      >
+    </div>
+    <div class="texto-dica" data-texto-dica hidden></div>
 
     <p class="so-leitor" role="status" data-aviso></p>
 
@@ -78,12 +164,13 @@ const menu = [
       const raiz = document.documentElement
       const sistemaEscuro = matchMedia('(prefers-color-scheme: dark)')
       const botaoTema = document.querySelector<HTMLButtonElement>('[data-tema]')
-      const modo = document.querySelector('[data-tema-modo]')
       const escuro = () =>
         raiz.dataset.blTheme ? raiz.dataset.blTheme === 'dark' : sistemaEscuro.matches
 
       function nomearBotao() {
-        if (modo) modo.textContent = escuro() ? 'claro' : 'escuro'
+        const rotulo = botaoTema?.querySelector('[data-rotulo]')
+        if (rotulo && botaoTema)
+          rotulo.textContent = (escuro() ? botaoTema.dataset.claro : botaoTema.dataset.escuro) ?? ''
       }
       nomearBotao()
       sistemaEscuro.addEventListener('change', nomearBotao)
@@ -101,8 +188,11 @@ const menu = [
 
       const botoesMarca = document.querySelectorAll<HTMLButtonElement>('[data-marca]')
       function nomearMarcas() {
-        const outra = raiz.dataset.blBrand ? 'Padrão' : 'Feira'
-        for (const el of document.querySelectorAll('[data-marca-outra]')) el.textContent = outra
+        for (const botao of botoesMarca) {
+          const rotulo = botao.querySelector('[data-rotulo]')
+          if (rotulo)
+            rotulo.textContent = (raiz.dataset.blBrand ? botao.dataset.padrao : botao.dataset.feira) ?? ''
+        }
       }
       nomearMarcas()
       for (const botao of botoesMarca) {
@@ -123,22 +213,97 @@ const menu = [
       const aviso = document.querySelector('[data-aviso]')
       for (const botao of document.querySelectorAll<HTMLButtonElement>('[data-copiar]')) {
         let volta: ReturnType<typeof setTimeout>
+        // os textos vêm do catálogo, no idioma da página, pelos atributos do botão
+        const original = botao.textContent ?? ''
         botao.addEventListener('click', async () => {
-          let resultado = 'Copiado'
+          let resultado = botao.dataset.copiado ?? ''
           try {
             await navigator.clipboard.writeText(botao.dataset.copiar ?? '')
           } catch {
-            resultado = 'Não copiou'
+            resultado = botao.dataset.naoCopiou ?? ''
           }
           botao.textContent = resultado
           if (aviso) aviso.textContent = resultado
           clearTimeout(volta)
           volta = setTimeout(() => {
-            botao.textContent = 'Copiar'
+            botao.textContent = original
             if (aviso) aviso.textContent = ''
           }, 2000)
         })
       }
+
+      // Modo textos: marca cada texto do catálogo e mostra a chave, o tipo e o outro idioma.
+      // O catálogo só é baixado com o modo ligado.
+      const avisoDoModo = document.querySelector<HTMLElement>('[data-modo-aviso]')
+      const dica = document.querySelector<HTMLElement>('[data-texto-dica]')
+      type Lida = { chave: string; tipo: string; pt: string; en: string; cenario?: string }
+      let catalogo: Promise<Map<string, Lida>> | undefined
+      const ler = () =>
+        (catalogo ??= fetch('/textos.json')
+          .then((r) => r.json())
+          .then(
+            (areas: { entradas: Lida[] }[]) =>
+              new Map(areas.flatMap((a) => a.entradas.map((e) => [e.chave, e]))),
+          ))
+      const idiomaDaPagina = raiz.lang.startsWith('en') ? 'en' : 'pt'
+
+      async function mostrarDica(alvo: HTMLElement) {
+        if (!dica) return
+        const lidas = await ler()
+        dica.replaceChildren()
+        for (const chave of (alvo.dataset.texto ?? '').split(' ')) {
+          const e = lidas.get(chave)
+          if (!e) continue
+          const bloco = document.createElement('div')
+          const nome = document.createElement('code')
+          nome.textContent = chave
+          const outro = document.createElement('p')
+          outro.textContent = idiomaDaPagina === 'pt' ? e.en : e.pt
+          outro.lang = idiomaDaPagina === 'pt' ? 'en' : 'pt-BR'
+          const sobre = document.createElement('p')
+          sobre.textContent = [e.tipo, e.cenario].filter(Boolean).join(' · ')
+          bloco.append(nome, outro, sobre)
+          dica.append(bloco)
+        }
+        const caixa = alvo.getBoundingClientRect()
+        dica.hidden = false
+        const abaixo = caixa.bottom + 8 + dica.offsetHeight < innerHeight
+        dica.style.top = `${abaixo ? caixa.bottom + 8 : caixa.top - 8 - dica.offsetHeight}px`
+        dica.style.left = `${Math.max(8, Math.min(caixa.left, innerWidth - dica.offsetWidth - 8))}px`
+      }
+      const esconderDica = () => dica && (dica.hidden = true)
+
+      function aplicarModo() {
+        const ligado = raiz.classList.contains('modo-textos')
+        if (avisoDoModo) avisoDoModo.hidden = !ligado
+        if (!ligado) esconderDica()
+      }
+      aplicarModo()
+      window.addEventListener('modo-textos', aplicarModo)
+      document.querySelector('[data-modo-desligar]')?.addEventListener('click', () => {
+        raiz.classList.remove('modo-textos')
+        try {
+          localStorage.removeItem('modo-textos')
+        } catch {
+          // sem armazenamento, o modo vale só para esta página
+        }
+        window.dispatchEvent(new Event('modo-textos'))
+      })
+      const comTexto = (alvo: EventTarget | null) =>
+        alvo instanceof Element && raiz.classList.contains('modo-textos')
+          ? alvo.closest<HTMLElement>('[data-texto]')
+          : null
+      document.addEventListener('pointerover', (evento) => {
+        const alvo = comTexto(evento.target)
+        if (alvo && !alvo.closest('[data-modo-aviso]')) void mostrarDica(alvo)
+        else esconderDica()
+      })
+      document.addEventListener('focusin', (evento) => {
+        const alvo = comTexto(evento.target)
+        if (alvo && !alvo.closest('[data-modo-aviso]')) void mostrarDica(alvo)
+        else esconderDica()
+      })
+      addEventListener('scroll', esconderDica, { passive: true })
 
       // os links dos exemplos apontam para páginas que não existem aqui
       document.addEventListener('click', (evento) => {

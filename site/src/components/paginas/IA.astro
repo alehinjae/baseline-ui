@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro'
+import { configuracao, ferramentas, instalar, instrucao, trocas } from '../../lib/ia'
+import { textos, type Idioma } from '../../textos'
+import Codigo from '../Codigo.astro'
+import T from '../T.astro'
+
+interface Props {
+  idioma: Idioma
+}
+const { idioma } = Astro.props
+const { t, m } = textos(idioma)
+---
+
+<Base
+  titulo={t('ia.aba')}
+  tituloChave="ia.aba"
+  descricao={t('ia.buscadores')}
+  descricaoChave="ia.buscadores"
+  secao="ia"
+  idioma={idioma}
+>
+  <article class="pagina">
+    <header class="pagina-topo">
+      <h1 {...m('ia.titulo')}>{t('ia.titulo')}</h1>
+      <p class="resumo" {...m('ia.resumo')}>{t('ia.resumo')}</p>
+    </header>
+
+    <section>
+      <h2 {...m('ia.conectar-titulo')}>{t('ia.conectar-titulo')}</h2>
+      <ol class="passos">
+        <li>
+          <h3 {...m('ia.instalar-titulo')}>{t('ia.instalar-titulo')}</h3>
+          <Codigo
+            codigo={instalar}
+            linguagem="bash"
+            oQue={t('ia.instalar-copiar')}
+            idioma={idioma}
+          />
+        </li>
+        <li>
+          <T as="h3" chave="ia.configurar-titulo" idioma={idioma} />
+          <Codigo
+            codigo={configuracao}
+            linguagem="json"
+            oQue={t('ia.configurar-copiar')}
+            idioma={idioma}
+          />
+        </li>
+        <li>
+          <h3 {...m('ia.instrucao-titulo')}>{t('ia.instrucao-titulo')}</h3>
+          <T chave="ia.instrucao-onde" idioma={idioma} />
+          <Codigo
+            codigo={instrucao}
+            linguagem="md"
+            oQue={t('ia.instrucao-copiar')}
+            idioma={idioma}
+          />
+        </li>
+        <li>
+          <h3 {...m('ia.reabrir-titulo')}>{t('ia.reabrir-titulo')}</h3>
+          <p {...m('ia.reabrir-texto')}>{t('ia.reabrir-texto')}</p>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 {...m('ia.consultar-titulo')}>{t('ia.consultar-titulo')}</h2>
+      <dl class="pares">
+        {
+          ferramentas.map(({ nome, chave }) => (
+            <div>
+              <dt>
+                <code>{nome}</code>
+              </dt>
+              <T as="dd" chave={`ia.ferramenta.${chave}`} idioma={idioma} />
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section>
+      <h2 {...m('ia.trocas-titulo')}>{t('ia.trocas-titulo')}</h2>
+      <p class="texto" {...m('ia.trocas-texto')}>{t('ia.trocas-texto')}</p>
+      <dl class="pares">
+        {
+          trocas.map(({ name }) => (
+            <div>
+              <dt {...m(`ia.troca.${name}`)}>{t(`ia.troca.${name}`)}</dt>
+              <T as="dd" chave={`ia.troca.${name}.em-vez`} idioma={idioma} />
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+  </article>
+</Base>

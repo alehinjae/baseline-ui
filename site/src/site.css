@@ -158,6 +158,82 @@
 .topo .bl-button {
   gap: 0.3em;
 }
+/* idioma: escondido até o mouse passar pelo cabeçalho; pelo Tab e no celular, sempre à vista */
+.idioma {
+  align-self: center;
+  margin-inline-end: var(--bl-space-3);
+  font-size: var(--bl-font-size-sm);
+  color: var(--bl-color-text-muted);
+  opacity: 0;
+  transition: opacity var(--bl-duration-slow) var(--bl-easing-standard);
+}
+.topo:hover .idioma,
+.idioma:focus {
+  opacity: 1;
+  transition-duration: var(--bl-duration-fast);
+}
+.idioma:hover {
+  color: var(--bl-color-text);
+}
+@media (hover: none), (pointer: coarse) {
+  .idioma {
+    opacity: 1;
+  }
+}
+
+/* modo textos: cada texto do catálogo ganha um contorno, e o mouse mostra de onde vem */
+.modo-textos [data-texto] {
+  outline: 1px dashed var(--bl-color-accent);
+  outline-offset: 2px;
+}
+.modo-textos [data-texto]:hover {
+  outline-style: solid;
+}
+.modo-textos .modo-aviso [data-texto] {
+  outline: none;
+}
+.modo-textos .idioma {
+  opacity: 1;
+}
+.modo-aviso {
+  position: fixed;
+  inset-block-end: var(--bl-space-4);
+  inset-inline-end: var(--bl-space-4);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--bl-space-3);
+  padding: var(--bl-space-2) var(--bl-space-2) var(--bl-space-2) var(--bl-space-4);
+  border: 1px solid var(--bl-color-border);
+  border-radius: var(--bl-radius-full);
+  background: var(--bl-color-bg);
+  box-shadow: var(--bl-shadow-popup);
+  font-size: var(--bl-font-size-sm);
+}
+.modo-aviso[hidden],
+.texto-dica[hidden] {
+  display: none;
+}
+.texto-dica {
+  position: fixed;
+  z-index: 21;
+  display: grid;
+  gap: var(--bl-space-3);
+  max-width: min(22rem, calc(100vw - 1rem));
+  padding: var(--bl-space-3) var(--bl-space-4);
+  border: 1px solid var(--bl-color-border-strong);
+  border-radius: var(--bl-radius-md);
+  background: var(--bl-color-bg);
+  box-shadow: var(--bl-shadow-popup);
+  font-size: var(--bl-font-size-sm);
+  pointer-events: none;
+}
+.texto-dica p {
+  margin: var(--bl-space-1) 0 0;
+}
+.texto-dica p:last-child {
+  color: var(--bl-color-text-muted);
+}
 .rodape {
   display: flex;
   flex-wrap: wrap;

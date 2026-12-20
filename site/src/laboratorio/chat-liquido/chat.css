@@ -8,7 +8,7 @@
 .mesa {
   --campo: var(--bl-size-control-lg);
   display: grid;
-  grid-template-columns: minmax(0, 26rem) 13rem;
+  grid-template-columns: minmax(0, 26rem) 15rem;
   gap: var(--bl-space-7);
   align-items: start;
   margin-block-start: var(--bl-space-6);
@@ -34,10 +34,17 @@
 .chat-topo h2 {
   margin: 0;
 }
-.rolo {
+.rolo-area {
   flex: 1;
   min-height: 0;
-  overflow: hidden auto;
+}
+/* a barra termina antes do campo, que flutua sobre a conversa */
+.rolo-area .bl-scroll-area-scrollbar {
+  padding-block-end: calc(var(--campo) + var(--bl-space-4) + var(--bl-space-2));
+}
+.rolo-area .bl-scroll-area-viewport {
+  /* só a borda de cima esmaece: a de baixo fica atrás do campo */
+  --scroll-area-overflow-y-end: 0px;
   overflow-anchor: none;
   overscroll-behavior: contain;
   display: flex;
@@ -47,9 +54,15 @@
   padding: var(--bl-space-4) var(--bl-space-5)
     calc(var(--campo) + var(--bl-space-4) + var(--bl-space-5));
 }
-.rolo:focus-visible {
-  outline: var(--bl-focus-ring-width) solid var(--bl-color-accent);
+/* o anel fica na caixa de fora: na janela, o esmaecido de cima o apagaria */
+.rolo-area:has(.bl-scroll-area-viewport:focus-visible) {
+  /* dentro da moldura do chat: o anel fica para dentro */
   outline-offset: calc(-1 * var(--bl-focus-ring-width));
+}
+.rolo-area .bl-scroll-area-content {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
 }
 .conteudo {
   flex: none;
@@ -217,6 +230,9 @@
   transform-origin: 0 0;
 }
 
+.cantos {
+  margin-block-start: var(--bl-space-7);
+}
 .quadros {
   display: grid;
   grid-template-columns: 1fr 1.5fr 2.5fr;
@@ -230,7 +246,8 @@
   max-width: 100%;
 }
 
-@media (max-width: 48rem) {
+/* até aqui, com a navegação ao lado, não cabem duas colunas */
+@media (max-width: 64rem) {
   .mesa,
   .curvas,
   .quadros {

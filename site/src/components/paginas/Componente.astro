@@ -1,0 +1,231 @@
+---
+import Base from '../../layouts/Base.astro'
+import { endereco, type Componente as Dados } from '../../lib/dados'
+import { caminho, dicionario, textos, type Idioma } from '../../textos'
+import Demonstracao from '../Demonstracao.astro'
+import ListaDeComponentes from '../ListaDeComponentes.astro'
+import T from '../T.astro'
+import Variante, { temAmostra } from '../Variante'
+
+interface Props {
+  componente: Dados & { nome: string }
+  idioma: Idioma
+}
+const { componente, idioma } = Astro.props
+const { t, m, oculto } = textos(idioma)
+const { nome, usage } = componente
+const c = `componentes.${nome}`
+const props = Object.entries(componente.props ?? {})
+const partes = Object.entries(componente.parts ?? {})
+// o índice é o da regra em `usage.rules`, como a chave no catálogo
+const regras = usage.rules.map((regra, i) => ({ ...regra, chave: `${c}.regra.${i}` }))
+const niveis = [
+  { titulo: 'ficha.obrigatorio', regras: regras.filter((r) => r.level === 'must') },
+  { titulo: 'ficha.recomendado', regras: regras.filter((r) => r.level === 'should') },
+].filter((nivel) => nivel.regras.length > 0)
+const composto = componente.kind === 'compound'
+const textosDaAmostra = dicionario(idioma, 'ficha.amostra-tamanho')
+---
+
+<Base
+  titulo={t(`${c}.nome`)}
+  tituloChave={`${c}.nome`}
+  descricao={t(`${c}.resumo`)}
+  descricaoChave={`${c}.resumo`}
+  secao="componentes"
+  idioma={idioma}
+>
+  <div class="com-lateral">
+    <nav class="lateral" aria-label={t('ficha.nav-rotulo')} {...oculto('ficha.nav-rotulo')}>
+      <ListaDeComponentes atual={nome} idioma={idioma} />
+    </nav>
+    <details class="lateral-celular">
+      <summary {...m('ficha.todos')}>{t('ficha.todos')}</summary>
+      <nav aria-label={t('ficha.nav-rotulo-celular')} {...oculto('ficha.nav-rotulo-celular')}>
+        <ListaDeComponentes atual={nome} idioma={idioma} />
+      </nav>
+    </details>
+
+    <article class="ficha">
+      <h1 {...m(`${c}.nome`)}>{t(`${c}.nome`)}</h1>
+      <T as="p" class="resumo" chave={`${c}.resumo`} idioma={idioma} />
+
+      <section>
+        <h2 {...m('ficha.exemplos')}>{t('ficha.exemplos')}</h2>
+        {
+          usage.examples.map((exemplo, indice) => (
+            <Demonstracao componente={componente} exemplo={exemplo} indice={indice} idioma={idioma} />
+          ))
+        }
+      </section>
+
+      {
+        props.length > 0 && (
+          <section>
+            <h2 {...m('ficha.opcoes')}>{t('ficha.opcoes')}</h2>
+            {props.map(([prop, dados]) => (
+              <section class="opcao">
+                <h3>
+                  <code>{prop}</code>
+                  {dados.on && (
+                    <small {...m('ficha.em')}>{t('ficha.em', { parte: `${nome}.${dados.on}` })}</small>
+                  )}
+                </h3>
+                {dados.guide ? (
+                  <ul class="valores">
+                    {dados.values.map((valor) => (
+                      <li>
+                        {temAmostra(prop, nome, composto) && (
+                          <div class="valor-amostra" data-previa>
+                            <Variante
+                              nome={nome}
+                              composto={composto}
+                              prop={prop}
+                              valor={valor}
+                              textos={textosDaAmostra}
+                            />
+                          </div>
+                        )}
+                        <div>
+                          <code>{String(valor)}</code>
+                          {valor === dados.default && <small {...m('ficha.padrao')}>{t('ficha.padrao')}</small>}
+                          {dados.guide?.[String(valor)] !== undefined && (
+                            <T chave={`${c}.opcao.${prop}.${String(valor)}`} idioma={idioma} />
+                          )}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <ul class="valores-simples">
+                    {dados.values.map((valor) => (
+                      <li>
+                        {temAmostra(prop, nome, composto) && (
+                          <span data-previa>
+                            <Variante
+                              nome={nome}
+                              composto={composto}
+                              prop={prop}
+                              valor={valor}
+                              textos={textosDaAmostra}
+                            />
+                          </span>
+                        )}
+                        <code>{String(valor)}</code>
+                        {valor === dados.default && <small {...m('ficha.padrao')}>{t('ficha.padrao')}</small>}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            ))}
+          </section>
+        )
+      }
+
+      <section>
+        <h2 {...m('ficha.quando-usar')}>{t('ficha.quando-usar')}</h2>
+        <ul class="marcada">
+          {usage.useWhen.map((_, i) => <T as="li" chave={`${c}.quando.${i}`} idioma={idioma} />)}
+        </ul>
+        <h3 {...m('ficha.prefira-outro')}>{t('ficha.prefira-outro')}</h3>
+        <ul class="alternativas">
+          {
+            usage.avoidWhen.map(({ component }, i) => (
+              <li>
+                <T as="span" chave={`${c}.evitar.${i}`} idioma={idioma} />
+                <span>
+                  {component ? (
+                    <a href={caminho(idioma, endereco(component))}>
+                      <T as="span" chave={`${c}.evitar.${i}.em-vez`} idioma={idioma} />
+                    </a>
+                  ) : (
+                    <T as="span" chave={`${c}.evitar.${i}.em-vez`} idioma={idioma} />
+                  )}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section>
+        <h2 {...m('ficha.regras')}>{t('ficha.regras')}</h2>
+        {
+          niveis.map(({ titulo, regras }) => (
+            <>
+              <h3 {...m(titulo)}>{t(titulo)}</h3>
+              <ul class="marcada">
+                {regras.map(({ chave }) => (
+                  <T as="li" chave={chave} idioma={idioma} />
+                ))}
+              </ul>
+            </>
+          ))
+        }
+      </section>
+
+      {
+        usage.keyboard && (
+          <section>
+            <h2 {...m('ficha.teclado')}>{t('ficha.teclado')}</h2>
+            <dl class="pares">
+              {usage.keyboard.map((_, i) => (
+                <div>
+                  <T as="dt" chave={`${c}.tecla.${i}`} idioma={idioma} />
+                  <T as="dd" chave={`${c}.tecla.${i}.acao`} idioma={idioma} />
+                </div>
+              ))}
+            </dl>
+          </section>
+        )
+      }
+
+      <section>
+        <h2 {...m('ficha.por-dentro')}>{t('ficha.por-dentro')}</h2>
+        <dl class="pares">
+          <div>
+            <dt {...m('ficha.comportamento')}>{t('ficha.comportamento')}</dt>
+            {
+              componente.base ? (
+                <dd>
+                  <code>{componente.base}</code>
+                </dd>
+              ) : (
+                <dd {...m('ficha.proprio')}>{t('ficha.proprio')}</dd>
+              )
+            }
+          </div>
+          {
+            partes.length > 0 && (
+              <div>
+                <dt {...m('ficha.partes')}>{t('ficha.partes')}</dt>
+                <dd class="etiquetas">
+                  {partes.map(([parte]) => (
+                    <code>{`${nome}.${parte}`}</code>
+                  ))}
+                </dd>
+              </div>
+            )
+          }
+          {
+            componente.states.length > 0 && (
+              <div>
+                <dt {...m('ficha.estados')}>{t('ficha.estados')}</dt>
+                <dd class="etiquetas">
+                  {componente.states.map((estado) => (
+                    <code>{estado}</code>
+                  ))}
+                </dd>
+              </div>
+            )
+          }
+          <div>
+            <dt {...m('ficha.tokens')}>{t('ficha.tokens')}</dt>
+            <dd class="etiquetas">{componente.tokens.map((token) => <code>{token}</code>)}</dd>
+          </div>
+        </dl>
+      </section>
+    </article>
+  </div>
+</Base>

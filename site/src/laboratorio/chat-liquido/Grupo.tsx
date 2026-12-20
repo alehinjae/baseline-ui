@@ -6,6 +6,8 @@ export interface Mensagem {
   id: number
   de: 'eu' | 'ela'
   texto: string
+  /** a chave do texto no catálogo, quando a mensagem é de exemplo; o que a pessoa digita não tem */
+  chave?: string
   /** campo: gota que sai do campo de texto; broto: nasce no lugar */
   origem?: 'campo' | 'broto'
   digitando?: boolean
@@ -315,7 +317,7 @@ export function Grupo({
             </div>
           ) : (
             <p className="fala" key={m.id}>
-              <span>{m.texto}</span>
+              <span data-texto={m.chave}>{m.texto}</span>
             </p>
           ),
         )}

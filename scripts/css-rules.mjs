@@ -14,6 +14,7 @@ export const ALLOWED = {
   'Progress: 6px': 'altura da barra, só existe aqui',
   'Spinner: 2px': 'traço do círculo, proporcional ao tamanho',
   'Spinner: 3px': 'traço do círculo, proporcional ao tamanho',
+  'ScrollArea: black': 'máscara de opacidade: só o canal alfa conta, a cor não aparece',
   'Switch: 2px': 'folga entre o botão e o trilho',
 }
 

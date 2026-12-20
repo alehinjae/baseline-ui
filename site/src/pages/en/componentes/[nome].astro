@@ -1,0 +1,15 @@
+---
+import Componente from '../../../components/paginas/Componente.astro'
+import { componentes } from '../../../lib/dados'
+
+export function getStaticPaths() {
+  return componentes.map((componente) => ({
+    params: { nome: componente.nome.toLowerCase() },
+    props: { componente },
+  }))
+}
+
+const { componente } = Astro.props
+---
+
+<Componente componente={componente} idioma="en" />

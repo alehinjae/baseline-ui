@@ -1,0 +1,33 @@
+{
+  "ferramentas": {
+    "O que existe e para que serve.": "What exists and what it’s for.",
+    "Quando usar, regras, teclado, exemplos com código e contrato técnico. Para nomes que não existem, como `Modal`, diz o que usar.": "When to use it, rules, keyboard, code examples and the technical contract. For names that don’t exist, like `Modal`, it says what to use.",
+    "Tokens primitivos e semânticos, nos modos claro e escuro.": "Primitive and semantic tokens, in light and dark modes.",
+    "Garantias de acessibilidade verificadas, com o ADR ou script que comprova cada uma.": "Verified accessibility guarantees, with the ADR or script that proves each one."
+  },
+  "notAvailable": {
+    "Use `Field.Control`.": "Use `Field.Control`.",
+    "Use `<Field.Control render={<textarea />} />`.": "Use `<Field.Control render={<textarea />} />`.",
+    "Use `Field.Label`.": "Use `Field.Label`.",
+    "Use um `<form>` comum, com o padrão do exemplo `Field/formulario`.": "Use a plain `<form>`, following the `Field/formulario` example.",
+    "Use Dialog.": "Use Dialog.",
+    "Use Combobox.": "Use Combobox.",
+    "Use ToggleGroup com `attached`.": "Use ToggleGroup with `attached`.",
+    "Para escolher um valor, use Select.": "To pick a value, use Select.",
+    "Use Dialog com `disablePointerDismissal`.": "Use Dialog with `disablePointerDismissal`.",
+    "Use Drawer.": "Use Drawer.",
+    "Use PanelLayout.": "Use PanelLayout.",
+    "Use `<a>`. Para dar cara de botão, use ButtonLink.": "Use `<a>`. To make it look like a button, use ButtonLink.",
+    "Use Button com `aria-label`.": "Use Button with `aria-label`.",
+    "Use Text com `variant=\"h1\"` a `h4`.": "Use Text with `variant=\"h1\"` to `h4`.",
+    "Use Stack, Grid ou Card.": "Use Stack, Grid or Card.",
+    "Use Badge para informar, ou Chip para algo que se remove.": "Use Badge to inform, or Chip for something that can be removed.",
+    "Ainda não existe. Para poucas opções, use ToggleGroup; para mais, Select.": "Doesn’t exist yet. For a few options, use ToggleGroup; for more, Select.",
+    "Ainda não existe. Use o componente do seu produto, vestido com os tokens `--bl-*`.": "Doesn’t exist yet. Use your product’s own component, styled with the `--bl-*` tokens.",
+    "Use Popover com `openOnHover`: também abre com o toque.": "Use Popover with `openOnHover`: it also opens on touch.",
+    "Ainda não existe. Para mensagens na própria tela, use Alert.": "Doesn’t exist yet. For messages on the screen itself, use Alert.",
+    "Ainda não existe. Use `<table>` com os tokens `--bl-*`.": "Doesn’t exist yet. Use `<table>` with the `--bl-*` tokens.",
+    "Para passar imagens, use Carousel. Para escolher um número, use NumberField.": "To flip through images, use Carousel. To pick a number, use NumberField.",
+    "Use ImageViewer.": "Use ImageViewer."
+  }
+}

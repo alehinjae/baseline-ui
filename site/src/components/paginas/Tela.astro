@@ -1,0 +1,53 @@
+---
+// Um exemplo sozinho, sem o site em volta: é o que o quadro da prévia mostra
+// nos componentes que criam a própria moldura.
+import '../../../../src/styles.css'
+import { cssDaFeira } from '../../lib/marcas'
+import { idiomas, textos, type Idioma } from '../../textos'
+import Exemplo from '../Exemplo'
+
+interface Props {
+  /** o arquivo do exemplo, como no manifest */
+  arquivo: string
+  /** `componentes.<Nome>.exemplo.<i>`: o título do exemplo no catálogo */
+  titulo: string
+  idioma: Idioma
+}
+const { arquivo, titulo, idioma } = Astro.props
+const { t, oculto } = textos(idioma)
+---
+
+<!doctype html>
+<html lang={idiomas[idioma].html}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title {...oculto(titulo)}>{t(titulo)}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:inline set:html={cssDaFeira}></style>
+    <style>
+      body {
+        margin: 0;
+      }
+    </style>
+    <script is:inline>
+      // segue o tema e a marca escolhidos na página em volta, e muda junto
+      function vestir() {
+        try {
+          const raiz = document.documentElement.dataset
+          for (const [chave, atributo] of [['tema', 'blTheme'], ['marca', 'blBrand']]) {
+            const valor = localStorage.getItem(chave)
+            if (valor) raiz[atributo] = valor
+            else delete raiz[atributo]
+          }
+        } catch {}
+      }
+      vestir()
+      addEventListener('storage', vestir)
+    </script>
+  </head>
+  <body>
+    <Exemplo client:load arquivo={arquivo} idioma={idioma} />
+  </body>
+</html>

@@ -1,4 +1,5 @@
 import type { HTMLAttributes } from 'react'
+import { useBuiltInTexts } from '../LocaleProvider/LocaleProvider'
 
 export type SpinnerSize = 'sm' | 'md' | 'lg'
 
@@ -8,16 +9,12 @@ export interface SpinnerProps extends HTMLAttributes<HTMLSpanElement> {
   label?: string
 }
 
-export function Spinner({
-  size = 'md',
-  label = 'Carregando',
-  className = '',
-  ...props
-}: SpinnerProps) {
+export function Spinner({ size = 'md', label, className = '', ...props }: SpinnerProps) {
+  const texts = useBuiltInTexts().spinner
   return (
     <span
       role="status"
-      aria-label={label}
+      aria-label={label ?? texts.label}
       data-bl-size={size}
       className={`bl-spinner ${className}`.trim()}
       {...props}

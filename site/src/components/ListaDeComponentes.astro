@@ -1,18 +1,25 @@
 ---
 import { componentes, endereco } from '../lib/dados'
+import { caminho, textos, type Idioma } from '../textos'
 
 interface Props {
   atual: string
+  idioma: Idioma
 }
-const { atual } = Astro.props
+const { atual, idioma } = Astro.props
+const { t, m } = textos(idioma)
 ---
 
 <ul class="lista-nav">
   {
     componentes.map(({ nome }) => (
       <li>
-        <a href={endereco(nome)} aria-current={nome === atual ? 'page' : undefined}>
-          {nome}
+        <a
+          href={caminho(idioma, endereco(nome))}
+          aria-current={nome === atual ? 'page' : undefined}
+          {...m(`componentes.${nome}.nome`)}
+        >
+          {t(`componentes.${nome}.nome`)}
         </a>
       </li>
     ))
