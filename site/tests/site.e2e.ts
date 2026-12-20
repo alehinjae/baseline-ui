@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+import { estados, experimentos } from '../src/lib/laboratorio'
 import { ativarExemplos, manifest, nomes, telas } from './apoio'
 
 const paginas = [
@@ -8,6 +9,8 @@ const paginas = [
   '/ia/',
   '/qualidade/',
   '/novidades/',
+  '/laboratorio/',
+  ...experimentos.map(({ slug }) => `/laboratorio/${slug}/`),
   '/visao/',
   '/404.html',
   ...nomes.map((nome) => `/componentes/${nome.toLowerCase()}/`),
@@ -164,4 +167,14 @@ test('o site ensina a instalar e conectar a versão atual', async ({ page }) => 
 test('novidades abre na versão atual', async ({ page }) => {
   await page.goto('/novidades/')
   await expect(page.locator('details[open] h2')).toHaveText(manifest.version)
+})
+
+test('o laboratório lista todos os experimentos, com o estado de cada um', async ({ page }) => {
+  await page.goto('/laboratorio/')
+  const itens = page.locator('.garantias > li')
+  await expect(itens).toHaveCount(experimentos.length)
+  for (const { nome, estado } of experimentos) {
+    const item = itens.filter({ has: page.getByRole('link', { name: nome, exact: true }) })
+    await expect(item).toContainText(estados[estado].texto)
+  }
 })

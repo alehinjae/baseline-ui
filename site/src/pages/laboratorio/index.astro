@@ -1,0 +1,53 @@
+---
+import { Badge } from 'baseline-ui'
+import Base from '../../layouts/Base.astro'
+import { porExtenso } from '../../lib/datas'
+import { estados, experimentos } from '../../lib/laboratorio'
+---
+
+<Base
+  titulo="Laboratório"
+  descricao="Ideias em teste, antes de virarem componentes do baseline-ui."
+  secao="laboratorio"
+>
+  <article class="pagina">
+    <header class="pagina-topo">
+      <h1>Laboratório</h1>
+      <p class="resumo">
+        Ideias em teste, para ver e usar antes de decidir. Nada daqui vai para os produtos: só o que
+        for aprovado vira componente.
+      </p>
+    </header>
+
+    <section>
+      <h2>Experimentos</h2>
+      <ul class="garantias">
+        {
+          experimentos.map(({ slug, nome, resumo, estado, desde }) => (
+            <li>
+              <h3>
+                <a href={`/laboratorio/${slug}/`}>{nome}</a>
+              </h3>
+              <Badge variant={estados[estado].cor}>{estados[estado].texto}</Badge>
+              <p>{resumo}</p>
+              <small>
+                Desde <time datetime={desde}>{porExtenso(desde)}</time>
+              </small>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
+      <h2>Como uma ideia sai daqui</h2>
+      <ul class="marcada texto">
+        <li><strong>Testando:</strong> dá para usar, e pode mudar a qualquer momento.</li>
+        <li>
+          <strong>Aprovado:</strong> vai virar componente, com regras de uso, exemplos e testes.
+        </li>
+        <li><strong>Descartado:</strong> não seguiu. A página fica, com o motivo.</li>
+      </ul>
+    </section>
+  </article>
+</Base>

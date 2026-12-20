@@ -1,0 +1,29 @@
+---
+import { Badge } from 'baseline-ui'
+import { porExtenso } from '../lib/datas'
+import { estados, experimentos } from '../lib/laboratorio'
+import Base from './Base.astro'
+
+interface Props {
+  slug: string
+}
+const { slug } = Astro.props
+const experimento = experimentos.find((e) => e.slug === slug)
+if (!experimento) throw new Error(`"${slug}" não está em src/lib/laboratorio.ts`)
+const { nome, resumo, estado, desde } = experimento
+---
+
+<Base titulo={nome} descricao={resumo} secao="laboratorio">
+  <article class="pagina">
+    <header class="pagina-topo">
+      <p class="nota"><a href="/laboratorio/">Laboratório</a></p>
+      <h1>{nome}</h1>
+      <p class="resumo">{resumo}</p>
+      <p class="experimento-estado nota">
+        <Badge variant={estados[estado].cor}>{estados[estado].texto}</Badge>
+        <span>Desde <time datetime={desde}>{porExtenso(desde)}</time></span>
+      </p>
+    </header>
+    <slot />
+  </article>
+</Base>

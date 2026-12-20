@@ -1,4 +1,4 @@
-/* Páginas de texto e dados: Fundamentos, IA, Qualidade e Novidades. */
+/* Páginas de texto e dados: Fundamentos, IA, Qualidade, Novidades e Laboratório. */
 .pagina {
   max-width: 60rem;
 }
@@ -227,6 +227,14 @@
 }
 .garantias li > small {
   overflow-wrap: anywhere;
+}
+
+/* laboratório */
+.experimento-estado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bl-space-2);
 }
 
 /* novidades */
