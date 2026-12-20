@@ -51,12 +51,14 @@ for (const [name, comp] of Object.entries(manifest.components)) {
 
 // 3 — classes CSS declaradas existem no CSS do componente
 for (const [name, comp] of Object.entries(manifest.components)) {
-  const css = read(`src/components/${name}/${name}.css`)
   const classes = comp.cssClass
     ? [comp.cssClass]
     : Object.values(comp.parts ?? {})
         .map((p) => p.cssClass)
         .filter(Boolean)
+  // um componente que não desenha nada, como LocaleProvider, não tem CSS
+  if (classes.length === 0) continue
+  const css = read(`src/components/${name}/${name}.css`)
   for (const cls of classes) {
     if (!css.includes(`.${cls}`))
       errors.push(`'${name}' declara cssClass '${cls}' que não aparece em ${name}.css`)

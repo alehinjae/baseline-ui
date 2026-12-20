@@ -1,0 +1,76 @@
+/* A altura vai na caixa de fora. Com `max-height`, a janela cresce até ela e
+   então rola; com `height`, ela ocupa tudo. */
+.bl-scroll-area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.bl-scroll-area-viewport {
+  /* esmaece a borda onde há mais conteúdo: mostra que a área rola */
+  --scroll-area-fade: var(--bl-space-6);
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: inherit;
+  border-radius: inherit;
+  outline: none;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    black min(var(--scroll-area-fade), var(--scroll-area-overflow-y-start, 0px)),
+    black calc(100% - min(var(--scroll-area-fade), var(--scroll-area-overflow-y-end, 0px))),
+    transparent 100%
+  );
+  mask-repeat: no-repeat;
+}
+/* o anel de foco fica na caixa de fora: a máscara cortaria o da janela */
+.bl-scroll-area:has(.bl-scroll-area-viewport:focus-visible) {
+  outline: var(--bl-focus-ring-width) solid var(--bl-color-accent);
+  outline-offset: var(--bl-focus-ring-offset);
+}
+.bl-scroll-area-scrollbar {
+  display: flex;
+  justify-content: center;
+  width: var(--bl-size-scrollbar);
+  padding-block: var(--bl-space-2);
+  opacity: 0;
+  pointer-events: none;
+  /* a saída é a transição do estado escondido: devagar, para a barra se dissolver */
+  transition: opacity var(--bl-duration-slower) var(--bl-easing-standard);
+}
+.bl-scroll-area-scrollbar:not([data-has-overflow-y]) {
+  visibility: hidden;
+}
+/* a entrada é rápida, quase imperceptível */
+.bl-scroll-area-scrollbar[data-hovering],
+.bl-scroll-area-scrollbar[data-scrolling],
+.bl-scroll-area[data-bl-notice] .bl-scroll-area-scrollbar,
+.bl-scroll-area:has(.bl-scroll-area-viewport:focus-visible) .bl-scroll-area-scrollbar {
+  opacity: 1;
+  transition-duration: var(--bl-duration-fast);
+}
+.bl-scroll-area-scrollbar[data-scrolling] {
+  transition-duration: 0ms;
+}
+.bl-scroll-area-thumb {
+  width: var(--bl-size-scrollbar-thumb);
+  border-radius: var(--bl-radius-full);
+  /* 3:1 contra o fundo nas duas marcas e nos dois temas (WCAG 1.4.11) */
+  background: var(--bl-color-border-strong);
+  transition: width var(--bl-duration-fast) var(--bl-easing-standard);
+}
+/* com mouse, a barra visível pode ser arrastada; no toque, a pessoa rola o
+   próprio conteúdo, e a barra só mostra onde está */
+@media (hover: hover) and (pointer: fine) {
+  .bl-scroll-area-scrollbar[data-hovering],
+  .bl-scroll-area-scrollbar[data-scrolling],
+  .bl-scroll-area[data-bl-notice] .bl-scroll-area-scrollbar {
+    pointer-events: auto;
+  }
+  .bl-scroll-area-scrollbar:hover .bl-scroll-area-thumb {
+    width: var(--bl-size-scrollbar-thumb-hover);
+  }
+}
+.bl-scroll-area-thumb:active {
+  background: var(--bl-color-text-muted);
+}

@@ -78,6 +78,7 @@ ${modeBlocks(':root', modes)}
       --bl-duration-fast: 0.001ms !important;
       --bl-duration-base: 0.001ms !important;
       --bl-duration-slow: 0.001ms !important;
+      --bl-duration-slower: 0.001ms !important;
     }
   }
 }

@@ -2,25 +2,32 @@
 import { Button } from 'baseline-ui'
 import { Code } from 'astro:components'
 import { codigoDe, type Componente, type Exemplo as Dados } from '../lib/dados'
+import { semMarcacao, textos, type Idioma } from '../textos'
 import Previa from './Previa.astro'
+import T from './T.astro'
 
 interface Props {
   exemplo: Dados
-  componente: Componente
+  /** a posição do exemplo em `usage.examples`, para achar o título no catálogo */
+  indice: number
+  componente: Componente & { nome: string }
+  idioma: Idioma
 }
-const { componente, exemplo } = Astro.props
-const codigo = codigoDe(exemplo.file)
+const { componente, exemplo, indice, idioma } = Astro.props
+const { t, m, oculto } = textos(idioma)
+const codigo = codigoDe(exemplo.file, idioma)
+const titulo = `componentes.${componente.nome}.exemplo.${indice}`
 ---
 
 <section class="demo">
-  <h3>{exemplo.title}</h3>
+  <T as="h3" chave={titulo} idioma={idioma} />
   <div class="demo-quadro">
     <div class="demo-previa" data-previa>
-      <Previa componente={componente} exemplo={exemplo} />
+      <Previa componente={componente} exemplo={exemplo} indice={indice} idioma={idioma} />
     </div>
     <div class="demo-codigo">
       <details>
-        <summary>Código</summary>
+        <summary {...m('codigo.codigo')}>{t('codigo.codigo')}</summary>
         <Code
           code={codigo}
           lang="tsx"
@@ -33,7 +40,11 @@ const codigo = codigoDe(exemplo.file)
           variant="ghost"
           size="sm"
           data-copiar={codigo}
-          aria-label={`Copiar código: ${exemplo.title}`}>Copiar</Button
+          data-copiado={t('codigo.copiado')}
+          data-nao-copiou={t('codigo.nao-copiou')}
+          aria-label={t('codigo.copiar-codigo', { titulo: semMarcacao(t(titulo)) })}
+          {...oculto('codigo.copiar-codigo')}
+          {...m('codigo.copiar', 'codigo.copiado', 'codigo.nao-copiou')}>{t('codigo.copiar')}</Button
         >
       </div>
     </div>

@@ -1,6 +1,7 @@
 import { Dialog as BaseDialog } from '@base-ui/react/dialog'
 import type { ComponentProps, HTMLAttributes } from 'react'
 import { Icon } from '../../icons'
+import { useBuiltInTexts } from '../LocaleProvider/LocaleProvider'
 
 // Mesmo motor do Dialog: foco preso, Esc e toque fora fecham. Muda o lugar:
 // presa à borda e da altura da tela, com o miolo rolando entre topo e ações.
@@ -24,11 +25,12 @@ export type DrawerActionsProps = HTMLAttributes<HTMLDivElement>
 
 export function Popup({
   side = 'end',
-  closeLabel = 'Fechar',
+  closeLabel,
   className = '',
   children,
   ...props
 }: DrawerPopupProps) {
+  const texts = useBuiltInTexts().drawer
   return (
     <BaseDialog.Portal>
       <BaseDialog.Backdrop className="bl-drawer-backdrop" />
@@ -39,7 +41,7 @@ export function Popup({
       >
         {children}
         {/* sempre presente: leitores de tela por toque dependem dele para sair */}
-        <BaseDialog.Close className="bl-drawer-close" aria-label={closeLabel}>
+        <BaseDialog.Close className="bl-drawer-close" aria-label={closeLabel ?? texts.close}>
           <Icon name="close" />
         </BaseDialog.Close>
       </BaseDialog.Popup>

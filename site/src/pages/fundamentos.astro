@@ -1,36 +1,5 @@
 ---
-import { Button } from 'baseline-ui'
-import FundamentosDaMarca from '../components/FundamentosDaMarca.astro'
-import Base from '../layouts/Base.astro'
-import { marcas } from '../lib/marcas'
+import Fundamentos from '../components/paginas/Fundamentos.astro'
 ---
 
-<Base
-  titulo="Fundamentos"
-  descricao="Cores com o contraste medido, espaços, tipografia, cantos e sombras do baseline-ui."
-  secao="fundamentos"
->
-  <article class="pagina">
-    <header class="pagina-topo">
-      <h1>Fundamentos</h1>
-      <p class="resumo">
-        As decisões visuais que todos os componentes compartilham. Tudo aqui vem dos arquivos de
-        tokens.
-      </p>
-    </header>
-
-    <section>
-      <h2>Marcas</h2>
-      <p class="texto">
-        Cada produto tem um arquivo com as próprias cores, letra, cantos, alturas e movimento. O
-        comando <code>baseline-theme</code> transforma esse arquivo em CSS e recusa cores sem contraste.
-        A Feira é uma marca inventada, só para provar que os componentes aceitam outra aparência.
-      </p>
-      <p class="texto">
-        <Button variant="outline" data-marca hidden><span>Ver na marca</span><span data-marca-outra>Feira</span></Button>
-      </p>
-    </section>
-
-    {marcas.map((marca) => <FundamentosDaMarca marca={marca} />)}
-  </article>
-</Base>
+<Fundamentos idioma="pt" />

@@ -1,0 +1,90 @@
+/* Só tokens do baseline-ui, menos as medidas da barra, que ainda não têm token. */
+.rolagem {
+  display: grid;
+  gap: var(--bl-space-6);
+  margin-block-start: var(--bl-space-6);
+}
+.rolagem-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bl-space-3);
+}
+.rolagem-opcoes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--bl-space-6) var(--bl-space-5);
+}
+.rolagem-opcao {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+  gap: var(--bl-space-2);
+  min-width: 0;
+}
+.rolagem-opcao p {
+  margin: 0;
+}
+
+.rolagem-caixa {
+  box-sizing: border-box;
+  height: 14rem;
+  border: 1px solid var(--bl-color-border);
+  border-radius: var(--bl-radius-lg);
+  background: var(--bl-color-bg);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* na flutuante, quem rola é a janela de dentro, e o anel é o do componente */
+.rolagem-caixa.bl-scroll-area {
+  overflow: visible;
+}
+.rolagem-caixa .bl-scroll-area-viewport {
+  overscroll-behavior: contain;
+}
+.rolagem-caixa:focus-visible {
+  outline: var(--bl-focus-ring-width) solid var(--bl-color-accent);
+  outline-offset: var(--bl-focus-ring-offset);
+}
+.rolagem-opcao[data-opcao='reservada'] .rolagem-caixa {
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--bl-color-border-strong) transparent;
+}
+
+.rolagem-linhas {
+  margin: 0;
+  padding: var(--bl-space-1) 0;
+  list-style: none;
+}
+.rolagem-linhas li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--bl-space-3);
+  padding: var(--bl-space-2) var(--bl-space-4);
+  font-size: var(--bl-font-size-md);
+}
+.rolagem-linhas li + li {
+  border-block-start: 1px solid var(--bl-color-border);
+}
+.rolagem-hora {
+  color: var(--bl-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.rolagem-opcao .rolagem-medida {
+  margin: 0;
+  font-size: var(--bl-font-size-sm);
+  color: var(--bl-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* com a navegação ao lado, três colunas só cabem a partir daqui */
+@media (max-width: 64rem) {
+  .rolagem-opcoes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rolagem-opcao {
+    grid-row: auto;
+    grid-template-rows: none;
+    margin-block-end: var(--bl-space-5);
+  }
+}

@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro'
+import { porExtenso } from '../../lib/datas'
+import { chaveDaSecao, versoes } from '../../lib/novidades'
+import { textos, type Idioma } from '../../textos'
+import T from '../T.astro'
+
+interface Props {
+  idioma: Idioma
+}
+const { idioma } = Astro.props
+const { t, m } = textos(idioma)
+---
+
+<Base
+  titulo={t('novidades.aba')}
+  tituloChave="novidades.aba"
+  descricao={t('novidades.buscadores')}
+  descricaoChave="novidades.buscadores"
+  secao="novidades"
+  idioma={idioma}
+>
+  <article class="pagina">
+    <header class="pagina-topo">
+      <h1 {...m('novidades.titulo')}>{t('novidades.titulo')}</h1>
+      <p class="resumo" {...m('novidades.resumo')}>{t('novidades.resumo')}</p>
+    </header>
+
+    <div class="versoes">
+      {
+        versoes.map(({ numero, chave, data, nome, secoes }, v) => {
+          let i = 0
+          return (
+            <details open={v === 0}>
+              <summary>
+                <h2 data-dado>{numero}</h2>
+                <span>
+                  <time datetime={data} data-dado>
+                    {porExtenso(data, idioma)}
+                  </time>
+                  {nome && (
+                    <>
+                      <span data-dado> · </span>
+                      <span {...m(`novidades.${chave}.nome`)}>{t(`novidades.${chave}.nome`)}</span>
+                    </>
+                  )}
+                </span>
+              </summary>
+              <div class="versao-texto">
+                {secoes.map(({ titulo, itens }) => (
+                  <>
+                    <h3 {...m(`novidades.secao.${chaveDaSecao(titulo)}`)}>
+                      {t(`novidades.secao.${chaveDaSecao(titulo)}`)}
+                    </h3>
+                    <ul>
+                      {itens.map(() => (
+                        <T as="li" chave={`novidades.${chave}.${i++}`} idioma={idioma} />
+                      ))}
+                    </ul>
+                  </>
+                ))}
+              </div>
+            </details>
+          )
+        })
+      }
+    </div>
+  </article>
+</Base>

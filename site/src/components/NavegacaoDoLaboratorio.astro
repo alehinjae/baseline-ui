@@ -1,0 +1,45 @@
+---
+import {
+  categorias,
+  daCategoria,
+  enderecoDaCategoria,
+  enderecoDoTeste,
+} from '../lib/laboratorio'
+import { caminho, textos, type Idioma } from '../textos'
+
+interface Props {
+  /** endereço da página em português */
+  atual: string
+  idioma: Idioma
+}
+const { atual, idioma } = Astro.props
+const { t, m } = textos(idioma)
+const marcar = (href: string) =>
+  ({ href: caminho(idioma, href), 'aria-current': href === atual ? 'page' : undefined }) as const
+---
+
+<ul class="lista-nav lista-grupos">
+  <li>
+    <a {...marcar('/laboratorio/')} {...m('laboratorio.visao-geral')}
+      >{t('laboratorio.visao-geral')}</a
+    >
+  </li>
+  {
+    categorias.map(({ id, chave }) => (
+      <li>
+        <a {...marcar(enderecoDaCategoria(id))} {...m(chave)}>
+          {t(chave)}
+        </a>
+        <ul>
+          {daCategoria(id).map((teste) => (
+            <li>
+              <a {...marcar(enderecoDoTeste(teste))} {...m(`${teste.slug}.nome`)}>
+                {t(`${teste.slug}.nome`)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))
+  }
+</ul>

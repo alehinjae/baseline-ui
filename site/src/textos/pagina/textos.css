@@ -1,0 +1,210 @@
+/* A página Textos: só tokens do baseline-ui. */
+.textos {
+  display: grid;
+  gap: var(--bl-space-5);
+  margin-block-start: var(--bl-space-7);
+}
+.textos p {
+  margin: 0;
+}
+.textos-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--bl-space-4) var(--bl-space-6);
+}
+.textos-escolha {
+  flex: none;
+  max-width: 100%;
+  display: grid;
+  gap: var(--bl-space-2);
+  justify-items: start;
+}
+/* as opções não quebram a palavra ao meio: descem de linha inteiras */
+.textos .bl-toggle-group-item {
+  overflow-wrap: normal;
+}
+.textos-porta {
+  display: grid;
+  gap: var(--bl-space-4);
+}
+
+/* roteiro: o tipo na margem, o texto ao lado */
+.textos-roteiro {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.textos-roteiro li {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: var(--bl-space-4);
+  padding-block: var(--bl-space-4);
+  border-block-start: 1px solid var(--bl-color-border);
+}
+.textos-margem {
+  padding-block-start: 0.2em;
+  font-size: var(--bl-font-size-sm);
+  color: var(--bl-color-text-muted);
+}
+.textos-corpo {
+  display: grid;
+  gap: var(--bl-space-1);
+  max-width: 44rem;
+}
+.textos-pt {
+  font-size: var(--bl-font-size-md);
+}
+.textos-corpo[data-tipo='titulo'] .textos-pt {
+  font-size: var(--bl-font-size-xl);
+  font-weight: var(--bl-font-weight-semibold);
+  text-wrap: balance;
+}
+.textos-en {
+  color: var(--bl-color-text-muted);
+}
+.textos-en[data-so] {
+  color: var(--bl-color-text);
+}
+.textos-meta {
+  font-size: var(--bl-font-size-sm);
+  color: var(--bl-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* glossário */
+.glossario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bl-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.glossario button,
+.mapa-ramo {
+  display: grid;
+  justify-items: start;
+  padding: var(--bl-space-2) var(--bl-space-3);
+  border: 1px solid var(--bl-color-border);
+  border-radius: var(--bl-radius-md);
+  background: var(--bl-color-bg);
+  color: var(--bl-color-text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.glossario button:hover,
+.mapa-ramo:hover {
+  border-color: var(--bl-color-border-strong);
+}
+.glossario button[aria-pressed='true'],
+.mapa-ramo[aria-pressed='true'] {
+  border-color: var(--bl-color-text);
+  background: var(--bl-color-bg-subtle);
+}
+.glossario button:focus-visible,
+.mapa-ramo:focus-visible {
+  outline: var(--bl-focus-ring-width) solid var(--bl-color-accent);
+  outline-offset: var(--bl-focus-ring-offset);
+}
+.glossario-palavra {
+  font-size: var(--bl-font-size-md);
+}
+.glossario-conta {
+  font-size: var(--bl-font-size-xs);
+  color: var(--bl-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* mapa mental: as curvas são desenhadas por cima do layout */
+.mapa {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 18rem) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--bl-space-7);
+  padding: var(--bl-space-6) var(--bl-space-5);
+  border: 1px solid var(--bl-color-border);
+  border-radius: var(--bl-radius-lg);
+}
+.mapa-linhas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.mapa-linhas path {
+  fill: none;
+  stroke: var(--bl-color-border-strong);
+}
+.mapa-centro {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: var(--bl-space-3) var(--bl-space-5);
+  border: 1px solid var(--bl-color-text);
+  border-radius: var(--bl-radius-full);
+  background: var(--bl-color-bg);
+}
+.mapa-centro span {
+  font-size: var(--bl-font-size-xs);
+  color: var(--bl-color-text-muted);
+}
+.mapa-ramos,
+.mapa-folhas {
+  display: grid;
+  gap: var(--bl-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mapa-ramo {
+  position: relative;
+  width: 100%;
+  padding-inline-end: var(--bl-space-7);
+  font-size: var(--bl-font-size-sm);
+}
+.mapa-ramo span + span {
+  color: var(--bl-color-text-muted);
+}
+.mapa-ramo .mapa-conta {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: var(--bl-space-3);
+  translate: 0 -50%;
+  font-variant-numeric: tabular-nums;
+}
+.mapa-folha {
+  position: relative;
+  justify-self: start;
+  padding-inline-start: var(--bl-space-3);
+  font-size: var(--bl-font-size-sm);
+  color: var(--bl-color-text-muted);
+}
+
+@media (max-width: 48rem) {
+  .textos-roteiro li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bl-space-1);
+  }
+  /* sem espaço para as curvas: vira uma lista que recua */
+  .mapa {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: var(--bl-space-4);
+  }
+  .mapa-linhas {
+    display: none;
+  }
+  .mapa-ramos {
+    width: 100%;
+    padding-inline-start: var(--bl-space-4);
+    border-inline-start: 1px solid var(--bl-color-border-strong);
+  }
+  .mapa-folhas {
+    padding-inline-start: var(--bl-space-7);
+  }
+}

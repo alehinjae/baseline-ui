@@ -1,0 +1,48 @@
+---
+import { Button } from 'baseline-ui'
+import Base from '../../layouts/Base.astro'
+import { marcas } from '../../lib/marcas'
+import { textos, type Idioma } from '../../textos'
+import FundamentosDaMarca from '../FundamentosDaMarca.astro'
+import T from '../T.astro'
+
+interface Props {
+  idioma: Idioma
+}
+const { idioma } = Astro.props
+const { t, m } = textos(idioma)
+---
+
+<Base
+  titulo={t('fundamentos.titulo')}
+  tituloChave="fundamentos.titulo"
+  descricao={t('fundamentos.buscadores')}
+  descricaoChave="fundamentos.buscadores"
+  secao="fundamentos"
+  idioma={idioma}
+>
+  <article class="pagina">
+    <header class="pagina-topo">
+      <h1 {...m('fundamentos.titulo')}>{t('fundamentos.titulo')}</h1>
+      <T class="resumo" chave="fundamentos.resumo" idioma={idioma} />
+    </header>
+
+    <section>
+      <h2 {...m('fundamentos.marcas.titulo')}>{t('fundamentos.marcas.titulo')}</h2>
+      <T class="texto" chave="fundamentos.marcas.texto" idioma={idioma} />
+      <p class="texto">
+        <Button
+          variant="outline"
+          data-marca
+          data-feira={t('fundamentos.marcas.ver-feira')}
+          data-padrao={t('fundamentos.marcas.ver-padrao')}
+          hidden
+          {...m('fundamentos.marcas.ver-feira', 'fundamentos.marcas.ver-padrao')}
+          ><span data-rotulo>{t('fundamentos.marcas.ver-feira')}</span></Button
+        >
+      </p>
+    </section>
+
+    {marcas.map((marca) => <FundamentosDaMarca marca={marca} idioma={idioma} />)}
+  </article>
+</Base>

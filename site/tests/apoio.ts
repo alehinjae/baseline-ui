@@ -19,7 +19,8 @@ export const telas = Object.values(manifest.components)
 /** Exemplos só ganham vida quando aparecem: percorre a página até o fim. */
 export async function ativarExemplos(page: Page) {
   for (const ilha of await page.locator('astro-island').all()) {
-    await ilha.locator('> *').first().scrollIntoViewIfNeeded()
+    // a primeira peça pode ser um <style> do Base UI, que não aparece na tela
+    await ilha.locator('> :not(style, script, template)').first().scrollIntoViewIfNeeded()
     await expect(ilha).not.toHaveAttribute('ssr')
   }
 }

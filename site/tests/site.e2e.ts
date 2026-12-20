@@ -1,16 +1,26 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-import { estados, experimentos } from '../src/lib/laboratorio'
+import {
+  categorias,
+  daCategoria,
+  enderecoDaCategoria,
+  enderecoDoTeste,
+  estados,
+  experimentos,
+} from '../src/lib/laboratorio'
 import { ativarExemplos, manifest, nomes, telas } from './apoio'
 
 const paginas = [
   '/',
+  '/en/',
+  '/textos/',
   '/fundamentos/',
   '/ia/',
   '/qualidade/',
   '/novidades/',
   '/laboratorio/',
-  ...experimentos.map(({ slug }) => `/laboratorio/${slug}/`),
+  ...categorias.map(({ id }) => enderecoDaCategoria(id)),
+  ...experimentos.map(enderecoDoTeste),
   '/visao/',
   '/404.html',
   ...nomes.map((nome) => `/componentes/${nome.toLowerCase()}/`),
@@ -177,4 +187,68 @@ test('o laboratório lista todos os experimentos, com o estado de cada um', asyn
     const item = itens.filter({ has: page.getByRole('link', { name: nome, exact: true }) })
     await expect(item).toContainText(estados[estado].texto)
   }
+})
+
+for (const { largura, menu } of [
+  { largura: 1280, menu: 'Laboratório' },
+  { largura: 375, menu: 'Laboratório, no celular' },
+]) {
+  test(`o laboratório leva da categoria ao teste pelo menu (${largura}px)`, async ({ page }) => {
+    await page.setViewportSize({ width: largura, height: 800 })
+    const escolher = async (nome: string) => {
+      if (largura < 768) await page.getByText('Categorias e testes').click()
+      await page
+        .getByRole('navigation', { name: menu, exact: true })
+        .getByRole('link', { name: nome, exact: true })
+        .click()
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(nome)
+    }
+    await page.goto('/laboratorio/')
+    for (const { id, nome } of categorias) {
+      await escolher(nome)
+      await expect(page.locator('.garantias > li')).toHaveCount(daCategoria(id).length)
+      for (const teste of daCategoria(id)) {
+        await escolher(teste.nome)
+        await expect(page).toHaveURL(enderecoDoTeste(teste))
+        await expect(page.locator('.lateral [aria-current="page"]')).toHaveText(teste.nome)
+      }
+    }
+  })
+}
+
+test('a barra reservada e a flutuante não mudam a largura da lista ao passar da altura', async ({
+  page,
+}) => {
+  await page.goto('/laboratorio/estrutura/barra-de-rolagem/')
+  await expect(page.locator('astro-island').first()).not.toHaveAttribute('ssr')
+  const largura = (opcao: string) =>
+    page.locator(`[data-opcao="${opcao}"] .rolagem-medida`).getAttribute('data-largura')
+  await expect.poll(() => largura('flutuante')).toBeTruthy()
+  const antes = { reservada: await largura('reservada'), flutuante: await largura('flutuante') }
+  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Mais uma linha' }).click()
+  const caixa = page.getByRole('region', { name: 'Flutuante' })
+  await expect.poll(() => caixa.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true)
+  expect(await largura('reservada')).toBe(antes.reservada)
+  expect(await largura('flutuante')).toBe(antes.flutuante)
+})
+
+test('a barra flutuante aparece sozinha quando a lista passa da altura, e depois some', async ({
+  page,
+}) => {
+  await page.goto('/laboratorio/estrutura/barra-de-rolagem/')
+  await expect(page.locator('astro-island').first()).not.toHaveAttribute('ssr')
+  const barra = page.locator('[data-opcao="flutuante"] .bl-scroll-area-scrollbar')
+  const opacidade = () => barra.evaluate((el) => Number(getComputedStyle(el).opacity))
+  const mais = page.getByRole('button', { name: 'Mais uma linha' })
+  await mais.click()
+  // ainda cabe: nada aparece
+  await page.waitForTimeout(300)
+  expect(await opacidade()).toBe(0)
+  await mais.click()
+  await expect.poll(opacidade, { timeout: 1000 }).toBe(1)
+  await expect.poll(opacidade, { timeout: 4000 }).toBe(0)
+  // já rolava: outra linha não avisa de novo
+  await mais.click()
+  await page.waitForTimeout(300)
+  expect(await opacidade()).toBe(0)
 })

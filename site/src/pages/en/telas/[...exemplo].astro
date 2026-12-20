@@ -1,0 +1,18 @@
+---
+import Tela from '../../../components/paginas/Tela.astro'
+import { componentes, enderecoDaTela } from '../../../lib/dados'
+
+export const getStaticPaths = () =>
+  componentes
+    .filter(({ page }) => page)
+    .flatMap(({ nome, usage }) =>
+      usage.examples.map(({ file }, i) => ({
+        params: { exemplo: enderecoDaTela(file).slice('/telas/'.length, -1) },
+        props: { file, titulo: `componentes.${nome}.exemplo.${i}` },
+      })),
+    )
+
+const { file, titulo } = Astro.props
+---
+
+<Tela arquivo={file} titulo={titulo} idioma="en" />

@@ -1,29 +1,44 @@
 ---
 import { Badge } from 'baseline-ui'
 import { porExtenso } from '../lib/datas'
-import { estados, experimentos } from '../lib/laboratorio'
-import Base from './Base.astro'
+import { categorias, enderecoDaCategoria, enderecoDoTeste, estados, experimentos } from '../lib/laboratorio'
+import { caminho, textos, type Idioma } from '../textos'
+import Laboratorio from './Laboratorio.astro'
 
 interface Props {
   slug: string
+  idioma: Idioma
 }
-const { slug } = Astro.props
+const { slug, idioma } = Astro.props
 const experimento = experimentos.find((e) => e.slug === slug)
 if (!experimento) throw new Error(`"${slug}" não está em src/lib/laboratorio.ts`)
-const { nome, resumo, estado, desde } = experimento
+const { estado, desde } = experimento
+const categoria = categorias.find(({ id }) => id === experimento.categoria)!
+const { t, m } = textos(idioma)
+// "Desde {data}": a data fica num <time>, no meio do texto
+const [antes, depois] = t('laboratorio.desde').split('{data}')
 ---
 
-<Base titulo={nome} descricao={resumo} secao="laboratorio">
-  <article class="pagina">
-    <header class="pagina-topo">
-      <p class="nota"><a href="/laboratorio/">Laboratório</a></p>
-      <h1>{nome}</h1>
-      <p class="resumo">{resumo}</p>
-      <p class="experimento-estado nota">
-        <Badge variant={estados[estado].cor}>{estados[estado].texto}</Badge>
-        <span>Desde <time datetime={desde}>{porExtenso(desde)}</time></span>
-      </p>
-    </header>
-    <slot />
-  </article>
-</Base>
+<Laboratorio
+  tituloChave={`${slug}.nome`}
+  descricaoChave={`${slug}.resumo`}
+  atual={enderecoDoTeste(experimento)}
+  idioma={idioma}
+>
+  <header class="pagina-topo">
+    <p class="nota">
+      <a href={caminho(idioma, enderecoDaCategoria(categoria.id))} {...m(categoria.chave)}
+        >{t(categoria.chave)}</a
+      >
+    </p>
+    <h1 {...m(`${slug}.nome`)}>{t(`${slug}.nome`)}</h1>
+    <p class="resumo" {...m(`${slug}.resumo`)}>{t(`${slug}.resumo`)}</p>
+    <p class="experimento-estado nota">
+      <Badge variant={estados[estado].cor} {...m(estados[estado].chave)}>{t(estados[estado].chave)}</Badge>
+      <span {...m('laboratorio.desde')}
+        >{antes}<time datetime={desde}>{porExtenso(desde, idioma)}</time>{depois}</span
+      >
+    </p>
+  </header>
+  <slot />
+</Laboratorio>

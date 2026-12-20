@@ -1,0 +1,15 @@
+---
+import { Quadros } from '../../laboratorio/chat-liquido/Quadros'
+import '../../laboratorio/chat-liquido/chat.css'
+import Experimento from '../../layouts/Experimento.astro'
+import { dicionario, type Idioma } from '../../textos'
+
+interface Props {
+  idioma: Idioma
+}
+const { idioma } = Astro.props
+---
+
+<Experimento slug="canto-das-mensagens" idioma={idioma}>
+  <Quadros client:load textos={dicionario(idioma, 'canto-das-mensagens', 'chat-liquido.desenho')} />
+</Experimento>

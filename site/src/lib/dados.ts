@@ -1,4 +1,7 @@
 import manifestJson from '../../../baseline.manifest.json'
+import { traduzirCodigo } from '../textos/exemplos'
+import dicionarioDosExemplos from '../textos/exemplos.en.json'
+import type { Idioma } from '../textos/tipos'
 
 // O manifest é a única fonte: nenhum nome de componente aparece neste site.
 
@@ -56,8 +59,9 @@ const codigos = import.meta.glob<string>('../../../examples/**/*.tsx', {
   eager: true,
 })
 
-export function codigoDe(arquivo: string) {
+export function codigoDe(arquivo: string, idioma: Idioma = 'pt') {
   const codigo = codigos[`../../../${arquivo}`]
   if (!codigo) throw new Error(`exemplo do manifest não encontrado: ${arquivo}`)
-  return codigo.replaceAll('\r\n', '\n').trimEnd()
+  const limpo = codigo.replaceAll('\r\n', '\n').trimEnd()
+  return idioma === 'en' ? traduzirCodigo(limpo, dicionarioDosExemplos) : limpo
 }

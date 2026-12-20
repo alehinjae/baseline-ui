@@ -1,0 +1,59 @@
+---
+import { ButtonLink } from 'baseline-ui'
+import Base from '../../layouts/Base.astro'
+import { componentes, endereco } from '../../lib/dados'
+import { caminho, textos, type Idioma } from '../../textos'
+import Previa from '../Previa.astro'
+
+interface Props {
+  idioma: Idioma
+}
+const { idioma } = Astro.props
+const { t, m } = textos(idioma)
+---
+
+<Base
+  descricao={t('inicio.buscadores')}
+  descricaoChave="inicio.buscadores"
+  secao="componentes"
+  idioma={idioma}
+>
+  <div class="abertura">
+    <h1 {...m('inicio.titulo')}>{t('inicio.titulo')}</h1>
+    <p {...m('inicio.abertura')}>{t('inicio.abertura', { n: componentes.length })}</p>
+    <div class="abertura-acoes">
+      <ButtonLink size="lg" href="#componentes" {...m('inicio.ver-componentes')}
+        >{t('inicio.ver-componentes')}</ButtonLink
+      >
+      <ButtonLink size="lg" variant="outline" href={caminho(idioma, '/visao/')} {...m('inicio.ler-visao')}
+        >{t('inicio.ler-visao')}</ButtonLink
+      >
+    </div>
+  </div>
+
+  <h2 id="componentes" class="galeria-titulo" {...m('inicio.galeria-titulo')}>
+    {t('inicio.galeria-titulo')}
+  </h2>
+  <ul class="galeria">
+    {
+      componentes.map((componente) => {
+        const { nome, usage } = componente
+        return (
+          <li>
+            <div class="galeria-previa" data-previa>
+              <div>
+                <Previa componente={componente} exemplo={usage.examples[0]} idioma={idioma} />
+              </div>
+            </div>
+            <h3>
+              <a href={caminho(idioma, endereco(nome))} {...m(`componentes.${nome}.nome`)}>
+                {t(`componentes.${nome}.nome`)}
+              </a>
+            </h3>
+            <p {...m(`componentes.${nome}.resumo`)}>{t(`componentes.${nome}.resumo`)}</p>
+          </li>
+        )
+      })
+    }
+  </ul>
+</Base>

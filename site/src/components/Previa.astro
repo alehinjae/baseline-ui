@@ -1,12 +1,18 @@
 ---
 import { enderecoDaTela, type Componente, type Exemplo as Dados } from '../lib/dados'
+import { caminho, textos, type Idioma } from '../textos'
 import Exemplo from './Exemplo'
 
 interface Props {
-  componente: Pick<Componente, 'page'>
+  componente: Pick<Componente, 'page'> & { nome: string }
   exemplo: Dados
+  /** a posição do exemplo em `usage.examples`, para achar o título no catálogo */
+  indice?: number
+  idioma: Idioma
 }
-const { componente, exemplo } = Astro.props
+const { componente, exemplo, indice = 0, idioma } = Astro.props
+const { t, oculto } = textos(idioma)
+const titulo = `componentes.${componente.nome}.exemplo.${indice}`
 ---
 
 {/* uma página não pode ter dois <main>: a moldura inteira vai num quadro */}
@@ -14,11 +20,12 @@ const { componente, exemplo } = Astro.props
   componente.page ? (
     <iframe
       class="previa-tela"
-      src={enderecoDaTela(exemplo.file)}
-      title={exemplo.title}
+      src={caminho(idioma, enderecoDaTela(exemplo.file))}
+      title={t(titulo)}
+      {...oculto(titulo)}
       loading="lazy"
     />
   ) : (
-    <Exemplo client:visible arquivo={exemplo.file} />
+    <Exemplo client:visible arquivo={exemplo.file} idioma={idioma} />
   )
 }

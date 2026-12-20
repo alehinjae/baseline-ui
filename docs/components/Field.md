@@ -13,10 +13,10 @@ Campo de texto com rótulo, ajuda e erro ligados entre si.
 
 ## Quando não usar
 
-| Situação                                   | Em vez disso                                                         |
-| ------------------------------------------ | -------------------------------------------------------------------- |
-| A resposta é só sim ou não e vale na hora. | Use [Switch](./Switch.md), com o Field em volta para dar o rótulo.   |
-| A escolha vem de uma lista fechada.        | O baseline-ui ainda não tem Select. Veja `notAvailable` no manifest. |
+| Situação                                   | Em vez disso                                                       |
+| ------------------------------------------ | ------------------------------------------------------------------ |
+| A resposta é só sim ou não e vale na hora. | Use [Switch](./Switch.md), com o Field em volta para dar o rótulo. |
+| A escolha vem de uma lista fechada.        | Use [Select](./Select.md).                                         |
 
 ## Obrigatório
 

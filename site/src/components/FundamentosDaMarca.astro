@@ -1,40 +1,42 @@
 ---
 import type { Marca } from '../lib/marcas'
 import { fundamentosDe } from '../lib/tokens'
+import { textos, type Idioma } from '../textos'
+import T from './T.astro'
 
 interface Props {
   marca: Marca
+  idioma: Idioma
 }
-const { marca } = Astro.props
-const { escalas, grupo, pares } = fundamentosDe(marca)
+const { marca, idioma } = Astro.props
+const { t, m } = textos(idioma)
+const { escalas, grupo, pares } = fundamentosDe(marca, idioma)
 const pesos = grupo('font-weight')
 const tamanhos = grupo('font-size').reverse()
-const tempos = {
-  fast: 'Resposta ao cursor e ao toque',
-  base: 'Abrir, fechar e trocar de estado',
-  slow: 'Valor que muda de tamanho, como uma barra',
-} as const
-const alturas = { 'control-sm': 'Pequeno', 'control-md': 'Médio', 'control-lg': 'Grande' } as const
+const tempos = ['fast', 'base', 'slow'] as const
+const alturas = { 'control-sm': 'pequeno', 'control-md': 'medio', 'control-lg': 'grande' } as const
+const colunas = ['amostra', 'uso', 'claro', 'escuro', 'minimo'] as const
 const valorDe = (token: string) =>
   grupo(token.split('.')[0]).find((item) => item.token === token)?.valor
 ---
 
 <div data-so-marca={marca.id}>
   <section>
-    <h2>Contraste</h2>
-    <p class="texto">
-      Cada par abaixo tem um mínimo obrigatório: 4,5 para texto e 3 para bordas, foco e barras. Se
-      uma cor mudar e um par ficar abaixo dele, o build falha.
-    </p>
+    <h2 {...m('fundamentos.contraste.titulo')}>{t('fundamentos.contraste.titulo')}</h2>
+    <T class="texto" chave="fundamentos.contraste.texto" idioma={idioma} />
     <table class="contraste">
-      <caption class="so-leitor">Contraste de cada par de cores, nos dois temas</caption>
+      <caption class="so-leitor" {...m('fundamentos.contraste.legenda')}>
+        {t('fundamentos.contraste.legenda')}
+      </caption>
       <thead>
         <tr>
-          <th scope="col">Amostra</th>
-          <th scope="col">Uso</th>
-          <th scope="col">Claro</th>
-          <th scope="col">Escuro</th>
-          <th scope="col">Mínimo</th>
+          {
+            colunas.map((coluna) => (
+              <th scope="col" {...m(`fundamentos.contraste.${coluna}`)}>
+                {t(`fundamentos.contraste.${coluna}`)}
+              </th>
+            ))
+          }
         </tr>
       </thead>
       <tbody>
@@ -45,20 +47,23 @@ const valorDe = (token: string) =>
                 <span
                   class="amostra-par"
                   aria-hidden="true"
+                  data-dado
                   style={`color:${par.corFrente};background:${par.corFundo}`}
                 >
                   {par.ehTexto ? 'Aa' : <span />}
                 </span>
               </td>
               <td>
-                {par.uso}
+                <span {...m(par.uso)}>{t(par.uso)}</span>
                 <small>
-                  {par.fg.replace('color.', '')} sobre {par.bg.replace('color.', '')}
+                  <span data-dado>{par.fg.replace('color.', '')}</span>{' '}
+                  <span {...m('fundamentos.contraste.sobre')}>{t('fundamentos.contraste.sobre')}</span>{' '}
+                  <span data-dado>{par.bg.replace('color.', '')}</span>
                 </small>
               </td>
-              <td>{par.claro}</td>
-              <td>{par.escuro}</td>
-              <td>{par.minimo}</td>
+              <td data-dado>{par.claro}</td>
+              <td data-dado>{par.escuro}</td>
+              <td data-dado>{par.minimo}</td>
             </tr>
           ))
         }
@@ -67,21 +72,18 @@ const valorDe = (token: string) =>
   </section>
 
   <section>
-    <h2>Paleta</h2>
-    <p class="texto">
-      As cores brutas. Os componentes não usam estas direto: usam nomes de função, como
-      <code>text</code> e <code>accent</code>, que mudam entre claro e escuro.
-    </p>
+    <h2 {...m('fundamentos.paleta.titulo')}>{t('fundamentos.paleta.titulo')}</h2>
+    <T class="texto" chave="fundamentos.paleta.texto" idioma={idioma} />
     <div class="escalas">
       {
         escalas.map(({ matiz, cores }) => (
           <section>
-            <h3>{matiz}</h3>
+            <h3 data-dado>{matiz}</h3>
             <ul>
               {cores.map((cor) => (
                 <li>
                   <span class="cor" style={`background:${cor.variavel}`} />
-                  <span>{cor.nome.split('.')[1]}</span>
+                  <span data-dado>{cor.nome.split('.')[1]}</span>
                   <code>{cor.valor}</code>
                 </li>
               ))}
@@ -93,13 +95,13 @@ const valorDe = (token: string) =>
   </section>
 
   <section>
-    <h2>Espaço</h2>
+    <h2 {...m('fundamentos.espaco.titulo')}>{t('fundamentos.espaco.titulo')}</h2>
     <ul class="espacos">
       {
         grupo('space').map((item) => (
           <li>
             <code>{item.token}</code>
-            <span>{item.valor}</span>
+            <span data-dado>{item.valor}</span>
             <span class="barra" style={`inline-size:${item.variavel}`} />
           </li>
         ))
@@ -108,20 +110,23 @@ const valorDe = (token: string) =>
   </section>
 
   <section>
-    <h2>Tipografia</h2>
-    <p class="texto">
-      Usa fontes que já vêm em cada aparelho, sem baixar nada. São {tamanhos.length} tamanhos e {
-        pesos.length
-      } pesos.
-    </p>
+    <h2 {...m('fundamentos.tipografia.titulo')}>{t('fundamentos.tipografia.titulo')}</h2>
+    <T
+      class="texto"
+      chave="fundamentos.tipografia.texto"
+      idioma={idioma}
+      valores={{ tamanhos: tamanhos.length, pesos: pesos.length }}
+    />
     <ul class="tamanhos">
       {
         tamanhos.map((item) => (
           <li>
-            <span class="tamanho-nome">
+            <span class="tamanho-nome" data-dado>
               <code>{item.token}</code> {item.valor}
             </span>
-            <span style={`font-size:${item.variavel}`}>Sólido no que importa</span>
+            <span style={`font-size:${item.variavel}`} {...m('fundamentos.tipografia.amostra')}>
+              {t('fundamentos.tipografia.amostra')}
+            </span>
           </li>
         ))
       }
@@ -130,11 +135,16 @@ const valorDe = (token: string) =>
       {
         pesos.map((item) => (
           <li>
-            <span class="peso-amostra" style={`font-weight:${item.variavel}`} aria-hidden="true">
+            <span
+              class="peso-amostra"
+              style={`font-weight:${item.variavel}`}
+              aria-hidden="true"
+              data-dado
+            >
               Aa
             </span>
             <code>{item.token}</code>
-            <span>{item.valor}</span>
+            <span data-dado>{item.valor}</span>
           </li>
         ))
       }
@@ -142,14 +152,18 @@ const valorDe = (token: string) =>
   </section>
 
   <section>
-    <h2>Cantos e sombras</h2>
+    <h2 {...m('fundamentos.formas.titulo')}>{t('fundamentos.formas.titulo')}</h2>
     <ul class="formas">
       {
         grupo('radius').map((item) => (
           <li>
             <span class="forma" style={`border-radius:${item.variavel}`} />
             <code>{item.token}</code>
-            <span>{item.nome === 'full' ? 'sempre redondo' : item.valor}</span>
+            {item.nome === 'full' ? (
+              <span {...m('fundamentos.formas.redondo')}>{t('fundamentos.formas.redondo')}</span>
+            ) : (
+              <span data-dado>{item.valor}</span>
+            )}
           </li>
         ))
       }
@@ -165,17 +179,14 @@ const valorDe = (token: string) =>
   </section>
 
   <section>
-    <h2>Altura dos controles</h2>
-    <p class="texto">
-      Com mouse, cada marca escolhe as suas. Em tela de toque, nenhum controle tem menos de 44px, em
-      qualquer marca.
-    </p>
+    <h2 {...m('fundamentos.alturas.titulo')}>{t('fundamentos.alturas.titulo')}</h2>
+    <T class="texto" chave="fundamentos.alturas.texto" idioma={idioma} />
     <dl class="pares">
       {
-        Object.entries(alturas).map(([nome, uso]) => (
+        Object.entries(alturas).map(([nome, chave]) => (
           <div>
-            <dt>{uso}</dt>
-            <dd>
+            <dt {...m(`fundamentos.alturas.${chave}`)}>{t(`fundamentos.alturas.${chave}`)}</dt>
+            <dd data-dado>
               {valorDe(`size.${nome}`)} <small>size.{nome}</small>
             </dd>
           </div>
@@ -185,15 +196,16 @@ const valorDe = (token: string) =>
   </section>
 
   <section>
-    <h2>Movimento</h2>
-    <p class="texto">Quem pede menos movimento no aparelho recebe todas elas zeradas.</p>
+    <h2 {...m('fundamentos.movimento.titulo')}>{t('fundamentos.movimento.titulo')}</h2>
+    <T class="texto" chave="fundamentos.movimento.texto" idioma={idioma} />
     <dl class="pares">
       {
-        Object.entries(tempos).map(([nome, uso]) => (
+        tempos.map((nome) => (
           <div>
-            <dt>{valorDe(`duration.${nome}`)}</dt>
+            <dt data-dado>{valorDe(`duration.${nome}`)}</dt>
             <dd>
-              {uso} <small>duration.{nome}</small>
+              <span {...m(`fundamentos.movimento.${nome}`)}>{t(`fundamentos.movimento.${nome}`)}</span>{' '}
+              <small data-dado>duration.{nome}</small>
             </dd>
           </div>
         ))

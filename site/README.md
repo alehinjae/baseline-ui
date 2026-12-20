@@ -18,8 +18,8 @@ longo. Essas páginas existem só no desenvolvimento e nos testes (ADR 0017).
 A cada mudança na `main`, a Cloudflare gera e publica o site em
 `baseline.injae.me`. O acesso é fechado por uma regra do Cloudflare Access.
 
-`/laboratorio/` mostra ideias em teste, que não fazem parte do pacote. Para
-incluir uma, siga o
+`/laboratorio/` mostra ideias em teste, separadas por categoria, que não fazem
+parte do pacote. Para incluir uma, siga o
 [ADR 0026](../docs/decisions/0026-laboratorio-no-site-separado-do-pacote.md).
 
 O botão **Marca**, no topo, troca para a marca fictícia de

@@ -230,6 +230,27 @@
 }
 
 /* laboratório */
+.com-lateral > .pagina {
+  min-width: 0;
+}
+.com-lateral .pagina-topo {
+  padding-block-start: 0;
+}
+.lista-grupos > li + li {
+  margin-block-start: var(--bl-space-4);
+}
+.lista-grupos > li > a:not([aria-current]) {
+  color: var(--bl-color-text);
+}
+.lista-grupos ul {
+  margin: 0;
+  padding-inline-start: var(--bl-space-3);
+  list-style: none;
+}
+.teste-nome {
+  font-size: var(--bl-font-size-lg);
+  letter-spacing: normal;
+}
 .experimento-estado {
   display: flex;
   flex-wrap: wrap;

@@ -1,4 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react'
+import { useBuiltInTexts } from '../LocaleProvider/LocaleProvider'
 
 export interface AppShellProps extends HTMLAttributes<HTMLDivElement> {
   /** navegação e marca do produto */
@@ -12,16 +13,17 @@ export interface AppShellProps extends HTMLAttributes<HTMLDivElement> {
 export function AppShell({
   header,
   footer,
-  skipLabel = 'Pular para o conteúdo',
+  skipLabel,
   mainId = 'conteudo',
   className = '',
   children,
   ...props
 }: AppShellProps) {
+  const texts = useBuiltInTexts().appShell
   return (
     <div className={`bl-app-shell ${className}`.trim()} {...props}>
       <a className="bl-app-shell-skip" href={`#${mainId}`}>
-        {skipLabel}
+        {skipLabel ?? texts.skip}
       </a>
       {header != null && (
         <header className="bl-app-shell-header">

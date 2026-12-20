@@ -37,3 +37,4 @@
 @import './components/PageHeader/PageHeader.css' layer(baseline.components);
 @import './components/Section/Section.css' layer(baseline.components);
 @import './components/PanelLayout/PanelLayout.css' layer(baseline.components);
+@import './components/ScrollArea/ScrollArea.css' layer(baseline.components);

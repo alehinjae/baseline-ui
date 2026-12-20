@@ -1,9 +1,0 @@
----
-// Texto do manifest: só o trecho entre crases vira <code>.
-interface Props {
-  texto: string
-}
-const partes = Astro.props.texto.split('`')
----
-
-{partes.map((parte, i) => (i % 2 ? <code>{parte}</code> : parte))}

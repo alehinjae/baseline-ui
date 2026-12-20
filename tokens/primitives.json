@@ -201,13 +201,26 @@
     "dialog": { "$value": "420px" },
     "panel": { "$value": "280px" },
     "reading": { "$value": "680px" },
-    "page": { "$value": "1280px" }
+    "page": { "$value": "1280px" },
+    "scrollbar": {
+      "$description": "Faixa da barra de rolagem que flutua: o espaço que o mouse alcança.",
+      "$value": "12px"
+    },
+    "scrollbar-thumb": { "$description": "Polegar da barra de rolagem, parado.", "$value": "6px" },
+    "scrollbar-thumb-hover": {
+      "$description": "Polegar com o mouse em cima: mais fácil de pegar.",
+      "$value": "10px"
+    }
   },
   "duration": {
     "$type": "duration",
     "fast": { "$description": "Resposta ao cursor e ao toque.", "$value": "120ms" },
     "base": { "$description": "Abrir, fechar e trocar de estado.", "$value": "150ms" },
     "slow": { "$description": "Valor que muda de tamanho, como uma barra.", "$value": "300ms" },
+    "slower": {
+      "$description": "Sair devagar, para se dissolver: a barra de rolagem que some.",
+      "$value": "600ms"
+    },
     "spin": { "$description": "Uma volta do indicador de espera.", "$value": "800ms" },
     "loop": { "$description": "Um ciclo da barra sem valor.", "$value": "1400ms" }
   },

@@ -17,6 +17,8 @@ export const instrucao = bloco('md')
 export const ferramentas = [...texto.matchAll(/^- `([^`]+)`: ([\s\S]*?)(?=\n- |\n\n)/gm)].map(
   ([, nome, descricao]) => ({
     nome,
+    /** `get_component(name)` vira `get-component`, a chave no catálogo de textos */
+    chave: nome.replace(/\(.*$/, '').replaceAll('_', '-'),
     descricao: descricao[0].toUpperCase() + descricao.slice(1).replace(/\s+/g, ' '),
   }),
 )

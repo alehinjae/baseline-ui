@@ -1,4 +1,4 @@
-import { Button, Stack, Text, ToggleGroup } from 'baseline-ui'
+import { Button, ScrollArea, Stack, Text, ToggleGroup } from 'baseline-ui'
 import {
   useCallback,
   useEffect,
@@ -7,37 +7,25 @@ import {
   useState,
   type SyntheticEvent,
 } from 'react'
+import { usarTextos } from '../../textos/cliente'
+import { CANTOS, CURVAS, DESENHO, useRaios, type Canto } from './dados'
 import { Grupo, type Mensagem } from './Grupo'
 import type { Curva } from './liquido'
 import { animar, avancar, menosMovimento, mola, parada, pousar, ritmo } from './mola'
 
-const DESENHO = [
-  'Oi, tudo bem?',
-  'Você vai hoje lá? Lembra?',
-  'Se não for, não tem problema, pode ser amanhã',
-]
+// chaves do catálogo de textos (área chat-liquido)
 const RESPOSTAS = [
-  'Vou sim!',
-  'Só saio do trabalho às sete, pode ser mais tarde?',
-  'Te aviso quando estiver chegando',
-  'Combinado',
+  'chat-liquido.resposta.1',
+  'chat-liquido.resposta.2',
+  'chat-liquido.resposta.3',
+  'chat-liquido.resposta.4',
 ]
-const INICIO: Mensagem[] = [
-  { id: 1, de: 'ela', texto: 'Oi! Você viu o convite?' },
-  { id: 2, de: 'ela', texto: 'É hoje à noite, lá na praça' },
-]
+const INICIO = ['chat-liquido.inicio.1', 'chat-liquido.inicio.2']
+const comecar = (t: (chave: string) => string): Mensagem[] =>
+  INICIO.map((chave, i) => ({ id: i + 1, de: 'ela', texto: t(chave), chave }))
 
-const CURVAS: { valor: Curva; nome: string; regra: string }[] = [
-  { valor: 'desenho', nome: 'Original', regra: 'A do desenho: 12 px para fora, 6 px para dentro.' },
-  { valor: 'igual', nome: 'Igual', regra: 'O mesmo arco para fora e para dentro.' },
-  {
-    valor: 'continua',
-    nome: 'Contínua',
-    regra: 'A superfície se alisa, como água. Um degrau pequeno vira uma onda.',
-  },
-]
-// larguras parecidas, para juntar degraus pequenos, médios e grandes
-const DEGRAUS = ['Você vem hoje?', 'Você vem hoje? :)', 'Vem hoje?', 'A gente te espera', 'Até já']
+/** para rótulos que a tela não mostra: entram na contagem da página Textos */
+const oculto = (chave: string) => ({ 'data-texto-oculto': chave })
 
 const esperar = (ms: number) => new Promise((pronto) => setTimeout(pronto, ms / ritmo.escala))
 
@@ -51,10 +39,12 @@ function agrupar(mensagens: Mensagem[]) {
   return grupos
 }
 
-export default function Conversa() {
-  const [mensagens, setMensagens] = useState(INICIO)
-  const [rascunho, setRascunho] = useState(DESENHO[0])
-  const [canto, setCanto] = useState('12')
+export default function Conversa({ textos }: { textos: Record<string, string> }) {
+  const { t, m } = usarTextos(textos)
+  const [mensagens, setMensagens] = useState(() => comecar(t))
+  const [rascunho, setRascunho] = useState(() => t(DESENHO[0]))
+  const [canto, setCanto] = useState<Canto>('lg')
+  const raios = useRaios()
   const [curva, setCurva] = useState<Curva>('continua')
   const [velocidade, setVelocidade] = useState('normal')
   const [ocupado, setOcupado] = useState(false)
@@ -95,37 +85,40 @@ export default function Conversa() {
   useLayoutEffect(abrirEspaco, [abrirEspaco, mensagens])
   useEffect(() => () => pararSubida.current?.(), [])
 
-  function enviar(texto: string) {
+  function enviar(texto: string, chave?: string) {
     const id = proximoId.current++
-    setMensagens((atuais) => [...atuais, { id, de: 'eu', texto, origem: 'campo' }])
+    setMensagens((atuais) => [...atuais, { id, de: 'eu', texto, chave, origem: 'campo' }])
   }
 
   function aoEnviar(evento: SyntheticEvent) {
     evento.preventDefault()
     const texto = rascunho.trim()
     if (!texto) return
-    enviar(texto)
+    const frase = DESENHO.findIndex((chave) => t(chave) === texto)
+    enviar(texto, DESENHO[frase])
     // deixa pronta a próxima frase do desenho, para testar só com Enter
-    setRascunho(DESENHO[DESENHO.indexOf(texto) + 1] ?? '')
+    const proxima = DESENHO[frase + 1]
+    setRascunho(proxima ? t(proxima) : '')
   }
 
   async function responder() {
     setOcupado(true)
     const id = proximoId.current++
-    const texto = RESPOSTAS[resposta.current++ % RESPOSTAS.length]
+    const chave = RESPOSTAS[resposta.current++ % RESPOSTAS.length]
+    const texto = t(chave)
     setMensagens((a) => [...a, { id, de: 'ela', texto: '', origem: 'broto', digitando: true }])
     await esperar(1800)
-    setMensagens((a) => a.map((m) => (m.id === id ? { ...m, texto, digitando: false } : m)))
+    setMensagens((a) => a.map((m) => (m.id === id ? { ...m, texto, chave, digitando: false } : m)))
     setOcupado(false)
   }
 
   async function repetir() {
     setOcupado(true)
     altura.current = 0
-    setMensagens(INICIO)
+    setMensagens(comecar(t))
     await esperar(500)
     for (const frase of DESENHO) {
-      enviar(frase)
+      enviar(t(frase), frase)
       await esperar(1100)
     }
     setOcupado(false)
@@ -139,26 +132,40 @@ export default function Conversa() {
 
   return (
     <div className="mesa">
-      <section className="chat" aria-label="Conversa com Ana">
+      <section
+        className="chat"
+        aria-label={t('chat-liquido.conversa-rotulo')}
+        {...oculto('chat-liquido.conversa-rotulo')}
+      >
         <header className="chat-topo">
-          <Text as="h2" variant="h4">
-            Ana
+          <Text as="h2" variant="h4" {...m('chat-liquido.contato')}>
+            {t('chat-liquido.contato')}
           </Text>
-          <Text variant="muted-sm" role="status">
-            {digitando ? 'digitando' : 'na conversa'}
+          <Text
+            variant="muted-sm"
+            role="status"
+            {...m(digitando ? 'chat-liquido.estado.digitando' : 'chat-liquido.estado.na-conversa')}
+          >
+            {t(digitando ? 'chat-liquido.estado.digitando' : 'chat-liquido.estado.na-conversa')}
           </Text>
         </header>
-        {/* recebe foco para rolar com o teclado */}
-        {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
-        <div className="rolo" ref={rolo} role="log" aria-label="Mensagens" tabIndex={0}>
+        {/* a barra passa por cima das mensagens: elas não pulam quando a conversa
+            começa a rolar (Laboratório → Estrutura → Barra de rolagem) */}
+        <ScrollArea
+          className="rolo-area"
+          role="log"
+          aria-label={t('chat-liquido.mensagens-rotulo')}
+          {...oculto('chat-liquido.mensagens-rotulo')}
+          viewportRef={rolo}
+        >
           <div className="conteudo" ref={conteudo}>
             {agrupar(mensagens).map((grupo) => (
               <Grupo
                 key={grupo[0].id}
                 lado={grupo[0].de}
-                nome={grupo[0].de === 'eu' ? 'Você' : 'Ana'}
+                nome={t(grupo[0].de === 'eu' ? 'chat-liquido.voce' : 'chat-liquido.contato')}
                 mensagens={grupo}
-                raio={Number(canto)}
+                raio={raios[canto]}
                 curva={curva}
                 campo={campo}
                 aoSair={tirar}
@@ -166,17 +173,23 @@ export default function Conversa() {
               />
             ))}
           </div>
-        </div>
+        </ScrollArea>
         <form className="compor" onSubmit={aoEnviar}>
           <div className="campo" ref={campo}>
             <input
-              aria-label="Mensagem"
-              placeholder="Mensagem"
+              aria-label={t('chat-liquido.campo')}
+              placeholder={t('chat-liquido.campo')}
+              {...oculto('chat-liquido.campo')}
               autoComplete="off"
               value={rascunho}
               onChange={(e) => setRascunho(e.target.value)}
             />
-            <Button type="submit" className="enviar" aria-label="Enviar">
+            <Button
+              type="submit"
+              className="enviar"
+              aria-label={t('chat-liquido.enviar')}
+              {...oculto('chat-liquido.enviar')}
+            >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 19V5M6 11l6-6 6 6" />
               </svg>
@@ -187,38 +200,54 @@ export default function Conversa() {
 
       <div className="controles">
         <Stack gap={3}>
-          <Button onClick={repetir} disabled={ocupado} focusableWhenDisabled>
-            Repetir a conversa
+          <Button
+            onClick={repetir}
+            disabled={ocupado}
+            focusableWhenDisabled
+            {...m('chat-liquido.repetir')}
+          >
+            {t('chat-liquido.repetir')}
           </Button>
-          <Button variant="outline" onClick={responder} disabled={ocupado} focusableWhenDisabled>
-            Ana responde
+          <Button
+            variant="outline"
+            onClick={responder}
+            disabled={ocupado}
+            focusableWhenDisabled
+            {...m('chat-liquido.responder')}
+          >
+            {t('chat-liquido.responder')}
           </Button>
           <Button
             variant="outline"
             onClick={apagar}
             disabled={ocupado || !mensagens.length || mensagens.some((m) => m.saindo)}
             focusableWhenDisabled
+            {...m('chat-liquido.apagar')}
           >
-            Apagar a última
+            {t('chat-liquido.apagar')}
           </Button>
         </Stack>
         <Stack gap={2}>
-          <Text as="span" variant="h4" id="canto">
-            Canto
+          <Text as="span" variant="h4" id="canto" {...m('chat-liquido.canto')}>
+            {t('chat-liquido.canto')}
           </Text>
-          <ToggleGroup.Root
+          <ToggleGroup.Root<Canto>
             attached
             aria-labelledby="canto"
             value={[canto]}
             onValueChange={([v]) => v && setCanto(v)}
           >
-            <ToggleGroup.Item value="4">4 px</ToggleGroup.Item>
-            <ToggleGroup.Item value="12">12 px</ToggleGroup.Item>
+            {/* os tokens do sistema, com o valor da marca em uso */}
+            {CANTOS.map((c) => (
+              <ToggleGroup.Item key={c} value={c} data-dado>
+                {c} · {raios[c]} px
+              </ToggleGroup.Item>
+            ))}
           </ToggleGroup.Root>
         </Stack>
         <Stack gap={2}>
-          <Text as="span" variant="h4" id="curva">
-            Curva do degrau
+          <Text as="span" variant="h4" id="curva" {...m('chat-liquido.curva')}>
+            {t('chat-liquido.curva')}
           </Text>
           <ToggleGroup.Root<Curva>
             attached
@@ -226,16 +255,16 @@ export default function Conversa() {
             value={[curva]}
             onValueChange={([v]) => v && setCurva(v)}
           >
-            {CURVAS.map(({ valor, nome }) => (
-              <ToggleGroup.Item key={valor} value={valor}>
-                {nome}
+            {CURVAS.map(({ valor, chave }) => (
+              <ToggleGroup.Item key={valor} value={valor} {...m(chave)}>
+                {t(chave)}
               </ToggleGroup.Item>
             ))}
           </ToggleGroup.Root>
         </Stack>
         <Stack gap={2}>
-          <Text as="span" variant="h4" id="velocidade">
-            Velocidade
+          <Text as="span" variant="h4" id="velocidade" {...m('chat-liquido.velocidade')}>
+            {t('chat-liquido.velocidade')}
           </Text>
           <ToggleGroup.Root
             attached
@@ -247,64 +276,15 @@ export default function Conversa() {
               ritmo.escala = v === 'lenta' ? 0.2 : 1
             }}
           >
-            <ToggleGroup.Item value="normal">Normal</ToggleGroup.Item>
-            <ToggleGroup.Item value="lenta">Lenta</ToggleGroup.Item>
+            <ToggleGroup.Item value="normal" {...m('chat-liquido.velocidade.normal')}>
+              {t('chat-liquido.velocidade.normal')}
+            </ToggleGroup.Item>
+            <ToggleGroup.Item value="lenta" {...m('chat-liquido.velocidade.lenta')}>
+              {t('chat-liquido.velocidade.lenta')}
+            </ToggleGroup.Item>
           </ToggleGroup.Root>
         </Stack>
       </div>
-    </div>
-  )
-}
-
-/** As três regras lado a lado: no tamanho real e com lente de aumento. */
-export function Curvas() {
-  const mensagens = DEGRAUS.map((texto, id): Mensagem => ({ id, de: 'eu', texto }))
-  return (
-    <div className="curvas">
-      {CURVAS.map(({ valor, nome, regra }) => (
-        <div key={valor}>
-          <Text as="h3" variant="h4">
-            {nome}
-          </Text>
-          <Text variant="muted-sm" as="p">
-            {regra}
-          </Text>
-          <div className="amostra">
-            <Grupo
-              lado="eu"
-              nome={`Curva: ${nome}`}
-              raio={12}
-              curva={valor}
-              mensagens={mensagens}
-            />
-          </div>
-          <div className="lente" aria-hidden="true">
-            <div className="amostra">
-              <Grupo lado="eu" nome={nome} raio={12} curva={valor} mensagens={mensagens} />
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
-  )
-}
-
-/** Os seis quadros do desenho original, parados. */
-export function Quadros() {
-  return (
-    <div className="quadros">
-      {[4, 12].flatMap((raio) =>
-        [1, 2, 3].map((n) => (
-          <div className="quadro" key={`${raio}-${n}`}>
-            <Grupo
-              lado="eu"
-              nome={`${n} de 3, canto de ${raio} px`}
-              raio={raio}
-              mensagens={DESENHO.slice(0, n).map((texto, id) => ({ id, de: 'eu', texto }))}
-            />
-          </div>
-        )),
-      )}
     </div>
   )
 }

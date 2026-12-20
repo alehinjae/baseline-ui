@@ -1,0 +1,32 @@
+---
+import Laboratorio from '../../layouts/Laboratorio.astro'
+import { categorias, enderecoDaCategoria, type Categoria } from '../../lib/laboratorio'
+import { caminho, textos, type Idioma } from '../../textos'
+import ListaDeTestes from '../ListaDeTestes.astro'
+
+interface Props {
+  categoria: Categoria['id']
+  idioma: Idioma
+}
+const { idioma } = Astro.props
+const { id, chave } = categorias.find((c) => c.id === Astro.props.categoria)!
+const { t, m } = textos(idioma)
+---
+
+<Laboratorio
+  tituloChave={chave}
+  descricaoChave={`${chave}.resumo`}
+  atual={enderecoDaCategoria(id)}
+  idioma={idioma}
+>
+  <header class="pagina-topo">
+    <p class="nota">
+      <a href={caminho(idioma, '/laboratorio/')} {...m('laboratorio.voltar')}
+        >{t('laboratorio.voltar')}</a
+      >
+    </p>
+    <h1 {...m(chave)}>{t(chave)}</h1>
+    <p class="resumo" {...m(`${chave}.resumo`)}>{t(`${chave}.resumo`)}</p>
+  </header>
+  <ListaDeTestes categoria={id} titulo="h2" idioma={idioma} />
+</Laboratorio>

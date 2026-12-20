@@ -1,0 +1,27 @@
+---
+import Conversa from '../../laboratorio/chat-liquido/Conversa'
+import '../../laboratorio/chat-liquido/chat.css'
+import Experimento from '../../layouts/Experimento.astro'
+import { dicionario, textos, type Idioma } from '../../textos'
+import T from '../T.astro'
+
+interface Props {
+  idioma: Idioma
+}
+const { idioma } = Astro.props
+const { t, m } = textos(idioma)
+---
+
+<Experimento slug="chat-liquido" idioma={idioma}>
+  <Conversa client:load textos={dicionario(idioma, 'chat-liquido', 'curva-entre-formas.curva')} />
+
+  <section>
+    <h2 {...m('laboratorio.falta-titulo')}>{t('laboratorio.falta-titulo')}</h2>
+    <ul class="marcada texto">
+      <T as="li" chave="chat-liquido.falta.canto" idioma={idioma} />
+      <T as="li" chave="chat-liquido.falta.mola" idioma={idioma} />
+      <T as="li" chave="chat-liquido.falta.contraste" idioma={idioma} />
+      <T as="li" chave="chat-liquido.falta.testar" idioma={idioma} />
+    </ul>
+  </section>
+</Experimento>

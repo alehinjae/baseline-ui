@@ -10,10 +10,14 @@ produto poderia usar algo que ainda vai mudar.
 
 ## Decisão
 
-Protótipos ficam no site, em `/laboratorio/`. Cada um tem uma entrada em
-`site/src/lib/laboratorio.ts`, uma página em `site/src/pages/laboratorio/` e o código em
-`site/src/laboratorio/<slug>/`. O estado é um de três: testando, aprovado ou descartado.
+Protótipos ficam no site, em `/laboratorio/<categoria>/<slug>/`. Cada um tem uma entrada em
+`site/src/lib/laboratorio.ts`, uma página em `site/src/pages/laboratorio/<categoria>/` e o
+código em `site/src/laboratorio/`. O estado é um de três: testando, aprovado ou descartado.
 
+- Cada página testa uma coisa só, com os dados de exemplo de que ela precisa. Uma parte que
+  se decide sozinha, como a curva do chat, ganha a própria página.
+- As categorias ficam no mesmo arquivo. A navegação lateral, a página da categoria e os testes
+  do site saem dele; uma categoria nova nasce junto com o primeiro teste dela.
 - `src/` nunca importa nada do laboratório, e o laboratório não entra no manifest nem no MCP.
 - Um protótipo usa os componentes e os tokens do baseline-ui. Um valor solto é permitido,
   mas a página diz o que falta resolver antes de virar componente.

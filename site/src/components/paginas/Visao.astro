@@ -1,0 +1,124 @@
+---
+import { Badge } from 'baseline-ui'
+import Base from '../../layouts/Base.astro'
+import { componentes } from '../../lib/dados'
+import { textos, type Idioma } from '../../textos'
+import T from '../T.astro'
+
+interface Props {
+  idioma: Idioma
+}
+const { idioma } = Astro.props
+const { t, m } = textos(idioma)
+
+// use-render só troca a tag: não traz comportamento
+const comMotor = componentes.filter((c) => c.base && !c.base.endsWith('/use-render')).length
+
+const cores = { pronta: 'green', parcial: 'orange', ideia: 'gray' } as const
+
+// De cima para baixo, como uma construção: a base fica no fim.
+const planos = [
+  {
+    id: 'liquido',
+    camadas: [
+      { numero: 6, id: 'efeitos', situacao: 'ideia' },
+      { numero: 5, id: 'material', situacao: 'ideia' },
+      { numero: 4, id: 'movimento', situacao: 'parcial' },
+      { numero: 3, id: 'tokens', situacao: 'pronta' },
+    ],
+  },
+  {
+    id: 'solido',
+    camadas: [
+      { numero: 2, id: 'estado', situacao: 'pronta' },
+      { numero: 1, id: 'comportamento', situacao: 'pronta' },
+    ],
+  },
+] as const
+
+const [linha1, linha2] = t('visao.titulo').split(/(?<=,) /)
+const acordo = ['foco', 'legivel', 'movimento', 'simples', 'peso', 'falha'] as const
+---
+
+<Base
+  titulo={t('visao.aba')}
+  tituloChave="visao.aba"
+  descricao={t('visao.buscadores')}
+  descricaoChave="visao.buscadores"
+  secao="visao"
+  idioma={idioma}
+>
+  <article class="visao">
+    <div class="abertura">
+      <h1 {...m('visao.titulo')}>{linha1}<br />{linha2}</h1>
+      <T chave="visao.abertura" idioma={idioma} />
+    </div>
+
+    <section>
+      <h2 {...m('visao.camadas.titulo')}>{t('visao.camadas.titulo')}</h2>
+      <T class="texto" chave="visao.camadas.texto" idioma={idioma} />
+
+      <div class="planos">
+        {
+          planos.map((plano) => (
+            <section class="plano" data-plano={plano.id} aria-labelledby={`plano-${plano.id}`}>
+              <header>
+                <h3 id={`plano-${plano.id}`} {...m(`visao.${plano.id}.nome`)}>
+                  {t(`visao.${plano.id}.nome`)}
+                </h3>
+                <p {...m(`visao.${plano.id}.resumo`)}>{t(`visao.${plano.id}.resumo`)}</p>
+              </header>
+              <ol reversed start={plano.camadas[0].numero}>
+                {plano.camadas.map((camada) => (
+                  <li>
+                    <span class="camada-numero" aria-hidden="true" data-dado>
+                      {camada.numero}
+                    </span>
+                    <div class="camada-nome">
+                      <h4 {...m(`visao.${camada.id}.nome`)}>{t(`visao.${camada.id}.nome`)}</h4>
+                      <p {...m(`visao.${camada.id}.o-que`)}>{t(`visao.${camada.id}.o-que`)}</p>
+                    </div>
+                    <p class="camada-hoje" {...m(`visao.${camada.id}.hoje`)}>
+                      {t(`visao.${camada.id}.hoje`, { n: comMotor })}
+                    </p>
+                    <Badge variant={cores[camada.situacao]} {...m(`visao.situacao.${camada.situacao}`)}>
+                      {t(`visao.situacao.${camada.situacao}`)}
+                    </Badge>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))
+        }
+      </div>
+    </section>
+
+    <section>
+      <h2 {...m('visao.ia.titulo')}>{t('visao.ia.titulo')}</h2>
+      <div class="texto">
+        <T chave="visao.ia.risco" idioma={idioma} />
+        <T chave="visao.ia.hoje" idioma={idioma} />
+      </div>
+    </section>
+
+    <section>
+      <h2 {...m('visao.acordo.titulo')}>{t('visao.acordo.titulo')}</h2>
+      <T class="texto" chave="visao.acordo.texto" idioma={idioma} />
+      <ul class="marcada texto">
+        {acordo.map((chave) => <li {...m(`visao.acordo.${chave}`)}>{t(`visao.acordo.${chave}`)}</li>)}
+      </ul>
+    </section>
+
+    <section>
+      <h2 {...m('visao.durar.titulo')}>{t('visao.durar.titulo')}</h2>
+      <div class="texto">
+        <T chave="visao.durar.contrato" idioma={idioma} />
+        <T
+          chave="visao.durar.motor"
+          idioma={idioma}
+          valores={{ n: comMotor, total: componentes.length }}
+        />
+      </div>
+    </section>
+  </article>
+</Base>

@@ -1,0 +1,17 @@
+---
+import { Curvas } from '../../laboratorio/chat-liquido/Curvas'
+import '../../laboratorio/chat-liquido/chat.css'
+import Experimento from '../../layouts/Experimento.astro'
+import { dicionario, type Idioma } from '../../textos'
+import T from '../T.astro'
+
+interface Props {
+  idioma: Idioma
+}
+const { idioma } = Astro.props
+---
+
+<Experimento slug="curva-entre-formas" idioma={idioma}>
+  <Curvas client:load textos={dicionario(idioma, 'curva-entre-formas')} />
+  <T class="texto" chave="curva-entre-formas.conclusao" idioma={idioma} />
+</Experimento>

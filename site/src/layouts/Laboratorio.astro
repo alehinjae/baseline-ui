@@ -1,0 +1,46 @@
+---
+import NavegacaoDoLaboratorio from '../components/NavegacaoDoLaboratorio.astro'
+import { textos, type Idioma } from '../textos'
+import Base from './Base.astro'
+
+interface Props {
+  /** chaves do catálogo do título da aba e do texto para buscadores */
+  tituloChave: string
+  descricaoChave: string
+  /** endereço desta página em português, para marcar onde a pessoa está */
+  atual: string
+  idioma: Idioma
+}
+const { tituloChave, descricaoChave, atual, idioma } = Astro.props
+const { t, m, oculto } = textos(idioma)
+---
+
+<Base
+  titulo={t(tituloChave)}
+  tituloChave={tituloChave}
+  descricao={t(descricaoChave)}
+  descricaoChave={descricaoChave}
+  secao="laboratorio"
+  idioma={idioma}
+>
+  <div class="com-lateral">
+    <nav
+      class="lateral"
+      aria-label={t('laboratorio.menu-rotulo')}
+      {...oculto('laboratorio.menu-rotulo')}
+    >
+      <NavegacaoDoLaboratorio atual={atual} idioma={idioma} />
+    </nav>
+    <details class="lateral-celular">
+      <summary {...m('laboratorio.menu-abrir')}>{t('laboratorio.menu-abrir')}</summary>
+      <nav
+        aria-label={t('laboratorio.menu-rotulo-celular')}
+        {...oculto('laboratorio.menu-rotulo-celular')}
+      >
+        <NavegacaoDoLaboratorio atual={atual} idioma={idioma} />
+      </nav>
+    </details>
+
+    <article class="pagina"><slot /></article>
+  </div>
+</Base>
