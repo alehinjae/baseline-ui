@@ -83,6 +83,9 @@ export default function LinhasQueAbrem() {
             >
               <Table.RowHeader>
                 <Table.RowButton aria-expanded={id === aberto}>{cliente}</Table.RowButton>
+                <Text variant="muted-sm" as="div">
+                  Pedido {id}
+                </Text>
               </Table.RowHeader>
               {/* label: o nome da coluna, quando a linha vira cartão */}
               <Table.Cell label="Situação">

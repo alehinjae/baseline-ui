@@ -123,8 +123,10 @@
   height: var(--bl-size-control-md);
 }
 
-/* o botão ocupa a altura da célula sem somar o respiro dela */
-.bl-table .bl-table-row-header:has(> .bl-table-row-button) {
+/* Sozinho na célula, o botão ocupa a altura dela: o respiro passa para dentro dele,
+   e um nome em várias linhas não encosta na borda. Com mais conteúdo, a célula fica
+   com o respiro normal. */
+.bl-table .bl-table-row-header:has(> .bl-table-row-button:only-child) {
   padding-block: 0;
 }
 .bl-table-row-button {
@@ -142,6 +144,9 @@
   background: transparent;
   border: 0;
   cursor: pointer;
+}
+.bl-table-row-button:only-child {
+  padding-block: var(--bl-space-2);
 }
 /* a mesma cor da linha pressionada, também numa linha sem ação própria */
 .bl-table-row-button:active {
@@ -242,8 +247,11 @@
   }
   .bl-table[data-bl-stacked] .bl-table-row > :first-child {
     min-height: var(--bl-size-control-md);
-    padding: 0;
     align-content: center;
+  }
+  /* o cartão já tem o próprio respiro */
+  .bl-table[data-bl-stacked] .bl-table-row-button:only-child {
+    padding-block: var(--bl-space-1);
   }
   .bl-table[data-bl-stacked] .bl-table-group-header {
     padding-inline: 0;

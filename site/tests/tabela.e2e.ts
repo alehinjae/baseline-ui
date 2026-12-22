@@ -156,3 +156,66 @@ for (const largura of [1280, 375]) {
     expect(Math.abs((await altura()) - antes)).toBeLessThanOrEqual(1)
   })
 }
+
+// O título da linha já encostou na borda, com o nome em três linhas ou com uma segunda
+// linha embaixo dele. O respiro é medido no texto: a caixa do botão não conta. Em
+// cartões, o que vem embaixo é o próximo dado, e não a borda.
+for (const { modo, largura, densidade, altura, acima, abaixo } of [
+  { modo: 'tabela', largura: 1000, densidade: 'default', altura: 44, acima: 8, abaixo: 8 },
+  { modo: 'tabela compacta', largura: 1000, densidade: 'compact', altura: 36, acima: 4, abaixo: 4 },
+  { modo: 'cartões', largura: 375, densidade: 'default', altura: 36, acima: 8, abaixo: 4 },
+  {
+    modo: 'cartões compactos',
+    largura: 375,
+    densidade: 'compact',
+    altura: 36,
+    acima: 8,
+    abaixo: 4,
+  },
+]) {
+  test(`o título da linha não encosta na borda: ${modo}`, async ({ page }) => {
+    await page.setViewportSize({ width: largura, height: 800 })
+    await caso(page)
+    await encurtar(page)
+    const medir = (linhasDoNome: string[], segunda?: string) =>
+      page.evaluate(
+        ({ linhasDoNome, segunda, densidade }) => {
+          const caixa = document.querySelector<HTMLElement>('.bl-table')!
+          caixa.dataset.blDensity = densidade
+          const celula = caixa.querySelectorAll('.bl-table-row-header')[1]!
+          const botao = celula.querySelector('button')!
+          botao.innerHTML = linhasDoNome.join('<br>')
+          while (botao.nextSibling) botao.nextSibling.remove()
+          if (segunda) botao.insertAdjacentHTML('afterend', `<span>${segunda}</span>`)
+          const andar = document.createTreeWalker(celula, NodeFilter.SHOW_TEXT)
+          const trecho = document.createRange()
+          const textos: DOMRect[] = []
+          while (andar.nextNode()) {
+            trecho.selectNodeContents(andar.currentNode)
+            textos.push(...trecho.getClientRects())
+          }
+          const { bottom, height } = celula.getBoundingClientRect()
+          return {
+            linhas: textos.length,
+            altura: height,
+            acima:
+              Math.min(...textos.map((t) => t.top)) -
+              celula.parentElement!.getBoundingClientRect().top,
+            abaixo: bottom - Math.max(...textos.map((t) => t.bottom)),
+          }
+        },
+        { linhasDoNome, segunda, densidade },
+      )
+    for (const [nome, medida, linhas] of [
+      ['uma linha', await medir(['Curto']), 1],
+      ['nome em três linhas', await medir(['Um nome', 'que ocupa', 'três linhas']), 3],
+      ['nome e segunda linha', await medir(['Curto'], 'Segunda linha'), 2],
+    ] as const) {
+      expect(medida.linhas, nome).toBe(linhas)
+      expect.soft(medida.acima, `${nome}: espaço acima`).toBeGreaterThanOrEqual(acima)
+      expect.soft(medida.abaixo, `${nome}: espaço abaixo`).toBeGreaterThanOrEqual(abaixo)
+      // o respiro não pode deixar a linha comum mais alta
+      if (linhas === 1) expect(medida.altura, nome).toBe(altura)
+    }
+  })
+}

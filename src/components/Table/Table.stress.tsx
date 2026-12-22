@@ -30,6 +30,8 @@ function Linhas({ stacked = false }: { stacked?: boolean }) {
         <Table.Row onAction={() => {}}>
           <Table.RowHeader>
             <Table.RowButton>{LONG_PHRASE}</Table.RowButton>
+            {/* com uma segunda linha, o texto não pode encostar na borda */}
+            <span>{LONG_WORD}</span>
           </Table.RowHeader>
           <Table.Cell label="Situação">
             <Badge>{LONG_PHRASE}</Badge>
