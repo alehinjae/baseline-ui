@@ -149,7 +149,7 @@ for (const largura of [1280, 375]) {
     await page.setViewportSize({ width: largura, height: 800 })
     await exemplos(page)
     const demo = page.locator('.demo-previa').last()
-    const altura = () => demo.locator('.bl-table').evaluate((el) => el.offsetHeight)
+    const altura = () => demo.locator('.bl-table').evaluate((el: HTMLElement) => el.offsetHeight)
     const antes = await altura()
     await demo.getByRole('button', { name: 'Pronta' }).click()
     await expect(demo.getByRole('rowheader')).toHaveCount(3)
