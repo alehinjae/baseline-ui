@@ -18,12 +18,15 @@
   "todo controle dos casos muda de aparência ao ser pressionado e não guarda a aparência de cursor depois do toque, num celular simulado": "every control in the cases changes its look when pressed and doesn’t keep the hover look after a tap, on a simulated phone",
   "site/tests/resistencia.e2e.ts (ADR 0017)": "site/tests/resistencia.e2e.ts (ADR 0017)",
   "Alvo do dedo": "Touch target",
-  "em tela de toque, botão, aba, campo, opção de lista, título de Accordion, Chip, botão de fechar, Checkbox e Switch têm pelo menos 44px de altura e de largura, em qualquer marca": "on touch screens, button, tab, field, list option, Accordion title, Chip, close button, Checkbox and Switch are at least 44px tall and wide, in any brand",
+  "em tela de toque, botão, aba, campo, opção de lista, título de Accordion, Chip, botão de fechar, botão de linha da Table, Checkbox e Switch têm pelo menos 44px de altura e de largura, em qualquer marca": "on touch screens, button, tab, field, list option, Accordion title, Chip, close button, Table row button, Checkbox and Switch are at least 44px tall and wide, in any brand",
   "site/tests/resistencia.e2e.ts; a altura vem de src/tokens.css (Spec 0011)": "site/tests/resistencia.e2e.ts; the height comes from src/tokens.css (Spec 0011)",
   "Letra do campo no celular": "Field text on phones",
   "o texto do campo tem pelo menos 16px em telas de toque, para o iPhone não ampliar a página": "field text is at least 16px on touch screens, so the iPhone doesn’t zoom in on the page",
   "site/tests/resistencia.e2e.ts (ADR 0017); o tamanho é medido, o iPhone em si não foi testado": "site/tests/resistencia.e2e.ts (ADR 0017); the size is measured, but the iPhone itself wasn’t tested",
   "Área de toque": "Touch area",
   "44x44px de área de toque mínima (padrão AAA / Apple HIG), mesmo com o trilho visualmente menor": "44x44px minimum touch area (AAA / Apple HIG standard), even when the track looks smaller",
-  "site/tests/garantias.e2e.ts (ADR 0010)": "site/tests/garantias.e2e.ts (ADR 0010)"
+  "site/tests/garantias.e2e.ts (ADR 0010)": "site/tests/garantias.e2e.ts (ADR 0010)",
+  "Tabela em cartões": "Table as cards",
+  "quando as linhas viram cartões, o Chrome continua entregando ao leitor de tela a tabela, o nome dela e os cabeçalhos de coluna e de linha": "when rows become cards, Chrome still gives screen readers the table, its name, and the column and row headers",
+  "site/tests/tabela.e2e.ts (Spec 0018); a árvore de acessibilidade é medida, os leitores de tela em si não foram testados": "site/tests/tabela.e2e.ts (Spec 0018); the accessibility tree is measured, but screen readers themselves weren’t tested"
 }

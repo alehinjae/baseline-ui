@@ -26,6 +26,7 @@ export * as Switch from './components/Switch/Switch'
 export * as Tabs from './components/Tabs/Tabs'
 export * as Accordion from './components/Accordion/Accordion'
 export * as Progress from './components/Progress/Progress'
+export * as Table from './components/Table/Table'
 
 export { Checkbox } from './components/Checkbox/Checkbox'
 export type { CheckboxProps } from './components/Checkbox/Checkbox'

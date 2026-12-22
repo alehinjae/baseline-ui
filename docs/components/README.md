@@ -1,6 +1,6 @@
 <!-- ARQUIVO GERADO — não edite à mão. Fonte: baseline.manifest.json. -->
 
-# Componentes (34)
+# Componentes (35)
 
 | Componente                            | Para que serve                                                                                    |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------- |
@@ -35,6 +35,7 @@
 | [Spinner](./Spinner.md)               | Indica espera sem previsão de término.                                                            |
 | [Stack](./Stack.md)                   | Empilha elementos em coluna ou linha, com espaço igual entre eles.                                |
 | [Switch](./Switch.md)                 | Liga ou desliga uma configuração, com efeito imediato.                                            |
+| [Table](./Table.md)                   | Dados em linhas e colunas, para comparar, com linhas que podem abrir algo e virar cartões.        |
 | [Tabs](./Tabs.md)                     | Alterna entre seções do mesmo assunto, mostrando uma por vez.                                     |
 | [Text](./Text.md)                     | Todo texto da interface: títulos, parágrafos e legendas.                                          |
 | [ToggleGroup](./ToggleGroup.md)       | Mostra poucas opções lado a lado, para marcar uma ou várias.                                      |
@@ -65,6 +66,5 @@ Nomes comuns em outras bibliotecas que o baseline-ui **não** exporta.
 | `Menu`             | Ainda não existe. Use o componente do seu produto, vestido com os tokens `--bl-*`. |
 | `Tooltip`          | Use Popover com `openOnHover`: também abre com o toque.                            |
 | `Toast`            | Ainda não existe. Para mensagens na própria tela, use Alert.                       |
-| `Table`            | Ainda não existe. Use `<table>` com os tokens `--bl-*`.                            |
 | `Slider`           | Para passar imagens, use Carousel. Para escolher um número, use NumberField.       |
 | `Lightbox`         | Use ImageViewer.                                                                   |

@@ -1,0 +1,280 @@
+/* A caixa de fora. Enquanto a tabela cabe, ela não rola, e o cabeçalho preso
+   acompanha a página; quando não cabe, a rolagem fica aqui dentro (ADR 0031). */
+.bl-table {
+  position: relative;
+  /* a camada do cabeçalho preso vale só aqui dentro */
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 100%;
+  overflow: auto;
+  font-family: var(--bl-font-sans);
+  font-size: var(--bl-font-size-md);
+  line-height: var(--bl-line-height-normal);
+  color: var(--bl-color-text);
+}
+.bl-table[data-bl-overflow='none'] {
+  overflow: visible;
+}
+.bl-table[data-bl-stacked] {
+  container-type: inline-size;
+}
+.bl-table:focus-visible {
+  outline: var(--bl-focus-ring-width) solid var(--bl-color-accent);
+  outline-offset: var(--bl-focus-ring-offset);
+}
+.bl-table-element {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.bl-table-caption {
+  padding-block-end: var(--bl-space-3);
+  font-weight: var(--bl-font-weight-semibold);
+  text-align: start;
+}
+/* só para leitores de tela */
+.bl-table-caption[data-bl-hidden],
+.bl-table-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.bl-table-head,
+.bl-table-row-header,
+.bl-table-cell,
+.bl-table-group-header {
+  box-sizing: border-box;
+  padding: var(--bl-space-2) var(--bl-space-3);
+  text-align: start;
+  border-block-end: 1px solid var(--bl-color-border);
+}
+/* numa célula, height é a altura mínima */
+.bl-table-row-header,
+.bl-table-cell {
+  height: var(--bl-size-control-lg);
+}
+.bl-table-head[data-bl-align='end'],
+.bl-table-row-header[data-bl-align='end'],
+.bl-table-cell[data-bl-align='end'] {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.bl-table-head {
+  font-size: var(--bl-font-size-sm);
+  font-weight: var(--bl-font-weight-semibold);
+  color: var(--bl-color-text-muted);
+  vertical-align: bottom;
+}
+.bl-table-row-header {
+  font-weight: var(--bl-font-weight-medium);
+}
+.bl-table-group-header {
+  padding-block-start: var(--bl-space-5);
+  font-size: var(--bl-font-size-sm);
+  font-weight: var(--bl-font-weight-semibold);
+  color: var(--bl-color-text-muted);
+}
+.bl-table-empty-cell {
+  padding: 0 var(--bl-space-3);
+}
+/* a última linha não precisa de separador */
+.bl-table-element > :last-child > .bl-table-row:last-child > * {
+  border-block-end: 0;
+}
+.bl-table-cell-label {
+  display: none;
+}
+.bl-table-cell-content {
+  min-width: 0;
+}
+
+/* Embaixo de uma barra fixa do produto, ele define --table-header-offset. */
+.bl-table[data-bl-sticky-header] .bl-table-head {
+  position: sticky;
+  inset-block-start: var(--table-header-offset, 0px);
+  z-index: var(--bl-layer-header);
+  background: var(--bl-color-bg);
+}
+/* o foco que sobe a página não para embaixo do cabeçalho preso */
+.bl-table[data-bl-sticky-header]
+  .bl-table-body
+  :is(a, button, input, select, textarea, [tabindex]) {
+  scroll-margin-block: calc(var(--table-header-offset, 0px) + var(--bl-space-8)) var(--bl-space-2);
+}
+
+.bl-table[data-bl-density='compact'] {
+  font-size: var(--bl-font-size-sm);
+}
+.bl-table[data-bl-density='compact']
+  :is(.bl-table-head, .bl-table-row-header, .bl-table-cell, .bl-table-group-header) {
+  padding-block-end: var(--bl-space-1);
+  padding-inline: var(--bl-space-2);
+}
+.bl-table[data-bl-density='compact'] :is(.bl-table-head, .bl-table-row-header, .bl-table-cell) {
+  padding-block-start: var(--bl-space-1);
+}
+/* no toque, control-md vira 44px sozinho */
+.bl-table[data-bl-density='compact'] :is(.bl-table-row-header, .bl-table-cell) {
+  height: var(--bl-size-control-md);
+}
+
+/* Sozinho na célula, o botão ocupa a altura dela: o respiro passa para dentro dele,
+   e um nome em várias linhas não encosta na borda. Com mais conteúdo, a célula fica
+   com o respiro normal. */
+.bl-table .bl-table-row-header:has(> .bl-table-row-button:only-child) {
+  padding-block: 0;
+}
+.bl-table-row-button {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: var(--bl-size-control-md);
+  min-height: var(--bl-size-control-md);
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  /* em bloco, e não anywhere: um nome longo não pode espremer a coluna */
+  overflow-wrap: break-word;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.bl-table-row-button:only-child {
+  padding-block: var(--bl-space-2);
+}
+/* a mesma cor da linha pressionada, também numa linha sem ação própria */
+.bl-table-row-button:active {
+  background: var(--bl-color-border);
+}
+
+.bl-table-row {
+  transition: background-color var(--bl-duration-fast) var(--bl-easing-standard);
+}
+.bl-table-row[data-bl-interactive] {
+  cursor: pointer;
+}
+.bl-table-row[data-bl-selected] {
+  background: var(--bl-color-bg-subtle);
+}
+@media (hover: hover) and (pointer: fine) {
+  .bl-table-row[data-bl-interactive]:hover {
+    background: var(--bl-color-bg-subtle);
+  }
+  .bl-table-row[data-bl-interactive]:hover .bl-table-row-button {
+    text-decoration: underline;
+  }
+}
+/* um link ou botão dentro da linha tem a própria resposta: a linha não pisca junto */
+.bl-table-row[data-bl-interactive]:active:not(
+    :has(:is(a, button, input, select, textarea, label):not(.bl-table-row-button):active)
+  ) {
+  background: var(--bl-color-border);
+}
+/* Selecionada também tem a barra: a cor de fundo sozinha não basta. É uma borda,
+   e não um fundo, para continuar visível nas cores forçadas do sistema. */
+.bl-table-row[data-bl-selected] > :first-child {
+  position: relative;
+}
+.bl-table-row[data-bl-selected] > :first-child::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-inline-start: var(--bl-space-1) solid var(--bl-color-accent);
+}
+
+/* O anel de foco envolve a linha toda. O do botão só sai quando o da linha
+   aparece: sem suporte a :has(), fica o do botão. */
+.bl-table-row-button:focus-visible,
+.bl-table-row:has(.bl-table-row-button:focus-visible) {
+  outline: var(--bl-focus-ring-width) solid var(--bl-color-accent);
+  outline-offset: calc(var(--bl-focus-ring-width) * -1);
+}
+.bl-table-row:has(.bl-table-row-button:focus-visible) .bl-table-row-button {
+  outline: none;
+}
+
+/* Cada linha vira um cartão quando a caixa recebeu pouca largura (ADR 0022). */
+@container (width < 640px) {
+  .bl-table[data-bl-stacked]
+    :is(
+      .bl-table-element,
+      .bl-table-caption:not([data-bl-hidden]),
+      .bl-table-header,
+      .bl-table-body,
+      .bl-table-loading,
+      .bl-table-empty,
+      tr,
+      th,
+      td
+    ) {
+    display: block;
+    height: auto;
+  }
+  /* os nomes das colunas aparecem em cada valor; aqui, só para leitores de tela */
+  .bl-table[data-bl-stacked] .bl-table-header {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .bl-table[data-bl-stacked] .bl-table-header .bl-table-row,
+  .bl-table[data-bl-stacked] .bl-table-head {
+    position: static;
+    padding: 0;
+    border: 0;
+  }
+  .bl-table[data-bl-stacked] .bl-table-row {
+    padding: var(--bl-space-2) var(--bl-space-3);
+    border: 1px solid var(--bl-color-border);
+    border-radius: var(--bl-radius-md);
+  }
+  .bl-table[data-bl-stacked] tr + .bl-table-row,
+  .bl-table[data-bl-stacked] tbody + tbody > .bl-table-row:first-child {
+    margin-block-start: var(--bl-space-3);
+  }
+  .bl-table[data-bl-stacked] :is(.bl-table-row-header, .bl-table-cell) {
+    padding: var(--bl-space-1) 0;
+    text-align: start;
+    border: 0;
+  }
+  .bl-table[data-bl-stacked] .bl-table-row > :first-child {
+    min-height: var(--bl-size-control-md);
+    align-content: center;
+  }
+  /* o cartão já tem o próprio respiro */
+  .bl-table[data-bl-stacked] .bl-table-row-button:only-child {
+    padding-block: var(--bl-space-1);
+  }
+  .bl-table[data-bl-stacked] .bl-table-group-header {
+    padding-inline: 0;
+    border: 0;
+  }
+  .bl-table[data-bl-stacked] .bl-table-empty-cell {
+    padding: 0;
+  }
+  .bl-table[data-bl-stacked] .bl-table-cell[data-bl-labelled] {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--bl-space-3);
+  }
+  .bl-table[data-bl-stacked] .bl-table-cell-label {
+    display: block;
+    color: var(--bl-color-text-muted);
+  }
+  /* a barra fica na borda do cartão, sem empurrar o texto */
+  .bl-table[data-bl-stacked] .bl-table-row[data-bl-selected] {
+    padding-inline-start: calc(var(--bl-space-3) - var(--bl-space-1) + 1px);
+    border-inline-start: var(--bl-space-1) solid var(--bl-color-accent);
+  }
+  .bl-table[data-bl-stacked] .bl-table-row[data-bl-selected] > :first-child::before {
+    content: none;
+  }
+}

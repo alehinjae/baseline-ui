@@ -1,7 +1,7 @@
 {
   "$description": "Contrato legível por máquina do baseline-ui. Descreve cada componente — partes, variantes, estados e tokens consumidos — para que uma ferramenta (script, MCP do Figma, plugin) consiga reconstruir a biblioteca como componentes/Variables no Figma sem ler o código-fonte. Mantido à mão junto com cada componente; o build falha se ele divergir do que src/ exporta (scripts/check-manifest.mjs). Ver ADR 0005 e docs/figma/mapeamento-figma.md.",
   "name": "baseline-ui",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "conventions": {
     "cssVarPrefix": "--bl-",
     "cssClassPrefix": "bl-",
@@ -99,10 +99,6 @@
     {
       "name": "Toast",
       "instead": "Ainda não existe. Para mensagens na própria tela, use Alert."
-    },
-    {
-      "name": "Table",
-      "instead": "Ainda não existe. Use `<table>` com os tokens `--bl-*`."
     },
     {
       "name": "Slider",
@@ -3195,6 +3191,243 @@
         "color.accent",
         "focus-ring.width",
         "focus-ring.offset"
+      ]
+    },
+    "Table": {
+      "kind": "compound",
+      "base": null,
+      "usage": {
+        "summary": "Dados em linhas e colunas, para comparar, com linhas que podem abrir algo e virar cartões.",
+        "useWhen": [
+          "A pessoa compara o mesmo dado entre vários itens, como valor, data ou situação.",
+          "Cada item tem três ou mais dados, e as colunas ajudam a achar o que procura."
+        ],
+        "avoidWhen": [
+          {
+            "when": "Cada item se lê sozinho, com imagem ou texto livre.",
+            "instead": "Use Card dentro de Grid.",
+            "component": "Card"
+          },
+          {
+            "when": "Serve só para alinhar partes da tela.",
+            "instead": "Use Grid ou Stack.",
+            "component": "Grid"
+          },
+          {
+            "when": "São títulos que abrem o próprio conteúdo.",
+            "instead": "Use Accordion.",
+            "component": "Accordion"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Dê nome à tabela com `caption`. Se o título já está na página, use `captionHidden` ou `aria-labelledby`."
+          },
+          {
+            "level": "must",
+            "rule": "A primeira célula de cada linha é o `Table.RowHeader`, com o que identifica o item."
+          },
+          {
+            "level": "must",
+            "rule": "Linha com `onAction` precisa de um `Table.RowButton` no `RowHeader`: é por ele que o teclado e o leitor de tela chegam à ação. Não repita a ação no `onClick` dele."
+          },
+          {
+            "level": "must",
+            "rule": "Com `stacked`, dê `label` a cada `Table.Cell` com um dado: o cabeçalho some nos cartões. Não ponha controles no cabeçalho."
+          },
+          {
+            "level": "must",
+            "rule": "Coluna sem título à vista, como a de botões, leva `labelHidden` no `Table.Head`, com o nome dentro."
+          },
+          {
+            "level": "must",
+            "rule": "`Table.Loading` e `Table.Empty` entram no lugar do `Table.Body`, e `columns` é o número de colunas da tabela."
+          },
+          {
+            "level": "should",
+            "rule": "Alinhe números com `align=\"end\"`, no `Table.Head` e no `Table.Cell`."
+          },
+          {
+            "level": "should",
+            "rule": "`stickyHeader` acompanha a página só enquanto a tabela cabe na largura. Se ela rolar para o lado, dê `max-height` à caixa, por `className` ou `style`: o cabeçalho fica preso dentro dela."
+          },
+          {
+            "level": "should",
+            "rule": "Embaixo de uma barra fixa do produto, defina `--table-header-offset` com a altura dela."
+          },
+          {
+            "level": "should",
+            "rule": "Quando a linha abre um detalhe na mesma página, ponha `aria-expanded` no `Table.RowButton`."
+          },
+          {
+            "level": "should",
+            "rule": "Defina a largura das colunas no `Table.Head` se elas não podem mudar quando os dados chegam."
+          }
+        ],
+        "keyboard": [
+          {
+            "keys": "Tab",
+            "action": "Vai ao próximo botão de linha ou controle. Se a tabela rola para o lado, passa antes por ela."
+          },
+          {
+            "keys": "↑ e ↓",
+            "action": "No botão de uma linha, vão ao da linha vizinha. Com o foco na tabela que rola, rolam a área."
+          },
+          {
+            "keys": "← e →",
+            "action": "Com o foco na tabela que rola, rolam para o lado."
+          },
+          {
+            "keys": "Enter ou Espaço",
+            "action": "Faz a ação da linha."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Linhas que abrem",
+            "file": "examples/Table/linhas-que-abrem.tsx"
+          },
+          {
+            "title": "Em grupos",
+            "file": "examples/Table/em-grupos.tsx"
+          },
+          {
+            "title": "Carregando e vazia",
+            "file": "examples/Table/carregando-e-vazia.tsx"
+          }
+        ]
+      },
+      "parts": {
+        "Root": {
+          "styled": true,
+          "cssClass": "bl-table",
+          "note": "a caixa de fora; `className` e `style` vão para ela, e o resto para o `<table>`"
+        },
+        "Header": {
+          "styled": true,
+          "cssClass": "bl-table-header"
+        },
+        "Body": {
+          "styled": true,
+          "cssClass": "bl-table-body"
+        },
+        "Row": {
+          "styled": true,
+          "cssClass": "bl-table-row",
+          "note": "`onAction` faz a linha toda responder ao clique"
+        },
+        "Head": {
+          "styled": true,
+          "cssClass": "bl-table-head"
+        },
+        "RowHeader": {
+          "styled": true,
+          "cssClass": "bl-table-row-header"
+        },
+        "RowButton": {
+          "styled": true,
+          "cssClass": "bl-table-row-button",
+          "note": "`<button>` nativo: aceita `ref` e `aria-expanded`"
+        },
+        "Cell": {
+          "styled": true,
+          "cssClass": "bl-table-cell"
+        },
+        "GroupHeader": {
+          "styled": true,
+          "cssClass": "bl-table-group-header",
+          "note": "título de um grupo, no começo de um `Body`"
+        },
+        "Loading": {
+          "styled": true,
+          "cssClass": "bl-table-loading"
+        },
+        "Empty": {
+          "styled": true,
+          "cssClass": "bl-table-empty",
+          "note": "recebe um EmptyState"
+        }
+      },
+      "props": {
+        "density": {
+          "values": ["default", "compact"],
+          "default": "default",
+          "on": "Root",
+          "dataAttribute": "data-bl-density",
+          "guide": {
+            "default": "Leitura comum, com espaço entre as linhas.",
+            "compact": "Muitas linhas para comparar de uma vez. No toque, a linha continua com 44px."
+          }
+        },
+        "stacked": {
+          "values": [false, true],
+          "default": false,
+          "on": "Root",
+          "dataAttribute": "data-bl-stacked",
+          "guide": {
+            "false": "Sem espaço, a tabela rola para o lado, dentro da própria caixa.",
+            "true": "Com menos de 640px para a tabela, cada linha vira um cartão."
+          }
+        },
+        "stickyHeader": {
+          "values": [false, true],
+          "default": false,
+          "on": "Root",
+          "dataAttribute": "data-bl-sticky-header",
+          "guide": {
+            "false": "O cabeçalho sobe com a página.",
+            "true": "O cabeçalho fica à vista em tabelas mais altas que a tela."
+          }
+        },
+        "align": {
+          "values": ["start", "end"],
+          "default": "start",
+          "on": "Head, RowHeader e Cell",
+          "dataAttribute": "data-bl-align",
+          "guide": {
+            "start": "Texto.",
+            "end": "Números: os algarismos ficam um embaixo do outro."
+          }
+        },
+        "selected": {
+          "values": [false, true],
+          "default": false,
+          "on": "Row",
+          "dataAttribute": "data-bl-selected",
+          "guide": {
+            "false": "Linha comum.",
+            "true": "A linha aberta ou escolhida: ganha fundo e uma barra no começo."
+          }
+        }
+      },
+      "states": ["hover", "pressed", "focus-visible", "selected"],
+      "tokens": [
+        "font.sans",
+        "font-size.md",
+        "line-height.normal",
+        "color.text",
+        "focus-ring.width",
+        "color.accent",
+        "focus-ring.offset",
+        "space.3",
+        "font-weight.semibold",
+        "space.2",
+        "color.border",
+        "size.control-lg",
+        "font-size.sm",
+        "color.text-muted",
+        "font-weight.medium",
+        "space.5",
+        "layer.header",
+        "color.bg",
+        "space.8",
+        "space.1",
+        "size.control-md",
+        "duration.fast",
+        "easing.standard",
+        "color.bg-subtle",
+        "radius.md"
       ]
     }
   }
