@@ -39,7 +39,7 @@
     },
     "touchTarget": {
       "title": "Alvo do dedo",
-      "guarantee": "em tela de toque, botão, aba, campo, opção de lista, título de Accordion, Chip, botão de fechar, Checkbox e Switch têm pelo menos 44px de altura e de largura, em qualquer marca",
+      "guarantee": "em tela de toque, botão, aba, campo, opção de lista, título de Accordion, Chip, botão de fechar, botão de linha da Table, Checkbox e Switch têm pelo menos 44px de altura e de largura, em qualquer marca",
       "check": "browser",
       "source": "site/tests/resistencia.e2e.ts; a altura vem de src/tokens.css (Spec 0011)"
     }
@@ -58,6 +58,14 @@
       "guarantee": "44x44px de área de toque mínima (padrão AAA / Apple HIG), mesmo com o trilho visualmente menor",
       "check": "browser",
       "source": "site/tests/garantias.e2e.ts (ADR 0010)"
+    }
+  },
+  "Table": {
+    "cards": {
+      "title": "Tabela em cartões",
+      "guarantee": "quando as linhas viram cartões, o Chrome continua entregando ao leitor de tela a tabela, o nome dela e os cabeçalhos de coluna e de linha",
+      "check": "browser",
+      "source": "site/tests/tabela.e2e.ts (Spec 0018); a árvore de acessibilidade é medida, os leitores de tela em si não foram testados"
     }
   }
 }

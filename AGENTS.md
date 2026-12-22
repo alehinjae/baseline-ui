@@ -50,6 +50,10 @@ marca: [docs/themes.md](./docs/themes.md).
   "Página 2 de 5") saem em português (ADR 0028).
 - **`ScrollArea` precisa de altura na caixa de fora** (`height` ou
   `max-height`), e `aria-label`/`role` vão para o elemento que rola (ADR 0029).
+- **`Table.Row` com `onAction` precisa de um `Table.RowButton`**: o clique na linha
+  é só um atalho; sem o botão, o teclado não chega à ação (ADR 0030).
+- **Cabeçalho preso da `Table` some com `overflow: hidden` em volta**, e só
+  acompanha a página enquanto a tabela cabe na largura (ADR 0031).
 - **`Stack` em linha com nome, e-mail ou link precisa de `wrap`**: sem
   ele, uma palavra maior que a tela alarga a página (ver ADR 0017).
 

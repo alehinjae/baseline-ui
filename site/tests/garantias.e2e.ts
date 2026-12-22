@@ -19,8 +19,12 @@ test('foco visível: todo controle dos exemplos mostra um contorno pelo teclado'
       await page.keyboard.press('Shift')
       await controle.focus()
       const contorno = await controle.evaluate((el) => {
-        // com sinal, unidade ou botão dentro do campo, quem mostra o foco é a moldura
-        const quem = el.matches('input') ? (el.closest('[role="group"][class*="bl-"]') ?? el) : el
+        // com sinal, unidade ou botão dentro do campo, quem mostra o foco é a moldura;
+        // no botão de uma linha de tabela, é a linha
+        const moldura = el.matches('input')
+          ? '[role="group"][class*="bl-"]'
+          : el.matches('.bl-table-row-button') && '.bl-table-row'
+        const quem = (moldura && el.closest(moldura)) || el
         const { outlineStyle, outlineWidth } = getComputedStyle(quem)
         return el.matches(':focus-visible') && outlineStyle !== 'none' && parseFloat(outlineWidth)
       })

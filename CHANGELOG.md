@@ -3,10 +3,20 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Como o pacote é instalado via `github:alehinjae/baseline-ui` (sem registro
 npm), a "versão" aqui é a de `package.json`/`baseline.manifest.json` — para
-fixar uma exata, use a tag (`npm install github:alehinjae/baseline-ui#v0.14.0`)
+fixar uma exata, use a tag (`npm install github:alehinjae/baseline-ui#v0.15.0`)
 ou, nas versões sem tag, o commit (`#<sha>`).
 
 ## [Não lançado]
+
+## [0.15.0] — 2026-12-22
+
+### Adicionado
+
+- **Spec 0018 (table)**: `Table`, uma tabela em que a linha pode abrir algo, virar
+  cartão com pouco espaço, mostrar a espera e a lista vazia, e formar grupos. O
+  clique vale na linha toda, e o teclado usa um botão de verdade (ADR 0030).
+- `Table` com `stickyHeader`: o cabeçalho acompanha a página enquanto a tabela cabe;
+  quando não cabe, ela rola para o lado dentro da própria caixa (ADR 0031).
 
 ## [0.14.0] — 2026-12-20
 
