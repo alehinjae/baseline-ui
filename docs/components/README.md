@@ -1,6 +1,6 @@
 <!-- ARQUIVO GERADO — não edite à mão. Fonte: baseline.manifest.json. -->
 
-# Componentes (35)
+# Componentes (36)
 
 | Componente                            | Para que serve                                                                                    |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------- |
@@ -23,6 +23,7 @@
 | [ImageViewer](./ImageViewer.md)       | Abre imagens grandes por cima da página, com botões dos lados e miniaturas embaixo.               |
 | [LocaleProvider](./LocaleProvider.md) | Muda o idioma dos textos que os componentes escrevem sozinhos: Fechar, Carregando, Página 2 de 5. |
 | [NumberField](./NumberField.md)       | Campo para quantidade ou valor, com limites e formato do idioma.                                  |
+| [OptionList](./OptionList.md)         | Lista com uma opção por linha, que mostra qual está valendo.                                      |
 | [PageHeader](./PageHeader.md)         | Título da página, com resumo e ações que valem para ela toda.                                     |
 | [Pagination](./Pagination.md)         | Passa de uma página de resultados para a outra.                                                   |
 | [PanelLayout](./PanelLayout.md)       | Um painel estreito ao lado do conteúdo, que se adapta ao espaço.                                  |

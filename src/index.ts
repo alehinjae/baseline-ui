@@ -92,3 +92,5 @@ export type {
 
 export { ScrollArea } from './components/ScrollArea/ScrollArea'
 export type { ScrollAreaProps } from './components/ScrollArea/ScrollArea'
+
+export * as OptionList from './components/OptionList/OptionList'

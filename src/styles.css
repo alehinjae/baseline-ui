@@ -39,3 +39,4 @@
 @import './components/PanelLayout/PanelLayout.css' layer(baseline.components);
 @import './components/ScrollArea/ScrollArea.css' layer(baseline.components);
 @import './components/Table/Table.css' layer(baseline.components);
+@import './components/OptionList/OptionList.css' layer(baseline.components);

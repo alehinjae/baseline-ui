@@ -27,7 +27,7 @@ export const RULES = [
 ]
 
 const INSTEAD = {
-  button: 'Button; para marcar opções, ToggleGroup; para remover, Chip',
+  button: 'Button; para marcar opções, ToggleGroup ou OptionList; para remover, Chip',
   input: 'Field.Control, Checkbox, Switch ou NumberField',
   'input[type=radio]': 'ToggleGroup, para poucas opções; Select, para mais',
   'input[type=checkbox]': 'Checkbox ou Switch',

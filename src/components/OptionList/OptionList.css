@@ -1,0 +1,65 @@
+.bl-option-list {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  font-family: var(--bl-font-sans);
+  background: var(--bl-color-bg);
+  border: 1px solid var(--bl-color-border);
+  border-radius: var(--bl-radius-lg);
+  box-shadow: var(--bl-shadow-card);
+}
+.bl-option-list-row + .bl-option-list-row {
+  border-block-start: 1px solid var(--bl-color-border);
+}
+
+.bl-option-list-item {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--bl-size-control-md);
+  padding: var(--bl-space-2) var(--bl-space-4);
+  font-family: inherit;
+  font-size: var(--bl-font-size-md);
+  font-weight: var(--bl-font-weight-regular);
+  line-height: var(--bl-line-height-compact);
+  text-align: start;
+  color: var(--bl-color-text);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: background-color var(--bl-duration-fast) var(--bl-easing-standard);
+}
+.bl-option-list-item[aria-current] {
+  font-weight: var(--bl-font-weight-semibold);
+  background: var(--bl-color-bg-subtle);
+}
+/* A escolhida também tem a barra: a cor de fundo sozinha não basta. É uma borda,
+   e não um fundo, para continuar visível nas cores forçadas do sistema. */
+.bl-option-list-item[aria-current]::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-inline-start: var(--bl-space-1) solid var(--bl-color-accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .bl-option-list-item:not(:disabled):hover {
+    background: var(--bl-color-bg-subtle);
+  }
+}
+.bl-option-list-item:not(:disabled):active {
+  background: var(--bl-color-border);
+}
+.bl-option-list-item:disabled {
+  color: var(--bl-color-text-muted);
+  cursor: not-allowed;
+}
+/* para dentro: a moldura corta o que passa dela */
+.bl-option-list-item:focus-visible {
+  outline: var(--bl-focus-ring-width) solid var(--bl-color-accent);
+  outline-offset: calc(-1 * var(--bl-focus-ring-width));
+}

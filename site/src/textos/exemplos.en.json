@@ -222,5 +222,10 @@
   "Área": "Department",
   "É a média dos últimos 30 pedidos para a mesma região.": "It’s the average of the last 30 orders to the same region.",
   "Última versão salva às 14h02": "Last version saved at 2:02 PM",
-  "Últimas mensagens": "Latest messages"
+  "Últimas mensagens": "Latest messages",
+  "Visões prontas": "Ready-made views",
+  "Entregas de hoje": "Today’s deliveries",
+  "Atrasadas há mais de dois dias": "More than two days late",
+  "Sem responsável definido": "No one assigned",
+  "Concluídas nesta semana": "Completed this week"
 }

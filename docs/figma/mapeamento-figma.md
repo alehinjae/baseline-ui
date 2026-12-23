@@ -60,13 +60,13 @@ não está no JSON/manifest, está errado.
 O arquivo tem as 2 coleções, 35 Text Styles, 2 Effect Styles e os 32
 componentes do manifest, em páginas por nível:
 
-| Página          | Conteúdo                                                                                                         |
-| --------------- | ---------------------------------------------------------------------------------------------------------------- |
-| 1 · Fundamentos | Cores, paleta, tipografia, espaço, tamanhos, raio, sombra, foco e anotações de movimento                         |
-| 2 · Átomos      | Text, Badge, Spinner, Button, ButtonLink, Switch, Progress, Checkbox, Chip, Skeleton                             |
-| 3 · Moléculas   | Field, Select, Combobox, NumberField, ToggleGroup, Alert, Card, Tabs, Accordion, Popover, Pagination, EmptyState |
-| 4 · Organismos  | Dialog, Drawer, Carousel, ImageViewer e exemplos montados                                                        |
-| 5 · Layout      | Stack, Grid, AppShell, PageHeader, Section, PanelLayout                                                          |
+| Página          | Conteúdo                                                                                                                     |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| 1 · Fundamentos | Cores, paleta, tipografia, espaço, tamanhos, raio, sombra, foco e anotações de movimento                                     |
+| 2 · Átomos      | Text, Badge, Spinner, Button, ButtonLink, Switch, Progress, Checkbox, Chip, Skeleton                                         |
+| 3 · Moléculas   | Field, Select, Combobox, NumberField, ToggleGroup, OptionList, Alert, Card, Tabs, Accordion, Popover, Pagination, EmptyState |
+| 4 · Organismos  | Dialog, Drawer, Carousel, ImageViewer e exemplos montados                                                                    |
+| 5 · Layout      | Stack, Grid, AppShell, PageHeader, Section, PanelLayout                                                                      |
 
 Decisões que completam as tabelas acima:
 
