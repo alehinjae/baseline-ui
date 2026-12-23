@@ -1,7 +1,7 @@
 {
   "$description": "Contrato legível por máquina do baseline-ui. Descreve cada componente — partes, variantes, estados e tokens consumidos — para que uma ferramenta (script, MCP do Figma, plugin) consiga reconstruir a biblioteca como componentes/Variables no Figma sem ler o código-fonte. Mantido à mão junto com cada componente; o build falha se ele divergir do que src/ exporta (scripts/check-manifest.mjs). Ver ADR 0005 e docs/figma/mapeamento-figma.md.",
   "name": "baseline-ui",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "conventions": {
     "cssVarPrefix": "--bl-",
     "cssClassPrefix": "bl-",
@@ -1113,6 +1113,11 @@
             "when": "São muitas opções ou textos longos.",
             "instead": "Use Select, ou Checkbox para marcar várias.",
             "component": "Select"
+          },
+          {
+            "when": "Os textos têm várias palavras e cabem um embaixo do outro.",
+            "instead": "Use OptionList.",
+            "component": "OptionList"
           },
           {
             "when": "Cada opção mostra uma seção diferente da tela.",
@@ -3428,6 +3433,118 @@
         "easing.standard",
         "color.bg-subtle",
         "radius.md"
+      ]
+    },
+    "OptionList": {
+      "kind": "compound",
+      "base": null,
+      "usage": {
+        "summary": "Lista com uma opção por linha, que mostra qual está valendo.",
+        "useWhen": [
+          "Oferecer visões ou filtros prontos, numa lateral ou coluna estreita.",
+          "Os textos têm várias palavras, e ver todos ajuda a escolher."
+        ],
+        "avoidWhen": [
+          {
+            "when": "São poucos itens de texto curto.",
+            "instead": "Use ToggleGroup.",
+            "component": "ToggleGroup"
+          },
+          {
+            "when": "É um campo de formulário, ou falta espaço para mostrar tudo.",
+            "instead": "Use Select.",
+            "component": "Select"
+          },
+          {
+            "when": "Cada linha tem mais de uma informação, como nome e quantidade.",
+            "instead": "Use Table, com `onAction` na linha.",
+            "component": "Table"
+          },
+          {
+            "when": "A pessoa pode marcar várias.",
+            "instead": "Use Checkbox.",
+            "component": "Checkbox"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Dê nome à lista, com `aria-label` ou `aria-labelledby` em `OptionList.Root`."
+          },
+          {
+            "level": "must",
+            "rule": "Marque no máximo uma opção com `selected`. A lista não guarda a escolha: quem diz qual está valendo é a sua tela."
+          },
+          {
+            "level": "must",
+            "rule": "Tocar na opção escolhida aciona de novo, sem desmarcar. Para desfazer, ofereça outro botão."
+          },
+          {
+            "level": "should",
+            "rule": "Com muitas opções, mostre as principais e deixe o resto atrás de um Button, como “Mais 5 visões”."
+          }
+        ],
+        "keyboard": [
+          {
+            "keys": "Tab",
+            "action": "Passa por cada opção."
+          },
+          {
+            "keys": "Enter ou Espaço",
+            "action": "Escolhe a opção em foco."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Visões prontas",
+            "file": "examples/OptionList/visoes-prontas.tsx"
+          }
+        ]
+      },
+      "parts": {
+        "Root": {
+          "styled": true,
+          "cssClass": "bl-option-list"
+        },
+        "Item": {
+          "styled": true,
+          "cssClass": "bl-option-list-item",
+          "note": "`<button>` nativo: aceita `onClick` e `disabled`"
+        }
+      },
+      "props": {
+        "selected": {
+          "values": [false, true],
+          "default": false,
+          "on": "Item",
+          "guide": {
+            "false": "Opção comum.",
+            "true": "A opção que está valendo: ganha fundo, letra mais forte e uma barra no começo."
+          }
+        }
+      },
+      "states": ["selected", "hover", "pressed", "focus-visible", "disabled"],
+      "tokens": [
+        "font.sans",
+        "color.bg",
+        "color.border",
+        "radius.lg",
+        "shadow.card",
+        "size.control-md",
+        "space.2",
+        "space.4",
+        "font-size.md",
+        "font-weight.regular",
+        "line-height.compact",
+        "color.text",
+        "duration.fast",
+        "easing.standard",
+        "font-weight.semibold",
+        "color.bg-subtle",
+        "space.1",
+        "color.accent",
+        "color.text-muted",
+        "focus-ring.width"
       ]
     }
   }

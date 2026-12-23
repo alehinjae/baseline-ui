@@ -213,7 +213,9 @@
     "Uma opção por vez": "One option at a time",
     "Várias ao mesmo tempo": "Several at once",
     "Opções soltas, que descem de linha quando não cabem.": "Separate options that wrap to the next line when they don’t fit.",
-    "Opções coladas e da mesma largura, numa linha só.": "Joined options of equal width, on a single line."
+    "Opções coladas e da mesma largura, numa linha só.": "Joined options of equal width, on a single line.",
+    "Os textos têm várias palavras e cabem um embaixo do outro.": "The labels have several words and fit one below the other.",
+    "Use OptionList.": "Use OptionList."
   },
   "NumberField": {
     "Campo para quantidade ou valor, com limites e formato do idioma.": "A field for a quantity or amount, with limits and the language’s number format.",
@@ -674,5 +676,29 @@
     "Números: os algarismos ficam um embaixo do outro.": "Numbers: digits line up one below the other.",
     "Linha comum.": "Regular row.",
     "A linha aberta ou escolhida: ganha fundo e uma barra no começo.": "The open or chosen row: it gets a background and a bar at the start."
+  },
+  "OptionList": {
+    "Lista com uma opção por linha, que mostra qual está valendo.": "A list with one option per line that shows which one is in effect.",
+    "Oferecer visões ou filtros prontos, numa lateral ou coluna estreita.": "Offering ready-made views or filters in a sidebar or narrow column.",
+    "Os textos têm várias palavras, e ver todos ajuda a escolher.": "The labels have several words, and seeing them all helps people choose.",
+    "São poucos itens de texto curto.": "There are only a few items with short labels.",
+    "Use ToggleGroup.": "Use ToggleGroup.",
+    "É um campo de formulário, ou falta espaço para mostrar tudo.": "It’s a form field, or there’s no room to show everything.",
+    "Use Select.": "Use Select.",
+    "Cada linha tem mais de uma informação, como nome e quantidade.": "Each line has more than one piece of information, such as a name and a count.",
+    "Use Table, com `onAction` na linha.": "Use Table, with `onAction` on the row.",
+    "A pessoa pode marcar várias.": "The person can pick several.",
+    "Use Checkbox.": "Use Checkbox.",
+    "Dê nome à lista, com `aria-label` ou `aria-labelledby` em `OptionList.Root`.": "Name the list, with `aria-label` or `aria-labelledby` on `OptionList.Root`.",
+    "Marque no máximo uma opção com `selected`. A lista não guarda a escolha: quem diz qual está valendo é a sua tela.": "Mark at most one option as `selected`. The list doesn’t store the choice: your screen says which one is in effect.",
+    "Tocar na opção escolhida aciona de novo, sem desmarcar. Para desfazer, ofereça outro botão.": "Pressing the chosen option triggers it again, without clearing it. To undo, offer another button.",
+    "Com muitas opções, mostre as principais e deixe o resto atrás de um Button, como “Mais 5 visões”.": "With many options, show the main ones and keep the rest behind a Button, such as “5 more views”.",
+    "Tab": "Tab",
+    "Passa por cada opção.": "Moves through each option.",
+    "Enter ou Espaço": "Enter or Space",
+    "Escolhe a opção em foco.": "Chooses the focused option.",
+    "Visões prontas": "Ready-made views",
+    "Opção comum.": "Regular option.",
+    "A opção que está valendo: ganha fundo, letra mais forte e uma barra no começo.": "The option in effect: it gets a background, bolder text, and a bar at the start."
   }
 }

@@ -39,7 +39,7 @@
     },
     "touchTarget": {
       "title": "Alvo do dedo",
-      "guarantee": "em tela de toque, botão, aba, campo, opção de lista, título de Accordion, Chip, botão de fechar, botão de linha da Table, Checkbox e Switch têm pelo menos 44px de altura e de largura, em qualquer marca",
+      "guarantee": "em tela de toque, botão, aba, campo, opção de lista, título de Accordion, Chip, botão de fechar, botão de linha da Table, opção da OptionList, Checkbox e Switch têm pelo menos 44px de altura e de largura, em qualquer marca",
       "check": "browser",
       "source": "site/tests/resistencia.e2e.ts; a altura vem de src/tokens.css (Spec 0011)"
     }

@@ -13,11 +13,12 @@ Mostra poucas opções lado a lado, para marcar uma ou várias.
 
 ## Quando não usar
 
-| Situação                                       | Em vez disso                                               |
-| ---------------------------------------------- | ---------------------------------------------------------- |
-| São muitas opções ou textos longos.            | Use [Select](./Select.md), ou Checkbox para marcar várias. |
-| Cada opção mostra uma seção diferente da tela. | Use [Tabs](./Tabs.md).                                     |
-| É só ligar ou desligar uma coisa.              | Use [Switch](./Switch.md).                                 |
+| Situação                                                   | Em vez disso                                               |
+| ---------------------------------------------------------- | ---------------------------------------------------------- |
+| São muitas opções ou textos longos.                        | Use [Select](./Select.md), ou Checkbox para marcar várias. |
+| Os textos têm várias palavras e cabem um embaixo do outro. | Use [OptionList](./OptionList.md).                         |
+| Cada opção mostra uma seção diferente da tela.             | Use [Tabs](./Tabs.md).                                     |
+| É só ligar ou desligar uma coisa.                          | Use [Switch](./Switch.md).                                 |
 
 ## Obrigatório
 

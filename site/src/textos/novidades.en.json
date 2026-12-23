@@ -1,4 +1,5 @@
 {
+  "**Spec 0020 (option-list)**: `OptionList`, uma lista com uma opção por linha que mostra qual está valendo, para visões e filtros prontos (ADR 0033).": "**Spec 0020 (option-list)**: `OptionList`, a list with one option per line that shows which one is in effect, for ready-made views and filters (ADR 0033).",
   "Adicionado": "Added",
   "Mudou": "Changed",
   "Obsoleto": "Deprecated",

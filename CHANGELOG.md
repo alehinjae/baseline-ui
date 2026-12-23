@@ -3,10 +3,17 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Como o pacote é instalado via `github:alehinjae/baseline-ui` (sem registro
 npm), a "versão" aqui é a de `package.json`/`baseline.manifest.json` — para
-fixar uma exata, use a tag (`npm install github:alehinjae/baseline-ui#v0.16.0`)
+fixar uma exata, use a tag (`npm install github:alehinjae/baseline-ui#v0.17.0`)
 ou, nas versões sem tag, o commit (`#<sha>`).
 
 ## [Não lançado]
+
+## [0.17.0] — 2026-12-23
+
+### Adicionado
+
+- **Spec 0020 (option-list)**: `OptionList`, uma lista com uma opção por linha que
+  mostra qual está valendo, para visões e filtros prontos (ADR 0033).
 
 ## [0.16.0] — 2026-12-23
 
