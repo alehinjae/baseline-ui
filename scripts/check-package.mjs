@@ -3,8 +3,17 @@
 // protocolo real. Pega o erro que os outros testes não veem: arquivo que
 // existe no repositório mas ficou fora de `files` no package.json.
 // Roda depois do build (`npm run check-package`).
-import { execFileSync, execSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs'
+import { execFileSync, execSync, spawnSync } from 'node:child_process'
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -59,6 +68,20 @@ try {
   check(
     readFileSync(brandCss, 'utf8').includes('@layer baseline.theme'),
     'baseline-theme não gerou o CSS da marca',
+  )
+
+  // o comando de conferência reprova uma peça feita à mão, sem node_modules
+  const screen = join(temp, 'tela')
+  mkdirSync(screen)
+  writeFileSync(join(screen, 'a.tsx'), 'export const A = () => <button>Oi</button>')
+  writeFileSync(join(screen, 'a.css'), '.x { border: 0 }')
+  const checked = spawnSync(process.execPath, [join(pkg, 'dist/check.js'), 'tela'], {
+    cwd: temp,
+    encoding: 'utf8',
+  })
+  check(
+    checked.status === 1 && checked.stderr.includes('use Button'),
+    `baseline-check não reprovou o botão feito à mão: ${checked.stderr}`,
   )
 
   // 3 — o servidor sobe sem node_modules e responde com os dados do pacote

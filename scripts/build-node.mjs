@@ -2,7 +2,8 @@
 // instala o baseline-ui roda o servidor sem baixar o SDK do MCP.
 // dist/ e mcp-server/ ficam no mesmo nível, então o caminho relativo de
 // mcp-server/data.mjs até os dados vale nos dois lugares.
-// O mesmo vale para dist/theme.js, o comando baseline-theme (ADR 0018).
+// O mesmo vale para dist/theme.js, o comando baseline-theme (ADR 0018), e para
+// dist/check.js, o comando baseline-check (ADR 0032).
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -10,7 +11,7 @@ import { build } from 'esbuild'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 
-const bundle = (entry, outfile) =>
+const bundle = (entry, outfile, options) =>
   build({
     absWorkingDir: root,
     entryPoints: [entry],
@@ -22,14 +23,25 @@ const bundle = (entry, outfile) =>
     minify: true,
     metafile: true,
     logLevel: 'warning',
+    ...options,
   })
 
 const { metafile } = await bundle('mcp-server/index.mjs', 'dist/mcp.js')
 await bundle('scripts/theme-cli.mjs', 'dist/theme.js')
+// o PostCSS pede módulos do Node com require, que não existe em ESM
+const checker = await bundle('scripts/check-cli.mjs', 'dist/check.js', {
+  banner: {
+    js: "import { createRequire as bl } from 'node:module';const require = bl(import.meta.url);",
+  },
+})
 
 // as licenças das bibliotecas embutidas exigem que o aviso vá junto
 const packages = new Map()
-for (const input of Object.keys(metafile.outputs['dist/mcp.js'].inputs)) {
+const inputs = {
+  ...metafile.outputs['dist/mcp.js'].inputs,
+  ...checker.metafile.outputs['dist/check.js'].inputs,
+}
+for (const input of Object.keys(inputs)) {
   const match = input.match(/^(.*node_modules\/(?:@[^/]+\/)?[^/]+)\//)
   if (!match) continue
   const pkg = JSON.parse(readFileSync(join(root, match[1], 'package.json'), 'utf8'))
@@ -43,5 +55,5 @@ const notices = [...packages].sort().map(([title, dir]) => {
 writeFileSync(join(root, 'dist/mcp.LICENSES.txt'), `${notices.join('\n\n---\n\n')}\n`)
 
 console.log(
-  `dist/mcp.js: servidor MCP com ${packages.size} bibliotecas embutidas; dist/theme.js pronto`,
+  `dist/mcp.js, dist/theme.js e dist/check.js prontos, com ${packages.size} bibliotecas embutidas`,
 )

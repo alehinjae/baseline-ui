@@ -1,6 +1,6 @@
 {
   "name": "baseline-ui",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "private": false,
   "description": "Design system do ecossistema — Base UI como motor de comportamento, tokens W3C como fonte única, manifest pronto para a ponte com o Figma.",
   "type": "module",
@@ -15,7 +15,8 @@
     "./styles.css": "./dist/styles.css"
   },
   "bin": {
-    "baseline-theme": "./dist/theme.js"
+    "baseline-theme": "./dist/theme.js",
+    "baseline-check": "./dist/check.js"
   },
   "files": [
     "dist",
@@ -59,6 +60,7 @@
     "@base-ui/react": "^1.6.0"
   },
   "devDependencies": {
+    "@babel/parser": "^7.29.21",
     "@eslint/js": "^9.39.5",
     "@modelcontextprotocol/sdk": "^1.32.3",
     "@testing-library/jest-dom": "^6.9.1",
@@ -80,6 +82,7 @@
     "jest-axe": "^11.0.0",
     "jsdom": "^30.0.1",
     "lint-staged": "^17.3.0",
+    "postcss": "^8.5.35",
     "prettier": "^3.9.6",
     "react": "^19",
     "react-dom": "^19",

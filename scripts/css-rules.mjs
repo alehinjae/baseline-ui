@@ -18,11 +18,11 @@ export const ALLOWED = {
   'Switch: 2px': 'folga entre o botão e o trilho',
 }
 
-const COLOR =
+export const COLOR =
   /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|oklch|oklab|lch|lab)\([^)]*\)|\b(?:white|black|red|blue|green|gray|grey|orange|yellow|purple|pink)\b/gi
 const LENGTH = /(?<![\w.-])-?\d*\.?\d+(?:px|rem|pt)\b/g
-const TIME = /(?<![\w.-])\d*\.?\d+m?s\b/g
-const EASING = /\b(?:cubic-bezier\([^)]*\)|ease(?:-in-out|-in|-out)?)(?![\w-])/g
+export const TIME = /(?<![\w.-])\d*\.?\d+m?s\b/g
+export const EASING = /\b(?:cubic-bezier\([^)]*\)|ease(?:-in-out|-in|-out)?)(?![\w-])/g
 const RAW_NUMBER = /^(?:line-height|font-weight|z-index)$/
 const FREE = /^-?(?:1px|0(?:px|rem|s|ms)?)$/
 
