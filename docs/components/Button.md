@@ -12,11 +12,12 @@ Dispara uma ação na própria tela: salvar, enviar, abrir um diálogo.
 
 ## Quando não usar
 
-| Situação                                     | Em vez disso                       |
-| -------------------------------------------- | ---------------------------------- |
-| O clique leva a outra página ou endereço.    | Use [ButtonLink](./ButtonLink.md). |
-| A escolha liga ou desliga algo na hora.      | Use [Switch](./Switch.md).         |
-| A pessoa alterna entre seções da mesma tela. | Use [Tabs](./Tabs.md).             |
+| Situação                                     | Em vez disso                           |
+| -------------------------------------------- | -------------------------------------- |
+| O clique leva a outra página ou endereço.    | Use [ButtonLink](./ButtonLink.md).     |
+| A escolha liga ou desliga algo na hora.      | Use [Switch](./Switch.md).             |
+| A pessoa alterna entre seções da mesma tela. | Use [Tabs](./Tabs.md).                 |
+| Fica no meio de uma frase.                   | Use [InlineButton](./InlineButton.md). |
 
 ## Obrigatório
 

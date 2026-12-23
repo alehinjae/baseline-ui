@@ -22,7 +22,7 @@ Balão com uma explicação ou detalhe, preso a quem o abriu.
 ## Obrigatório
 
 - Dê nome ao balão, com `Popover.Title` ou `aria-label` no `Popup`.
-- O gatilho é um botão com texto ou `aria-label`: passe `render={<Button />}`.
+- O gatilho é um botão com texto ou `aria-label`: passe `render={<Button />}` ou, no meio de uma frase, `render={<InlineButton />}`.
 
 ## Recomendado
 

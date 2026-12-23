@@ -1,4 +1,6 @@
 {
+  "**Spec 0021 (inline-button)**: `InlineButton`, um botão com cara de texto para o meio de uma frase, como a fonte de um dado (ADR 0034).": "**Spec 0021 (inline-button)**: `InlineButton`, a button that looks like text for the middle of a sentence, such as the source of a figure (ADR 0034).",
+  "`Drawer` ganha a mesma borda do `Dialog` e do `Popover`. No modo escuro, ele se misturava com a página atrás.": "`Drawer` gets the same border as `Dialog` and `Popover`. In dark mode, it blended into the page behind it.",
   "**Spec 0020 (option-list)**: `OptionList`, uma lista com uma opção por linha que mostra qual está valendo, para visões e filtros prontos (ADR 0033).": "**Spec 0020 (option-list)**: `OptionList`, a list with one option per line that shows which one is in effect, for ready-made views and filters (ADR 0033).",
   "Adicionado": "Added",
   "Mudou": "Changed",
