@@ -22,7 +22,9 @@
     "Ação principal da tela ou do grupo.": "The main action of the screen or group.",
     "Ação secundária, ao lado da principal.": "Secondary action, next to the main one.",
     "Ação discreta, como cancelar ou fechar.": "Subtle action, such as cancel or close.",
-    "Ação que apaga ou é difícil de desfazer.": "Action that deletes or is hard to undo."
+    "Ação que apaga ou é difícil de desfazer.": "Action that deletes or is hard to undo.",
+    "Fica no meio de uma frase.": "It sits in the middle of a sentence.",
+    "Use InlineButton.": "Use InlineButton."
   },
   "ButtonLink": {
     "Leva a outra página ou endereço, com a aparência de um botão.": "Takes you to another page or address, styled as a button.",
@@ -107,14 +109,14 @@
     "É uma tarefa com várias etapas.": "It’s a task with several steps.",
     "Use Dialog ou Drawer.": "Use Dialog or Drawer.",
     "Dê nome ao balão, com `Popover.Title` ou `aria-label` no `Popup`.": "Name the bubble, with `Popover.Title` or `aria-label` on the `Popup`.",
-    "O gatilho é um botão com texto ou `aria-label`: passe `render={<Button />}`.": "The trigger is a button with text or `aria-label`: pass `render={<Button />}`.",
     "Para uma explicação curta, use `openOnHover`: abre com o cursor e, no celular, com o toque. Uma dica que só aparece com o cursor não existe no celular.": "For a short explanation, use `openOnHover`: it opens on hover and, on mobile, on tap. A hint that only appears on hover doesn’t exist on mobile.",
     "Use no máximo duas frases.": "Use two sentences at most.",
     "Enter ou Espaço": "Enter or Space",
     "No gatilho, abre ou fecha o balão.": "On the trigger, opens or closes the bubble.",
     "Esc": "Esc",
     "Fecha e devolve o foco ao gatilho.": "Closes and returns focus to the trigger.",
-    "Explicar um número": "Explain a number"
+    "Explicar um número": "Explain a number",
+    "O gatilho é um botão com texto ou `aria-label`: passe `render={<Button />}` ou, no meio de uma frase, `render={<InlineButton />}`.": "The trigger is a button with text or `aria-label`: pass `render={<Button />}` or, in the middle of a sentence, `render={<InlineButton />}`."
   },
   "Field": {
     "Campo de texto com rótulo, ajuda e erro ligados entre si.": "A text field with its label, help, and error linked together.",
@@ -700,5 +702,23 @@
     "Visões prontas": "Ready-made views",
     "Opção comum.": "Regular option.",
     "A opção que está valendo: ganha fundo, letra mais forte e uma barra no começo.": "The option in effect: it gets a background, bolder text, and a bar at the start."
+  },
+  "InlineButton": {
+    "Botão com cara de texto, para o meio de uma frase.": "A button that looks like text, for the middle of a sentence.",
+    "Mostrar a fonte de um dado, ou explicar um termo, sem afastar as linhas do texto.": "Showing where a figure comes from, or explaining a term, without pushing the lines of text apart.",
+    "O botão é um apoio: a pessoa entende a frase sem tocar nele.": "The button is extra help: people understand the sentence without pressing it.",
+    "É uma ação da tela, como salvar ou abrir um formulário.": "It’s an action on the screen, such as saving or opening a form.",
+    "Use Button.": "Use Button.",
+    "O clique leva a outra página ou endereço.": "The click goes to another page or address.",
+    "Use `<a>`, ou ButtonLink para dar cara de botão.": "Use `<a>`, or ButtonLink to make it look like a button.",
+    "O texto só marca um estado, e não abre nada.": "The text only marks a status and doesn’t open anything.",
+    "Use Badge.": "Use Badge.",
+    "Use só no meio de uma frase ou ao lado de um título. A área do toque tem 24px de altura, menos que os 44px dos outros botões.": "Use it only in the middle of a sentence or next to a title. The touch area is 24px tall, less than the 44px of the other buttons.",
+    "Se o texto for uma sigla ou só o nome da fonte, explique em `aria-label`, com o texto da tela dentro dele, como “Fonte: Censo”.": "If the text is an acronym or just the name of the source, explain it in `aria-label` and include the whole on-screen text, as in “Source: Census”.",
+    "Para abrir um balão, passe para o gatilho: `<Popover.Trigger render={<InlineButton />}>`.": "To open a popover, pass it to the trigger: `<Popover.Trigger render={<InlineButton />}>`.",
+    "Use de uma a quatro palavras.": "Use one to four words.",
+    "Enter ou Espaço": "Enter or Space",
+    "Aciona o botão.": "Activates the button.",
+    "Fonte de um dado": "Source of a figure"
   }
 }

@@ -1,6 +1,6 @@
 <!-- ARQUIVO GERADO — não edite à mão. Fonte: baseline.manifest.json. -->
 
-# Componentes (36)
+# Componentes (37)
 
 | Componente                            | Para que serve                                                                                    |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------- |
@@ -21,6 +21,7 @@
 | [Field](./Field.md)                   | Campo de texto com rótulo, ajuda e erro ligados entre si.                                         |
 | [Grid](./Grid.md)                     | Distribui itens em colunas de mesma largura.                                                      |
 | [ImageViewer](./ImageViewer.md)       | Abre imagens grandes por cima da página, com botões dos lados e miniaturas embaixo.               |
+| [InlineButton](./InlineButton.md)     | Botão com cara de texto, para o meio de uma frase.                                                |
 | [LocaleProvider](./LocaleProvider.md) | Muda o idioma dos textos que os componentes escrevem sozinhos: Fechar, Carregando, Página 2 de 5. |
 | [NumberField](./NumberField.md)       | Campo para quantidade ou valor, com limites e formato do idioma.                                  |
 | [OptionList](./OptionList.md)         | Lista com uma opção por linha, que mostra qual está valendo.                                      |

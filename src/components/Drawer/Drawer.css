@@ -27,9 +27,17 @@
 }
 .bl-drawer-popup[data-bl-side='end'] {
   inset-inline-end: 0;
+  border-inline-start: 1px solid var(--bl-color-border);
 }
 .bl-drawer-popup[data-bl-side='start'] {
   inset-inline-start: 0;
+  border-inline-end: 1px solid var(--bl-color-border);
+}
+/* no papel não há página atrás */
+@media print {
+  .bl-drawer-popup[data-bl-side] {
+    border: 0;
+  }
 }
 .bl-drawer-popup[data-bl-side='end']:is([data-starting-style], [data-ending-style]) {
   transform: translateX(100%);

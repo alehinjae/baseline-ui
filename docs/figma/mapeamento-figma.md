@@ -63,7 +63,7 @@ componentes do manifest, em páginas por nível:
 | Página          | Conteúdo                                                                                                                     |
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | 1 · Fundamentos | Cores, paleta, tipografia, espaço, tamanhos, raio, sombra, foco e anotações de movimento                                     |
-| 2 · Átomos      | Text, Badge, Spinner, Button, ButtonLink, Switch, Progress, Checkbox, Chip, Skeleton                                         |
+| 2 · Átomos      | Text, Badge, Spinner, Button, ButtonLink, InlineButton, Switch, Progress, Checkbox, Chip, Skeleton                           |
 | 3 · Moléculas   | Field, Select, Combobox, NumberField, ToggleGroup, OptionList, Alert, Card, Tabs, Accordion, Popover, Pagination, EmptyState |
 | 4 · Organismos  | Dialog, Drawer, Carousel, ImageViewer e exemplos montados                                                                    |
 | 5 · Layout      | Stack, Grid, AppShell, PageHeader, Section, PanelLayout                                                                      |

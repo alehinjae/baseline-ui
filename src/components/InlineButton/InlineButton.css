@@ -1,0 +1,46 @@
+.bl-inline-button {
+  position: relative;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: var(--bl-font-size-xs);
+  font-weight: var(--bl-font-weight-regular);
+  line-height: inherit;
+  text-align: start;
+  /* pontilhado, para não parecer um link, que tem linha cheia */
+  text-decoration: underline dotted;
+  text-underline-offset: var(--bl-space-1);
+  color: var(--bl-color-text-muted);
+  background: none;
+  border: 0;
+  border-radius: var(--bl-radius-sm);
+  cursor: pointer;
+  transition: color var(--bl-duration-fast) var(--bl-easing-standard);
+}
+/* a área do toque passa do texto sem empurrar as linhas da frase */
+.bl-inline-button::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--bl-space-1));
+}
+.bl-inline-button[data-popup-open] {
+  color: var(--bl-color-accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .bl-inline-button:not([data-disabled]):hover {
+    color: var(--bl-color-accent);
+  }
+}
+.bl-inline-button:not([data-disabled]):active {
+  color: var(--bl-color-text);
+  background: var(--bl-color-border);
+}
+.bl-inline-button[data-disabled] {
+  text-decoration: none;
+  cursor: not-allowed;
+}
+.bl-inline-button:focus-visible {
+  outline: var(--bl-focus-ring-width) solid var(--bl-color-accent);
+  outline-offset: var(--bl-focus-ring-offset);
+}

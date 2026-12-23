@@ -1,7 +1,7 @@
 {
   "$description": "Contrato legível por máquina do baseline-ui. Descreve cada componente — partes, variantes, estados e tokens consumidos — para que uma ferramenta (script, MCP do Figma, plugin) consiga reconstruir a biblioteca como componentes/Variables no Figma sem ler o código-fonte. Mantido à mão junto com cada componente; o build falha se ele divergir do que src/ exporta (scripts/check-manifest.mjs). Ver ADR 0005 e docs/figma/mapeamento-figma.md.",
   "name": "baseline-ui",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "conventions": {
     "cssVarPrefix": "--bl-",
     "cssClassPrefix": "bl-",
@@ -131,6 +131,11 @@
             "when": "A pessoa alterna entre seções da mesma tela.",
             "instead": "Use Tabs.",
             "component": "Tabs"
+          },
+          {
+            "when": "Fica no meio de uma frase.",
+            "instead": "Use InlineButton.",
+            "component": "InlineButton"
           }
         ],
         "rules": [
@@ -636,7 +641,7 @@
           },
           {
             "level": "must",
-            "rule": "O gatilho é um botão com texto ou `aria-label`: passe `render={<Button />}`."
+            "rule": "O gatilho é um botão com texto ou `aria-label`: passe `render={<Button />}` ou, no meio de uma frase, `render={<InlineButton />}`."
           },
           {
             "level": "should",
@@ -3545,6 +3550,80 @@
         "color.accent",
         "color.text-muted",
         "focus-ring.width"
+      ]
+    },
+    "InlineButton": {
+      "kind": "single",
+      "base": "@base-ui/react/button",
+      "cssClass": "bl-inline-button",
+      "usage": {
+        "summary": "Botão com cara de texto, para o meio de uma frase.",
+        "useWhen": [
+          "Mostrar a fonte de um dado, ou explicar um termo, sem afastar as linhas do texto.",
+          "O botão é um apoio: a pessoa entende a frase sem tocar nele."
+        ],
+        "avoidWhen": [
+          {
+            "when": "É uma ação da tela, como salvar ou abrir um formulário.",
+            "instead": "Use Button.",
+            "component": "Button"
+          },
+          {
+            "when": "O clique leva a outra página ou endereço.",
+            "instead": "Use `<a>`, ou ButtonLink para dar cara de botão.",
+            "component": "ButtonLink"
+          },
+          {
+            "when": "O texto só marca um estado, e não abre nada.",
+            "instead": "Use Badge.",
+            "component": "Badge"
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Use só no meio de uma frase ou ao lado de um título. A área do toque tem 24px de altura, menos que os 44px dos outros botões."
+          },
+          {
+            "level": "must",
+            "rule": "Se o texto for uma sigla ou só o nome da fonte, explique em `aria-label`, com o texto da tela dentro dele, como “Fonte: Censo”."
+          },
+          {
+            "level": "should",
+            "rule": "Para abrir um balão, passe para o gatilho: `<Popover.Trigger render={<InlineButton />}>`."
+          },
+          {
+            "level": "should",
+            "rule": "Use de uma a quatro palavras."
+          }
+        ],
+        "keyboard": [
+          {
+            "keys": "Enter ou Espaço",
+            "action": "Aciona o botão."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Fonte de um dado",
+            "file": "examples/InlineButton/fonte-do-dado.tsx"
+          }
+        ]
+      },
+      "states": ["hover", "pressed", "focus-visible", "disabled", "open"],
+      "tokens": [
+        "font-size.xs",
+        "font-weight.regular",
+        "space.1",
+        "color.text-muted",
+        "radius.sm",
+        "duration.fast",
+        "easing.standard",
+        "color.accent",
+        "color.text",
+        "focus-ring.width",
+        "focus-ring.offset",
+        "color.border"
       ]
     }
   }

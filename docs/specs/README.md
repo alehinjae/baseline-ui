@@ -51,8 +51,9 @@ Template em [`_template/`](./_template/).
 | [0018](./0018-table/spec.md)                             | table                             | active | Tabela com linha clicável, cartões em pouco espaço, espera, vazio e grupos      |
 | [0019](./0019-usage-check/spec.md)                       | usage-check                       | active | Comando que reprova peça e visual inventados na tela do produto                 |
 | [0020](./0020-option-list/spec.md)                       | option-list                       | active | Lista com uma opção por linha, para visões e filtros prontos                    |
+| [0021](./0021-inline-button/spec.md)                     | inline-button                     | active | Botão no meio de uma frase, e borda no Drawer                                   |
 
-Ordem de execução: 0001 → 0002 → 0003 → 0004 → 0005 → 0006 → 0007 → 0008 → 0009 → 0010 → 0011 → 0012 → 0013 → 0014 → 0015 → 0016 → 0017 → 0018 → 0019 → 0020 — cada `spec.md`
+Ordem de execução: 0001 → 0002 → 0003 → 0004 → 0005 → 0006 → 0007 → 0008 → 0009 → 0010 → 0011 → 0012 → 0013 → 0014 → 0015 → 0016 → 0017 → 0018 → 0019 → 0020 → 0021 — cada `spec.md`
 explica o porquê da posição na fila na própria seção "Por que essa
 ordem".
 

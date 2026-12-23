@@ -3,10 +3,22 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Como o pacote é instalado via `github:alehinjae/baseline-ui` (sem registro
 npm), a "versão" aqui é a de `package.json`/`baseline.manifest.json` — para
-fixar uma exata, use a tag (`npm install github:alehinjae/baseline-ui#v0.17.0`)
+fixar uma exata, use a tag (`npm install github:alehinjae/baseline-ui#v0.18.0`)
 ou, nas versões sem tag, o commit (`#<sha>`).
 
 ## [Não lançado]
+
+## [0.18.0] — 2026-12-23
+
+### Adicionado
+
+- **Spec 0021 (inline-button)**: `InlineButton`, um botão com cara de texto para o
+  meio de uma frase, como a fonte de um dado (ADR 0034).
+
+### Mudou
+
+- `Drawer` ganha a mesma borda do `Dialog` e do `Popover`. No modo escuro, ele se
+  misturava com a página atrás.
 
 ## [0.17.0] — 2026-12-23
 

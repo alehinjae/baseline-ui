@@ -93,4 +93,6 @@ export type {
 export { ScrollArea } from './components/ScrollArea/ScrollArea'
 export type { ScrollAreaProps } from './components/ScrollArea/ScrollArea'
 
+export { InlineButton } from './components/InlineButton/InlineButton'
+export type { InlineButtonProps } from './components/InlineButton/InlineButton'
 export * as OptionList from './components/OptionList/OptionList'

@@ -227,5 +227,9 @@
   "Entregas de hoje": "Today’s deliveries",
   "Atrasadas há mais de dois dias": "More than two days late",
   "Sem responsável definido": "No one assigned",
-  "Concluídas nesta semana": "Completed this week"
+  "Concluídas nesta semana": "Completed this week",
+  "As entregas no prazo subiram para 94% em novembro.": "On-time deliveries rose to 94% in November.",
+  "Fonte: Relatório mensal": "Source: Monthly report",
+  "Relatório mensal": "Monthly report",
+  "Conta os pedidos entregues até a data prometida, de 1 a 30 de novembro.": "Counts orders delivered by the promised date, from November 1 to 30."
 }
