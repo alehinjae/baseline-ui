@@ -26,6 +26,8 @@
   `src/tokens.css`, que é gerado).
 - [docs/themes.md](./docs/themes.md): como um produto define a própria marca, e
   o que nenhuma marca muda.
+- [docs/check.md](./docs/check.md): `baseline-check`, o comando que reprova peça e
+  visual inventados na tela do produto. Rode antes de terminar.
 - [docs/decisions/](./docs/decisions/): todo ADR — por que cada decisão
   de arquitetura foi tomada, alternativas rejeitadas incluídas.
 - [docs/specs/](./docs/specs/README.md): iniciativas em andamento, com

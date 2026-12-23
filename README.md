@@ -78,12 +78,12 @@ Depois da fase 2: `ButtonLink`, um link de verdade com as variantes do
 ## Instalação
 
 ```bash
-npm install https://github.com/alehinjae/baseline-ui/releases/download/v0.15.0/baseline-ui-0.15.0.tgz
+npm install https://github.com/alehinjae/baseline-ui/releases/download/v0.16.0/baseline-ui-0.16.0.tgz
 ```
 
 É o pacote pronto da versão: não roda nenhum script na instalação
 ([ADR 0020](./docs/decisions/0020-pacote-pronto-em-cada-versao.md)). Pelo
-código, `npm install github:alehinjae/baseline-ui#v0.15.0` também funciona, mas
+código, `npm install github:alehinjae/baseline-ui#v0.16.0` também funciona, mas
 monta o pacote no seu computador e não aceita `--ignore-scripts`.
 
 No layout raiz da aplicação, uma única vez:
@@ -101,6 +101,15 @@ npx baseline-theme marca.json marca.css
 ```
 
 Passo a passo em [docs/themes.md](./docs/themes.md).
+
+## Conferir a tela do produto
+
+```bash
+npx baseline-check src
+```
+
+Reprova botão, tabela ou quadro feito à mão, e estilo por cima de componente. Ligue
+no build e no CI: [docs/check.md](./docs/check.md).
 
 ## Usar com IA
 
