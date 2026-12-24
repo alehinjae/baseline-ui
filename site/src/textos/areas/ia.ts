@@ -97,6 +97,28 @@ export const ia = {
         daFonte('ferramentas', 'descricao', descricao, 'Tool do MCP'),
       ]),
     ),
+    'conferir-titulo': {
+      tipo: 'titulo',
+      pt: 'Conferir a tela que ela escreveu',
+      en: 'Check the screen it wrote',
+    },
+    'conferir-texto': {
+      tipo: 'paragrafo',
+      pt: 'O pacote traz um comando que lê o código da tela. Ele reprova botão, tabela ou quadro feito à mão, e estilo por cima de componente.',
+      en: 'The package ships with a command that reads the screen’s code. It fails handmade buttons, tables or boxes, and styles on top of components.',
+    },
+    'conferir-copiar': {
+      tipo: 'rotulo',
+      onde: 'leitor',
+      cenario: 'Completa o nome do botão Copiar',
+      pt: 'o comando de conferência',
+      en: 'the check command',
+    },
+    'conferir-ligar': {
+      tipo: 'paragrafo',
+      pt: 'Ligue no build e no CI do produto. O passo a passo vem no pacote, em `docs/check.md`.',
+      en: 'Run it in the product’s build and CI. The steps come with the package, in `docs/check.md`.',
+    },
     'trocas-titulo': {
       tipo: 'titulo',
       pt: 'Quando ela pede o que não existe',

@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro'
-import { configuracao, ferramentas, instalar, instrucao, trocas } from '../../lib/ia'
+import { conferir, configuracao, ferramentas, instalar, instrucao, trocas } from '../../lib/ia'
 import { textos, type Idioma } from '../../textos'
 import Codigo from '../Codigo.astro'
 import T from '../T.astro'
@@ -78,6 +78,13 @@ const { t, m } = textos(idioma)
           ))
         }
       </dl>
+    </section>
+
+    <section>
+      <h2 {...m('ia.conferir-titulo')}>{t('ia.conferir-titulo')}</h2>
+      <p class="texto" {...m('ia.conferir-texto')}>{t('ia.conferir-texto')}</p>
+      <Codigo codigo={conferir} linguagem="bash" oQue={t('ia.conferir-copiar')} idioma={idioma} />
+      <T class="texto" chave="ia.conferir-ligar" idioma={idioma} />
     </section>
 
     <section>

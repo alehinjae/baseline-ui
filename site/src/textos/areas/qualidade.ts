@@ -88,15 +88,10 @@ export const qualidade = {
       pt: '**Safari e Firefox.** Os testes automáticos rodam só no Chromium.',
       en: '**Safari and Firefox.** The automated tests run only in Chromium.',
     },
-    'pessoa.toque': {
-      tipo: 'paragrafo',
-      pt: '**Área de toque dos outros controles.** Só o Switch tem um mínimo verificado.',
-      en: '**Touch area of the other controls.** Only Switch has a checked minimum.',
-    },
     'pessoa.uso': {
       tipo: 'paragrafo',
-      pt: '**O uso em cada produto.** Um componente acessível ainda pode ser usado do jeito errado. As regras de cada página ajudam a evitar isso.',
-      en: '**How each product uses it.** An accessible component can still be used the wrong way. The rules on each page help avoid that.',
+      pt: '**O uso em cada produto.** Um componente acessível ainda pode ser usado do jeito errado. As regras de cada página ajudam a evitar isso, e o `baseline-check` reprova a tela com peça ou visual inventado.',
+      en: '**How each product uses it.** An accessible component can still be used the wrong way. The rules on each page help avoid that, and `baseline-check` fails a screen with made-up parts or looks.',
     },
   },
 } satisfies Area

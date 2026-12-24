@@ -26,4 +26,7 @@ if (ferramentas.length === 0) throw new Error('mcp-server/README.md sem a lista 
 
 export const instalar = `npm install github:alehinjae/baseline-ui#v${manifest.version}`
 
+/** o comando que confere a tela pronta: docs/check.md */
+export const conferir = 'npx baseline-check src'
+
 export const trocas: { name: string; instead: string }[] = manifest.notAvailable
