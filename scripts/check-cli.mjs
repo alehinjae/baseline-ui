@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// baseline-check [pasta] — reprova a tela que inventa peça ou visual (ADR 0032).
+// baseline-check [pastas] — reprova a tela que inventa peça ou visual (ADR 0032).
 // Vai pronto no pacote, em dist/check.js, ao lado de dist/styles.css.
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -8,9 +8,9 @@ import { parseArgs } from 'node:util'
 import { compare, countProblems, growth, inspectList, shrink } from './exceptions.mjs'
 import { inspectUsage, tokensIn } from './usage-rules.mjs'
 
-const HELP = `Uso: baseline-check [pasta] [opções]
+const HELP = `Uso: baseline-check [pastas] [opções]
 
-  pasta               código da tela (padrão: src)
+  pastas              código da tela, uma ou mais (padrão: src)
   --list <arquivo>    exceções do produto (padrão: baseline.exceptions.json)
   --start             cria a lista com o que já existe; só na primeira vez
   --shrink            tira da lista o que já foi resolvido; nunca acrescenta
@@ -41,8 +41,8 @@ if (args.values.help) {
   process.exit(0)
 }
 const { list: listFile, since } = args.values
-const folder = args.positionals[0] ?? 'src'
-if (!existsSync(folder)) fail(`${folder} não existe. ${HELP}`)
+const folders = args.positionals.length ? args.positionals : ['src']
+for (const folder of folders) if (!existsSync(folder)) fail(`${folder} não existe. ${HELP}`)
 
 const git = (...params) =>
   execFileSync('git', params, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
@@ -57,9 +57,16 @@ const listAt = (ref) => {
 }
 const save = (list) => writeFileSync(listFile, `${JSON.stringify(list, null, 2)}\n`)
 
-const names = readdirSync(folder, { recursive: true, encoding: 'utf8' })
-  .map((f) => join(folder, f).replaceAll('\\', '/'))
-  .filter((f) => !f.includes('node_modules/') && !/\.(test|spec|stories)\.[jt]sx?$/.test(f))
+// o Set evita contar duas vezes uma pasta que está dentro de outra
+const names = [
+  ...new Set(
+    folders.flatMap((folder) =>
+      readdirSync(folder, { recursive: true, encoding: 'utf8' }).map((f) =>
+        join(folder, f).replaceAll('\\', '/'),
+      ),
+    ),
+  ),
+].filter((f) => !f.includes('node_modules/') && !/\.(test|spec|stories)\.[jt]sx?$/.test(f))
 // o que não dá para ler não pode passar como conferido
 const unread = names.filter((f) => /\.(scss|sass|less|styl|vue|svelte|astro)$/.test(f))
 if (unread.length)
@@ -67,7 +74,7 @@ if (unread.length)
 const files = names
   .filter((f) => /\.([cm]?[jt]sx?|css)$/.test(f) && !f.endsWith('.d.ts'))
   .map((file) => ({ file, source: readFileSync(file, 'utf8') }))
-if (!files.length) fail(`${folder} não tem arquivo de tela para conferir`)
+if (!files.length) fail(`${folders.join(', ')} não tem arquivo de tela para conferir`)
 
 let problems
 try {

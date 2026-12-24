@@ -12,7 +12,7 @@
 - [docs/positioning.md](./docs/positioning.md): o que o projeto promete
   e onde cada garantia é verificada de verdade.
 - [docs/components/README.md](./docs/components/README.md): catálogo
-  dos 15 componentes, gerado do manifest — quando usar, regras, teclado,
+  dos componentes, gerado do manifest — quando usar, regras, teclado,
   exemplos e o que ainda não existe.
 - [examples/](./examples/): os exemplos em código, com tipos e testes —
   copie daqui.
@@ -26,6 +26,8 @@
   `src/tokens.css`, que é gerado).
 - [docs/themes.md](./docs/themes.md): como um produto define a própria marca, e
   o que nenhuma marca muda.
+- [docs/setup.md](./docs/setup.md): `baseline-init`, o comando que liga num produto
+  a consulta, as regras, a conferência e o aviso de versão nova.
 - [docs/check.md](./docs/check.md): `baseline-check`, o comando que reprova peça e
   visual inventados na tela do produto. Rode antes de terminar.
 - [docs/decisions/](./docs/decisions/): todo ADR — por que cada decisão
