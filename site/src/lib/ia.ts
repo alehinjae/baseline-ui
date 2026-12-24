@@ -1,18 +1,12 @@
 import manifest from '../../../baseline.manifest.json'
 import guia from '../../../mcp-server/README.md?raw'
 
-// As instruções vêm do guia do MCP: se ele mudar de formato, o build falha em
+// A lista de tools vem do guia do MCP: se ele mudar de formato, o build falha em
 // vez de o site ensinar um caminho antigo.
 const texto = guia.replaceAll('\r\n', '\n')
 
-function bloco(linguagem: string) {
-  const achado = texto.match(new RegExp('( *)```' + linguagem + '\\n([\\s\\S]*?)\\n *```'))
-  if (!achado) throw new Error(`mcp-server/README.md sem bloco ${linguagem}`)
-  return achado[2].replaceAll(new RegExp(`^${achado[1]}`, 'gm'), '')
-}
-
-export const configuracao = bloco('json')
-export const instrucao = bloco('md')
+/** o comando que liga tudo num produto: docs/setup.md */
+export const ligar = 'npx baseline-init src --write'
 
 export const ferramentas = [...texto.matchAll(/^- `([^`]+)`: ([\s\S]*?)(?=\n- |\n\n)/gm)].map(
   ([, nome, descricao]) => ({
@@ -24,7 +18,8 @@ export const ferramentas = [...texto.matchAll(/^- `([^`]+)`: ([\s\S]*?)(?=\n- |\
 )
 if (ferramentas.length === 0) throw new Error('mcp-server/README.md sem a lista de tools')
 
-export const instalar = `npm install github:alehinjae/baseline-ui#v${manifest.version}`
+/** o pacote pronto da versão (ADR 0020): é o que recebe o aviso de versão nova */
+export const instalar = `npm install https://github.com/alehinjae/baseline-ui/releases/download/v${manifest.version}/baseline-ui-${manifest.version}.tgz`
 
 /** o comando que confere a tela pronta: docs/check.md */
 export const conferir = 'npx baseline-check src'

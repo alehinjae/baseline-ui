@@ -3,7 +3,8 @@
 // dist/ e mcp-server/ ficam no mesmo nível, então o caminho relativo de
 // mcp-server/data.mjs até os dados vale nos dois lugares.
 // O mesmo vale para dist/theme.js, o comando baseline-theme (ADR 0018), e para
-// dist/check.js, o comando baseline-check (ADR 0032).
+// dist/check.js e dist/init.js, os comandos baseline-check (ADR 0032) e
+// baseline-init (ADR 0035).
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -28,6 +29,7 @@ const bundle = (entry, outfile, options) =>
 
 const { metafile } = await bundle('mcp-server/index.mjs', 'dist/mcp.js')
 await bundle('scripts/theme-cli.mjs', 'dist/theme.js')
+await bundle('scripts/init-cli.mjs', 'dist/init.js')
 // o PostCSS pede módulos do Node com require, que não existe em ESM
 const checker = await bundle('scripts/check-cli.mjs', 'dist/check.js', {
   banner: {
@@ -55,5 +57,5 @@ const notices = [...packages].sort().map(([title, dir]) => {
 writeFileSync(join(root, 'dist/mcp.LICENSES.txt'), `${notices.join('\n\n---\n\n')}\n`)
 
 console.log(
-  `dist/mcp.js, dist/theme.js e dist/check.js prontos, com ${packages.size} bibliotecas embutidas`,
+  `dist/mcp.js, dist/theme.js, dist/check.js e dist/init.js prontos, com ${packages.size} bibliotecas embutidas`,
 )

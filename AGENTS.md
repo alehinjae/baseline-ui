@@ -23,6 +23,9 @@ tokens (`var(--bl-*)`) permitem — quebra o contrato do design system. Para
 mudar cor, letra, canto ou movimento do produto inteiro, use um arquivo de
 marca: [docs/themes.md](./docs/themes.md).
 
+O produto ainda não tem as regras ligadas? `npx baseline-init` mostra o que falta e
+`--write` grava ([docs/setup.md](./docs/setup.md)).
+
 **Antes de terminar qualquer mudança de tela, rode `npx baseline-check`**
 ([docs/check.md](./docs/check.md)). Se ele reprovar, troque pela peça que existe.
 Se ela não existe, pare e pergunte à pessoa: não crie a peça no produto, não

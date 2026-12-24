@@ -84,6 +84,29 @@ try {
     `baseline-check não reprovou o botão feito à mão: ${checked.stderr}`,
   )
 
+  // o comando que liga tudo acha o de conferência ao lado dele e grava num produto
+  const product = join(temp, 'produto')
+  mkdirSync(join(product, 'src'), { recursive: true })
+  writeFileSync(join(product, 'src/a.tsx'), 'export const A = () => <button>Oi</button>')
+  writeFileSync(join(product, 'package.json'), '{"dependencies":{"baseline-ui":"file:../package"}}')
+  execFileSync('git', ['init', '-q'], { cwd: product })
+  execFileSync('git', ['add', '-A'], { cwd: product, stdio: 'ignore' })
+  // o comando só grava por cima do que já está guardado no git
+  execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'a'], {
+    cwd: product,
+    stdio: 'ignore',
+  })
+  const started = spawnSync(process.execPath, [join(pkg, 'dist/init.js'), 'src', '--write'], {
+    cwd: product,
+    encoding: 'utf8',
+  })
+  check(
+    started.status === 0 &&
+      existsSync(join(product, '.mcp.json')) &&
+      existsSync(join(product, 'baseline.exceptions.json')),
+    `baseline-init não ligou o produto: ${started.stderr}`,
+  )
+
   // 3 — o servidor sobe sem node_modules e responde com os dados do pacote
   await client.connect(
     new StdioClientTransport({

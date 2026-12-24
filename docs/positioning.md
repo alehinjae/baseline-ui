@@ -40,6 +40,9 @@ assumido — ver `docs/decisions/0009-*.md` e a spec 0001):
 | Foco visível pelo teclado nos exemplos                                        | `site/tests/garantias.e2e.ts`, em navegador real                                                                    | Sim — CI                              |
 | Lint, formatação, tipos                                                       | ESLint, Prettier, `tsc`                                                                                             | Sim — CI (`.github/workflows/ci.yml`) |
 
+As duas primeiras valem no produto. `baseline-init` liga a segunda e o aviso de versão
+nova por PR ([como](./setup.md)).
+
 ## O que ainda não está 100% automatizado, com honestidade
 
 - **Área de toque** é medida num celular simulado. Cartão clicável e link no

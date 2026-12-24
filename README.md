@@ -78,12 +78,12 @@ Depois da fase 2: `ButtonLink`, um link de verdade com as variantes do
 ## Instalação
 
 ```bash
-npm install https://github.com/alehinjae/baseline-ui/releases/download/v0.18.0/baseline-ui-0.18.0.tgz
+npm install https://github.com/alehinjae/baseline-ui/releases/download/v0.19.0/baseline-ui-0.19.0.tgz
 ```
 
 É o pacote pronto da versão: não roda nenhum script na instalação
 ([ADR 0020](./docs/decisions/0020-pacote-pronto-em-cada-versao.md)). Pelo
-código, `npm install github:alehinjae/baseline-ui#v0.18.0` também funciona, mas
+código, `npm install github:alehinjae/baseline-ui#v0.19.0` também funciona, mas
 monta o pacote no seu computador e não aceita `--ignore-scripts`.
 
 No layout raiz da aplicação, uma única vez:
@@ -101,6 +101,16 @@ npx baseline-theme marca.json marca.css
 ```
 
 Passo a passo em [docs/themes.md](./docs/themes.md).
+
+## Ligar num produto
+
+```bash
+npx baseline-init src --write
+```
+
+Liga a consulta para IA, as regras no `AGENTS.md`, a conferência da tela e o aviso de
+versão nova por PR. Sem `--write`, só mostra o que mudaria:
+[docs/setup.md](./docs/setup.md).
 
 ## Conferir a tela do produto
 

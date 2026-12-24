@@ -165,10 +165,10 @@ test('link de exemplo não tira a pessoa do site', async ({ page }) => {
   await expect(page).toHaveURL(/\/componentes\/buttonlink\/$/)
 })
 
-test('o site ensina a instalar e conectar a versão atual', async ({ page }) => {
+test('o site ensina a instalar a versão atual e a ligar as regras', async ({ page }) => {
   await page.goto('/ia/')
-  await expect(page.getByText(`baseline-ui#v${manifest.version}`)).toBeVisible()
-  await expect(page.getByText('node_modules/baseline-ui/dist/mcp.js')).toBeVisible()
+  await expect(page.getByText(`baseline-ui-${manifest.version}.tgz`)).toBeVisible()
+  await expect(page.getByText('npx baseline-init src --write')).toBeVisible()
   for (const tool of ['list_components', 'get_component', 'get_tokens', 'get_guarantees']) {
     await expect(page.locator('dt').filter({ hasText: tool })).toHaveCount(1)
   }

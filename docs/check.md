@@ -6,6 +6,8 @@ no pacote e não instala mais nada.
 
 ## Ligar num produto
 
+O jeito mais curto é o [`baseline-init`](./setup.md), que faz os passos abaixo. À mão:
+
 1. **Uma vez**, se o produto já tem peças próprias:
 
    ```bash
@@ -41,6 +43,8 @@ no pacote e não instala mais nada.
 | `inline-style`       | `style={{ background }}`                             | o componente                |
 | `raw-value`          | `#fff`, `13px` na letra, `200ms`                     | `var(--bl-*)`               |
 | `unknown-token`      | `var(--bl-color-acent)`                              | o nome certo, em `tokens/`  |
+
+O comando aceita mais de uma pasta: `npx baseline-check app components`.
 
 Continua livre: texto, título, lista e link comuns; grade, espaço e tamanho com
 tokens; e onde um componente fica na tela (`margin`, `flex`, `width`).
