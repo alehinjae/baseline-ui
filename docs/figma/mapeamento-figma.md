@@ -55,18 +55,19 @@ Duas rotas possíveis, nesta ordem de preferência:
 Em ambas, **nada é desenhado "de memória" no Figma**: se está no Figma e
 não está no JSON/manifest, está errado.
 
-## O que foi desenhado (2026-12-19, versão 0.13.1)
+## O que foi desenhado (2026-12-23, versão 0.18.0)
 
-O arquivo tem as 2 coleções, 35 Text Styles, 2 Effect Styles e os 32
-componentes do manifest, em páginas por nível:
+O arquivo tem as 2 coleções, 44 Text Styles, 2 Effect Styles e 36 dos 37
+componentes do manifest, em páginas por nível. Falta só o LocaleProvider, que
+não tem desenho:
 
-| Página          | Conteúdo                                                                                                                     |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| 1 · Fundamentos | Cores, paleta, tipografia, espaço, tamanhos, raio, sombra, foco e anotações de movimento                                     |
-| 2 · Átomos      | Text, Badge, Spinner, Button, ButtonLink, InlineButton, Switch, Progress, Checkbox, Chip, Skeleton                           |
-| 3 · Moléculas   | Field, Select, Combobox, NumberField, ToggleGroup, OptionList, Alert, Card, Tabs, Accordion, Popover, Pagination, EmptyState |
-| 4 · Organismos  | Dialog, Drawer, Carousel, ImageViewer e exemplos montados                                                                    |
-| 5 · Layout      | Stack, Grid, AppShell, PageHeader, Section, PanelLayout                                                                      |
+| Página          | Conteúdo                                                                                                                                 |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 · Fundamentos | Cores, paleta, tipografia, espaço, tamanhos, raio, sombra, foco e anotações de movimento                                                 |
+| 2 · Átomos      | Text, Badge, Spinner, Button, ButtonLink, InlineButton, Switch, Progress, Checkbox, Chip, Skeleton                                       |
+| 3 · Moléculas   | Field, Select, Combobox, NumberField, ToggleGroup, OptionList, Alert, Card, Tabs, Accordion, Popover, Pagination, EmptyState, ScrollArea |
+| 4 · Organismos  | Dialog, Drawer, Carousel, ImageViewer, Table e exemplos montados                                                                         |
+| 5 · Layout      | Stack, Grid, AppShell, PageHeader, Section, PanelLayout                                                                                  |
 
 Decisões que completam as tabelas acima:
 
@@ -84,11 +85,18 @@ Decisões que completam as tabelas acima:
   código.
 - **Transparência** de borda e de fundo é da camada, e não da cor ligada à
   Variable: a da cor se perde quando o modo muda para Dark.
+- **Linhas e colunas da Table** são áreas livres. A linha e a célula em
+  cartão (`Table/Row (stacked)`, `Table/Cell (stacked)`) são componentes à
+  parte no Figma; no código são as mesmas, e mudam sozinhas com a largura.
+- **Linha do InlineButton e do nome na Table** é uma camada, e não o
+  sublinhado do texto: no Figma, a propriedade de texto repete o sublinhado
+  em todas as variantes.
+- **Borda que esmaece no ScrollArea** é uma máscara, sem cor de Variable.
 - **`disabled` de Tabs e Accordion** não foi desenhado: o CSS ainda não tem
   aparência própria para ele.
 
 Conferência: os valores das Variables foram comparados com `tokens/*.json`
-(168 iguais; fontes, sombras, durações e curvas ficam fora da conta) e a
+(171 iguais; fontes, sombras, durações e curvas ficam fora da conta) e a
 lista de componentes, com o manifest. A atualização ainda é manual.
 
 ## O que ainda não está coberto
