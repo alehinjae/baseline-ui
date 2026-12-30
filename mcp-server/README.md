@@ -7,6 +7,9 @@ acessa a rede ([ADR 0015](../docs/decisions/0015-mcp-embutido-no-pacote.md)).
 
 ## Conectar num projeto
 
+O comando `npx baseline-init --write` faz isto e liga a conferência da tela
+([como](../docs/setup.md)). À mão:
+
 1. Instale ou atualize o baseline-ui.
 2. Crie ou complete o `.mcp.json` na raiz do projeto:
 

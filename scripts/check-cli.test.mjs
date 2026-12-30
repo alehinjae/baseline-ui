@@ -94,3 +94,19 @@ test('o que não dá para conferir reprova', () => {
   assert.equal(run('pasta-que-nao-existe').status, 1)
   assert.equal(run('--desligar').status, 1)
 })
+
+test('confere várias pastas com uma lista só, sem contar arquivo repetido', () => {
+  screen('<button />')
+  mkdirSync(join(dir, 'src/partes'))
+  mkdirSync(join(dir, 'telas'))
+  write('src/partes/b.tsx', 'export const B = () => <table />')
+  write('telas/c.tsx', 'export const C = () => <button />')
+  assert.equal(run('src', 'src/partes', './telas', '--start').status, 0)
+  assert.deepEqual(list().debt, {
+    'src/a.tsx | raw-element | <button>': 1,
+    'src/partes/b.tsx | raw-element | <table>': 1,
+    'telas/c.tsx | raw-element | <button>': 1,
+  })
+  assert.equal(run('src', 'telas').status, 0)
+  assert.equal(run('src', 'nao-existe').status, 1)
+})

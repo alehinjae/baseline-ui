@@ -51,34 +51,22 @@ export const ia = {
       pt: 'o comando de instalação',
       en: 'the install command',
     },
-    'configurar-titulo': {
+    'ligar-titulo': {
       tipo: 'titulo',
-      pt: 'Crie o arquivo `.mcp.json` na raiz do projeto',
-      en: 'Create the `.mcp.json` file at the project root',
+      pt: 'Ligue as regras no projeto',
+      en: 'Turn the rules on in the project',
     },
-    'configurar-copiar': {
+    'ligar-copiar': {
       tipo: 'rotulo',
       onde: 'leitor',
       cenario: 'Completa o nome do botão Copiar',
-      pt: 'a configuração do MCP',
-      en: 'the MCP configuration',
+      pt: 'o comando que liga as regras',
+      en: 'the command that turns the rules on',
     },
-    'instrucao-titulo': {
-      tipo: 'titulo',
-      pt: 'Diga à IA quando consultar',
-      en: 'Tell the AI when to look things up',
-    },
-    'instrucao-onde': {
+    'ligar-texto': {
       tipo: 'paragrafo',
-      pt: 'No `AGENTS.md` ou `CLAUDE.md` do projeto:',
-      en: 'In the project’s `AGENTS.md` or `CLAUDE.md`:',
-    },
-    'instrucao-copiar': {
-      tipo: 'rotulo',
-      onde: 'leitor',
-      cenario: 'Completa o nome do botão Copiar',
-      pt: 'a instrução para a IA',
-      en: 'the instruction for the AI',
+      pt: 'Troque `src` pelas pastas da sua tela. O comando liga o servidor, escreve as regras no `AGENTS.md`, confere a tela no GitHub e avisa com um PR quando sai versão nova. Sem `--write`, ele só mostra o que mudaria.',
+      en: 'Replace `src` with the folders of your screen. The command connects the server, writes the rules in `AGENTS.md`, checks the screen on GitHub and opens a PR when a new version is out. Without `--write`, it only shows what would change.',
     },
     'reabrir-titulo': { tipo: 'titulo', pt: 'Reabra o agente', en: 'Reopen the agent' },
     'reabrir-texto': {
@@ -97,6 +85,28 @@ export const ia = {
         daFonte('ferramentas', 'descricao', descricao, 'Tool do MCP'),
       ]),
     ),
+    'conferir-titulo': {
+      tipo: 'titulo',
+      pt: 'Conferir a tela que ela escreveu',
+      en: 'Check the screen it wrote',
+    },
+    'conferir-texto': {
+      tipo: 'paragrafo',
+      pt: 'O pacote traz um comando que lê o código da tela. Ele reprova botão, tabela ou quadro feito à mão, e estilo por cima de componente.',
+      en: 'The package ships with a command that reads the screen’s code. It fails handmade buttons, tables or boxes, and styles on top of components.',
+    },
+    'conferir-copiar': {
+      tipo: 'rotulo',
+      onde: 'leitor',
+      cenario: 'Completa o nome do botão Copiar',
+      pt: 'o comando de conferência',
+      en: 'the check command',
+    },
+    'conferir-ligar': {
+      tipo: 'paragrafo',
+      pt: 'No GitHub, o `baseline-init` já o liga. O que ele reprova está no pacote, em `docs/check.md`.',
+      en: 'On GitHub, `baseline-init` already turns it on. What it fails is in the package, in `docs/check.md`.',
+    },
     'trocas-titulo': {
       tipo: 'titulo',
       pt: 'Quando ela pede o que não existe',
