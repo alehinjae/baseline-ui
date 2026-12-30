@@ -1,0 +1,197 @@
+/* A altura vai na caixa de fora, com `height` ou `max-height`. */
+.bl-chat {
+  --chat-me: var(--bl-color-border);
+  --chat-them: var(--bl-color-bg-subtle);
+  --chat-field: var(--bl-size-control-lg);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--bl-color-border);
+  border-radius: var(--bl-radius-lg);
+  background: var(--bl-color-bg);
+  color: var(--bl-color-text);
+  font-family: var(--bl-font-sans);
+  font-size: var(--bl-font-size-md);
+  line-height: var(--bl-line-height-normal);
+}
+.bl-chat-header {
+  flex: none;
+  padding: var(--bl-space-3) var(--bl-space-5);
+  border-block-end: 1px solid var(--bl-color-border);
+}
+.bl-chat-area {
+  flex: 1 1 auto;
+}
+/* a barra termina antes do campo, que flutua sobre a conversa */
+.bl-chat:not([data-bl-readonly]) .bl-scroll-area-scrollbar {
+  padding-block-end: calc(var(--chat-field) + var(--bl-space-5));
+}
+.bl-chat .bl-scroll-area-viewport {
+  /* o esmaecido de baixo ficaria atrás do campo */
+  --scroll-area-overflow-y-end: 0px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: var(--bl-space-4) var(--bl-space-5);
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+}
+/* embaixo: o campo flutua sobre a conversa, e a gota atravessa este vão */
+.bl-chat:not([data-bl-readonly]) .bl-scroll-area-viewport {
+  padding-block-end: calc(var(--chat-field) + var(--bl-space-4) + var(--bl-space-5));
+}
+/* a moldura corta o que passa dela: o anel de foco vai para dentro */
+.bl-chat-area:has(.bl-scroll-area-viewport:focus-visible) {
+  outline-offset: calc(-1 * var(--bl-focus-ring-width));
+}
+.bl-chat .bl-scroll-area-content {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+.bl-chat-content {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bl-space-4);
+  margin-block-start: auto;
+}
+
+.bl-chat-group {
+  position: relative;
+}
+.bl-chat-mass {
+  position: absolute;
+  inset-block-start: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+  fill: var(--chat-me);
+}
+.bl-chat-group[data-bl-side='them'] .bl-chat-mass {
+  fill: var(--chat-them);
+}
+.bl-chat-messages {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.bl-chat-group[data-bl-side='them'] .bl-chat-messages {
+  align-items: flex-start;
+}
+.bl-chat-message {
+  box-sizing: border-box;
+  max-width: 85%;
+  margin: 0;
+  padding: var(--bl-space-2) var(--bl-space-3);
+  border-radius: var(--bl-radius-lg);
+  background: var(--chat-me);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.bl-chat-group[data-bl-side='them'] .bl-chat-message {
+  background: var(--chat-them);
+}
+/* com a massa desenhada, o fundo é dela */
+.bl-chat-group[data-bl-drawn] .bl-chat-message {
+  background: none;
+}
+.bl-chat-message > span {
+  opacity: var(--chat-text, 1);
+}
+
+/* digitando: a massa borbulha em volta dos pontos */
+.bl-chat-dots {
+  display: flex;
+  align-items: center;
+  gap: var(--bl-space-2);
+  height: calc(1em * var(--bl-line-height-normal));
+  padding-inline: var(--bl-space-1);
+}
+.bl-chat-dots i {
+  width: calc(var(--bl-space-3) / 2);
+  height: calc(var(--bl-space-3) / 2);
+  border-radius: var(--bl-radius-full);
+  background: var(--bl-color-text-muted);
+}
+.bl-chat-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.bl-chat-composer {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 0 var(--bl-space-4) var(--bl-space-4);
+  /* esconde as mensagens embaixo do campo, sem cobrir a gota que sai dele */
+  background: linear-gradient(
+    transparent calc(var(--chat-field) / 2),
+    var(--bl-color-bg) calc(var(--chat-field) / 2)
+  );
+  pointer-events: none;
+}
+.bl-chat-field {
+  display: flex;
+  align-items: center;
+  gap: var(--bl-space-2);
+  box-sizing: border-box;
+  height: var(--chat-field);
+  padding: var(--bl-space-1);
+  padding-inline-start: var(--bl-space-4);
+  border-radius: var(--bl-radius-full);
+  background: var(--chat-me);
+  /* 3:1 contra o fundo: o contorno diz onde o campo começa (WCAG 1.4.11). Por
+     dentro, para não mudar o tamanho de onde a gota sai */
+  box-shadow: inset 0 0 0 1px var(--bl-color-border-strong);
+  pointer-events: auto;
+}
+.bl-chat-field:has(.bl-chat-input:focus-visible) {
+  outline: var(--bl-focus-ring-width) solid var(--bl-color-accent);
+  outline-offset: calc(-1 * var(--bl-focus-ring-width));
+}
+.bl-chat-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  color: var(--bl-color-text);
+}
+.bl-chat-input::placeholder {
+  /* text-muted é para o fundo da página; sobre este, no escuro, fica abaixo de 4,5 */
+  color: color-mix(in srgb, var(--bl-color-text) 78%, var(--chat-me));
+  opacity: 1;
+}
+.bl-chat .bl-chat-send {
+  flex: none;
+  width: calc(var(--chat-field) - 2 * var(--bl-space-1));
+  padding: 0;
+  border-radius: var(--bl-radius-full);
+}
+.bl-chat-send .bl-icon {
+  width: var(--bl-size-icon-md);
+  height: var(--bl-size-icon-md);
+}
+/* abaixo de 16px, o iPhone amplia a página quando o campo recebe foco */
+@media (pointer: coarse) {
+  .bl-chat {
+    --chat-field: calc(var(--bl-size-control-touch) + 2 * var(--bl-space-1));
+  }
+  .bl-chat-input {
+    font-size: var(--bl-font-size-lg);
+  }
+}

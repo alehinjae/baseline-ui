@@ -59,6 +59,17 @@ try {
   for (const file of ['dist/index.js', 'dist/index.d.ts', 'dist/styles.css']) {
     check(existsSync(join(pkg, file)), `${file} não foi no pacote`)
   }
+  // cada componente é um arquivo, e o vizinho que ele importa precisa ter ido junto
+  const modules = readdirSync(join(pkg, 'dist'), { recursive: true, encoding: 'utf8' })
+    .map((f) => `dist/${f.replaceAll('\\', '/')}`)
+    .filter((f) => f === 'dist/index.js' || /^dist\/components\/.*\.js$/.test(f))
+  check(modules.length > Object.keys(manifest.components).length, 'faltam componentes em dist/')
+  for (const file of modules) {
+    const code = readFileSync(join(pkg, file), 'utf8')
+    for (const [, target] of code.matchAll(/^(?:import|export)\b[^'"]*["'](\.[^'"]+)["']/gm)) {
+      check(existsSync(join(pkg, dirname(file), target)), `${file} importa ${target}, que não foi`)
+    }
+  }
   const brandCss = join(temp, 'marca.css')
   execFileSync(
     process.execPath,

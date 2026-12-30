@@ -8,6 +8,16 @@ ou, nas versões sem tag, o commit (`#<sha>`).
 
 ## [Não lançado]
 
+## [0.20.0] — 2026-12-30
+
+### Adicionado
+
+- **Spec 0023 (chat)**: `Chat`, uma conversa entre duas pessoas com campo de escrever.
+  Mensagens seguidas da mesma pessoa se juntam, a enviada sai do campo como uma gota, e a
+  resposta ocupa o lugar de quem digitava (ADR 0036).
+- O laboratório do site não tem mais nenhum teste em aberto: chat, canto e curva foram
+  aprovados.
+
 ## [0.19.0] — 2026-12-24
 
 ### Adicionado

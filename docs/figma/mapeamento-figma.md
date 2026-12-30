@@ -57,9 +57,9 @@ não está no JSON/manifest, está errado.
 
 ## O que foi desenhado (2026-12-23, versão 0.18.0)
 
-O arquivo tem as 2 coleções, 44 Text Styles, 2 Effect Styles e 36 dos 37
-componentes do manifest, em páginas por nível. Falta só o LocaleProvider, que
-não tem desenho:
+O arquivo tem as 2 coleções, 44 Text Styles, 2 Effect Styles e 36 dos 38
+componentes do manifest, em páginas por nível. Faltam o LocaleProvider, que não
+tem desenho, e o Chat, que está lá só como a tela do chat líquido:
 
 | Página          | Conteúdo                                                                                                                                 |
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |

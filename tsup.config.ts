@@ -19,8 +19,8 @@ export default defineConfig({
   entry: [
     'src/index.ts',
     'src/icons.tsx',
-    'src/components/*/*.tsx',
-    '!src/**/*.{test,stress}.tsx',
+    'src/components/*/*.{ts,tsx}',
+    '!src/**/*.{test,stress}.{ts,tsx}',
     'src/styles.css',
   ],
   format: ['esm'],

@@ -1,6 +1,7 @@
 // Sinais que os próprios componentes desenham (seta, visto, fechar). Não são
 // exportados: os ícones de um produto são dele.
 const PATHS = {
+  arrowUp: 'M12 19V5M6 11l6-6 6 6',
   check: 'm5 12 5 5 9-10',
   chevronDown: 'm6 9 6 6 6-6',
   chevronLeft: 'm15 6-6 6 6 6',

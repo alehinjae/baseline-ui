@@ -65,8 +65,8 @@ export const curvaEntreFormas = {
     },
     conclusao: {
       tipo: 'paragrafo',
-      pt: 'O [chat líquido](/laboratorio/conversa/chat-liquido/) usa a contínua. Com as outras, a borda vira de uma vez, e um degrau pequeno parece um dente.',
-      en: 'The [liquid chat](/laboratorio/conversa/chat-liquido/) uses the continuous one. With the others, the edge turns all at once, and a small step looks like a notch.',
+      pt: 'A contínua foi a escolhida, e é a do componente [Chat](/componentes/chat/). Com as outras, a borda vira de uma vez, e um degrau pequeno parece um dente.',
+      en: 'The continuous one was chosen, and it’s what the [Chat](/componentes/chat/) component uses. With the others, the edge turns all at once, and a small step looks like a notch.',
     },
   },
 } satisfies Area

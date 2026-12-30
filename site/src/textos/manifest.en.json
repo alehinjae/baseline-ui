@@ -720,5 +720,32 @@
     "Enter ou Espaço": "Enter or Space",
     "Aciona o botão.": "Activates the button.",
     "Fonte de um dado": "Source of a figure"
+  },
+  "Chat": {
+    "Conversa entre duas pessoas, com o campo de escrever. Mensagens seguidas da mesma pessoa se juntam, e a enviada sai do campo.": "A conversation between two people, with the field to write in. Back-to-back messages from the same person join up, and the one you send comes out of the field.",
+    "Atendimento, suporte ou conversa entre duas pessoas.": "Customer service, support, or a conversation between two people.",
+    "Conversa com um assistente que responde em texto curto.": "A conversation with an assistant that replies in short text.",
+    "É um histórico de eventos, sem conversa.": "It’s an event history, not a conversation.",
+    "Use ScrollArea, com uma lista dentro.": "Use ScrollArea, with a list inside.",
+    "É um comentário ou uma observação num formulário.": "It’s a comment or a note in a form.",
+    "Use Field, com `<textarea>`.": "Use Field, with `<textarea>`.",
+    "São mais de duas pessoas, ou as mensagens têm imagem, arquivo ou texto formatado.": "There are more than two people, or messages include images, files, or formatted text.",
+    "Ainda não há componente para isso: peça no baseline-ui.": "There’s no component for that yet: ask for one in baseline-ui.",
+    "Dê a altura na caixa de fora, por `className` ou `style`: `height` para ocupar um espaço fixo, `max-height` para crescer até um limite.": "Set the height on the outer box, through `className` or `style`: `height` to fill a fixed space, `max-height` to grow up to a limit.",
+    "Quem guarda as mensagens é a sua tela. Ao receber `onSend`, ponha a mensagem na lista na hora, sem esperar o servidor.": "Your screen stores the messages. When `onSend` is called, add the message to the list right away, without waiting for the server.",
+    "O `id` de uma mensagem não muda, nem quando o servidor confirma o envio. Com outro `id`, ela sai e entra de novo.": "A message’s `id` never changes, not even when the server confirms it was sent. With another `id`, it leaves and comes in again.",
+    "Passe em `contactName` o nome da pessoa ou do assistente: o leitor de tela diz de quem é cada mensagem.": "Pass the person’s or assistant’s name in `contactName`: the screen reader says who each message is from.",
+    "Quando a resposta chegar, tire `typing` junto com a mensagem nova, na mesma atualização: o balão que digitava vira a resposta.": "When the reply arrives, turn `typing` off in the same update that adds the new message: the typing bubble becomes the reply.",
+    "Se o envio falhar, avise fora da conversa, com Alert, e diga como tentar de novo.": "If sending fails, say so outside the conversation, with Alert, and explain how to try again.",
+    "Enter": "Enter",
+    "No campo, envia a mensagem. O foco continua no campo.": "In the field, sends the message. Focus stays in the field.",
+    "Tab": "Tab",
+    "Passa pela conversa, pelo campo e pelo botão de enviar.": "Moves through the conversation, the field, and the send button.",
+    "↑ e ↓, Page Up e Page Down, Home e End": "↑ and ↓, Page Up and Page Down, Home and End",
+    "Com o foco na conversa, rolam as mensagens.": "With focus on the conversation, scroll the messages.",
+    "Conversa com resposta": "Conversation with a reply",
+    "Só para ler": "Read only",
+    "Ninguém está escrevendo.": "No one is typing.",
+    "Mostra um balão com três pontos e avisa o leitor de tela.": "Shows a bubble with three dots and tells the screen reader."
   }
 }

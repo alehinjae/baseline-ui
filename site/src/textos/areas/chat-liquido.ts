@@ -5,7 +5,7 @@ export const chatLiquido = {
   ordem: 71,
   nome: 'Laboratório: chat líquido',
   grupo: 'Página',
-  descricao: 'O teste do chat líquido: a conversa de exemplo, os controles e o que falta.',
+  descricao: 'O teste do chat líquido: a conversa de exemplo, os controles e o que foi decidido.',
   entradas: {
     nome: { tipo: 'titulo', pt: 'Chat líquido', en: 'Liquid chat' },
     resumo: {
@@ -99,25 +99,30 @@ export const chatLiquido = {
     velocidade: { tipo: 'titulo', pt: 'Velocidade', en: 'Speed' },
     'velocidade.normal': { tipo: 'botao', pt: 'Normal', en: 'Normal' },
     'velocidade.lenta': { tipo: 'botao', pt: 'Lenta', en: 'Slow' },
-    'falta.canto': {
+    'decidido.componente': {
       tipo: 'paragrafo',
-      pt: 'Escolher o [canto](/laboratorio/conversa/canto-das-mensagens/) entre os do sistema: sm, md ou lg. O lg, das superfícies como o Card, é o maior que cabe; o full é de pílula.',
-      en: 'Choose the [corner](/laboratorio/conversa/canto-das-mensagens/) among the system’s: sm, md, or lg. lg, used by surfaces like the Card, is the largest that fits; full is for pills.',
+      pt: 'Virou o componente [Chat](/componentes/chat/), que os produtos já podem usar. Esta página guarda o teste, com os controles.',
+      en: 'It became the [Chat](/componentes/chat/) component, ready for products to use. This page keeps the test, with its controls.',
     },
-    'falta.mola': {
+    'decidido.canto': {
       tipo: 'paragrafo',
-      pt: 'Criar os tokens de mola, para cada marca escolher o próprio movimento.',
-      en: 'Create the spring tokens, so each brand can choose its own motion.',
+      pt: 'O [canto](/laboratorio/conversa/canto-das-mensagens/) é o lg, o mesmo das superfícies como o Card, no valor de cada marca.',
+      en: 'The [corner](/laboratorio/conversa/canto-das-mensagens/) is lg, the same one surfaces like the Card use, at each brand’s value.',
     },
-    'falta.contraste': {
+    'decidido.mola': {
       tipo: 'paragrafo',
-      pt: 'Dar mais contraste ao contorno do campo de texto.',
-      en: 'Give the text field outline more contrast.',
+      pt: 'A mola é igual em todas as marcas: mudar só uma parte dela quebraria a fusão das mensagens.',
+      en: 'The spring is the same for every brand: changing just one part of it would break how the messages merge.',
     },
-    'falta.testar': {
+    'decidido.contraste': {
       tipo: 'paragrafo',
-      pt: 'Testar no iPhone, no Safari e com leitor de tela.',
-      en: 'Test on iPhone, in Safari, and with a screen reader.',
+      pt: 'O contorno do campo ganhou mais contraste, 3:1 ou mais contra o fundo.',
+      en: 'The field outline got more contrast, 3:1 or more against the background.',
+    },
+    'decidido.testar': {
+      tipo: 'paragrafo',
+      pt: 'Ainda falta testar no iPhone, no Safari e com leitor de tela.',
+      en: 'It still needs testing on iPhone, in Safari, and with a screen reader.',
     },
   },
 } satisfies Area

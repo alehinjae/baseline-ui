@@ -9,4 +9,4 @@
 - [x] `check-package` roda o comando a partir do pacote
 - [x] Testar no GitHub, num repositório de teste, com o ok do dono
 - [x] README, `AGENTS.md`, `docs/check.md`, guia do MCP e página IA do site, em pt e en
-- [ ] Publicar a versão 0.19.0
+- [x] Publicar a versão 0.19.0

@@ -12,6 +12,14 @@ export interface BuiltInTexts {
     status: (first: number, last: number, count: number) => string
     item: (position: number, count: number) => string
   }
+  chat: {
+    /** o nome da conversa para o leitor de tela */
+    label: (contactName: string) => string
+    me: string
+    typing: (contactName: string) => string
+    input: string
+    send: string
+  }
   chip: { remove: string }
   drawer: { close: string }
   imageViewer: {
@@ -45,6 +53,13 @@ const builtIn: Record<Locale, BuiltInTexts> = {
         first === last ? `${first} de ${count}` : `${first} a ${last} de ${count}`,
       item: (position, count) => `${position} de ${count}`,
     },
+    chat: {
+      label: (contactName) => `Conversa com ${contactName}`,
+      me: 'Você',
+      typing: (contactName) => `${contactName} está digitando`,
+      input: 'Mensagem',
+      send: 'Enviar',
+    },
     chip: { remove: 'Remover' },
     drawer: { close: 'Fechar' },
     imageViewer: {
@@ -73,6 +88,13 @@ const builtIn: Record<Locale, BuiltInTexts> = {
       status: (first, last, count) =>
         first === last ? `${first} of ${count}` : `${first}–${last} of ${count}`,
       item: (position, count) => `${position} of ${count}`,
+    },
+    chat: {
+      label: (contactName) => `Conversation with ${contactName}`,
+      me: 'You',
+      typing: (contactName) => `${contactName} is typing`,
+      input: 'Message',
+      send: 'Send',
     },
     chip: { remove: 'Remove' },
     drawer: { close: 'Close' },

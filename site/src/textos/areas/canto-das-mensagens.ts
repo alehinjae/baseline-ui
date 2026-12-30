@@ -20,5 +20,10 @@ export const cantoDasMensagens = {
       pt: '{n} de 3, canto {canto} de {px} px',
       en: '{n} of 3, {canto} corner of {px} px',
     },
+    conclusao: {
+      tipo: 'paragrafo',
+      pt: 'O escolhido foi o lg, e é o que o componente [Chat](/componentes/chat/) usa. Ele é o maior que cabe numa mensagem de uma linha sem virar pílula.',
+      en: 'lg was chosen, and it’s what the [Chat](/componentes/chat/) component uses. It’s the largest that fits a one-line message without turning into a pill.',
+    },
   },
 } satisfies Area
