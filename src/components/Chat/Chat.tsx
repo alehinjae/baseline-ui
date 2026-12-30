@@ -1,4 +1,5 @@
 import {
+  Fragment,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -15,12 +16,13 @@ import { useBuiltInTexts } from '../LocaleProvider/LocaleProvider'
 import { ScrollArea } from '../ScrollArea/ScrollArea'
 import { Group } from './Group'
 import { animate, atRest, prefersReducedMotion, settle, spring, step } from './spring'
-import { groupItems, nextView, type ChatMessage } from './view'
+import { dayOf, groupItems, nextView, type ChatMessage } from './view'
 
 export type { ChatMessage }
 
 /** Até esta distância do fim, em px, quem lê ainda está acompanhando a conversa. */
 const NEAR_END = 48
+const DAY = 24 * 60 * 60 * 1000
 
 const useBeforePaint = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
@@ -64,7 +66,11 @@ export function Chat({
   if (seen.messages !== messages || seen.typing !== typing)
     setSeen({ messages, typing, view: nextView(seen.view, messages, typing, hasField) })
   const { items } = seen.view
-  const groups = useMemo(() => groupItems(items), [items])
+  // O servidor não sabe o fuso de quem lê. A primeira passada usa UTC nos dois lados, para
+  // o HTML bater, e a hora daqui entra antes de aparecer na tela.
+  const [utc, setUtc] = useState(true)
+  useBeforePaint(() => setUtc(false), [])
+  const groups = useMemo(() => groupItems(items, utc), [items, utc])
 
   const box = useRef<HTMLDivElement>(null)
   const content = useRef<HTMLDivElement>(null)
@@ -172,17 +178,24 @@ export function Chat({
         }}
       >
         <div className="bl-chat-content" ref={content}>
-          {groups.map((group) => (
-            <Group
-              key={group[0].key}
-              name={group[0].from === 'me' ? texts.me : contactName}
-              items={group}
-              look={look}
-              field={field}
-              played={played}
-              onGone={drop}
-              beforeMeasure={makeRoom}
-            />
+          {groups.map(({ items, day }) => (
+            <Fragment key={items[0].key}>
+              {day !== undefined && (
+                <p className="bl-chat-day" suppressHydrationWarning>
+                  {texts.day(new Date(day), (dayOf(Date.now(), utc) - day) / DAY)}
+                </p>
+              )}
+              <Group
+                name={items[0].from === 'me' ? texts.me : contactName}
+                items={items}
+                look={look}
+                utc={utc}
+                field={field}
+                played={played}
+                onGone={drop}
+                beforeMeasure={makeRoom}
+              />
+            </Fragment>
           ))}
         </div>
       </ScrollArea>

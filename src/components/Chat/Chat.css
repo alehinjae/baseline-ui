@@ -107,6 +107,33 @@
   opacity: var(--chat-text, 1);
 }
 
+.bl-chat-link {
+  color: inherit;
+  /* a regra geral de texto longo não encolhe a caixa, e a conversa passaria da tela */
+  overflow-wrap: inherit;
+  text-underline-offset: var(--bl-space-1);
+}
+.bl-chat-link:active {
+  background: color-mix(in srgb, currentColor 15%, transparent);
+}
+.bl-chat-link:focus-visible {
+  outline: var(--bl-focus-ring-width) solid var(--bl-color-accent);
+  border-radius: var(--bl-radius-sm);
+}
+.bl-chat-time {
+  margin-inline-start: var(--bl-space-1);
+  font-size: var(--bl-font-size-xs);
+  white-space: nowrap;
+  /* text-muted é para o fundo da página, e aqui o fundo é o balão */
+  color: color-mix(in srgb, var(--bl-color-text) 78%, var(--chat-me));
+}
+.bl-chat-day {
+  align-self: center;
+  margin: 0;
+  font-size: var(--bl-font-size-xs);
+  color: var(--bl-color-text-muted);
+}
+
 /* digitando: a massa borbulha em volta dos pontos */
 .bl-chat-dots {
   display: flex;

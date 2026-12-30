@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { groupItems, nextView, type ChatMessage, type View } from './view'
+import { dayOf, groupItems, nextView, type ChatMessage, type View } from './view'
 
 const empty: View = { items: [], count: 0 }
 const me = (id: number, text = `m${id}`): ChatMessage => ({ id, from: 'me', text })
@@ -79,5 +79,33 @@ describe('nextView', () => {
 
 it('groupItems junta as seguidas da mesma pessoa', () => {
   const { items } = start([me(1), me(2), them(3), me(4)])
-  expect(groupItems(items).map((g) => g.length)).toEqual([2, 1, 1])
+  expect(groupItems(items).map((g) => g.items.length)).toEqual([2, 1, 1])
+})
+
+it('groupItems separa os dias, e quem não tem data segue o dia anterior', () => {
+  const at = (id: number, sentAt?: string): ChatMessage => ({ ...me(id), sentAt })
+  const { items } = start([
+    at(1),
+    at(2, '2026-01-02T10:00:00Z'),
+    at(3),
+    at(4, '2026-01-03T00:00:00Z'),
+    at(5, 'inválida'),
+  ])
+  const day = (d: number) => Date.UTC(2026, 0, d)
+  expect(groupItems(items, true).map((g) => [g.items.map((i) => i.id), g.day])).toEqual([
+    [[1], undefined],
+    [[2, 3], day(2)],
+    [[4, 5], day(3)],
+  ])
+  expect(dayOf(new Date(2026, 0, 2, 23, 59).getTime(), false)).toBe(day(2))
+})
+
+it('a data que muda na confirmação do servidor não move a mensagem', () => {
+  const before = start([{ ...me(1), sentAt: 1000 }])
+  const after = nextView(before, [{ ...me(1), sentAt: 2000 }], false, true)
+  expect(after.items[0]).toMatchObject({
+    key: before.items[0].key,
+    sentAt: 2000,
+    origin: undefined,
+  })
 })

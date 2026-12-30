@@ -1,4 +1,6 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, type RefObject } from 'react'
+import { useBuiltInTexts } from '../LocaleProvider/LocaleProvider'
+import { splitLinks } from './links'
 import { clamp, outline, type Body, type RowCache } from './liquid'
 import { animate, atRest, prefersReducedMotion, settle, spring, step, type Spring } from './spring'
 import type { Item } from './view'
@@ -35,6 +37,8 @@ interface GroupProps {
   items: Item[]
   /** muda quando a marca muda: o canto é medido de novo */
   look: number
+  /** a hora em UTC, só na primeira passada */
+  utc: boolean
   /** de onde a gota sai */
   field: RefObject<HTMLElement | null>
   /** as chaves que já entraram: um grupo remontado não repete o movimento */
@@ -45,7 +49,8 @@ interface GroupProps {
 
 /** Mensagens seguidas da mesma pessoa, desenhadas como uma massa só. */
 export const Group = memo(
-  function Group({ name, items, look, field, played, onGone, beforeMeasure }: GroupProps) {
+  function Group({ name, items, look, utc, field, played, onGone, beforeMeasure }: GroupProps) {
+    const formatTime = useBuiltInTexts().chat.time
     const side = items[0].from
     const root = useRef<HTMLDivElement>(null)
     const texts = useRef<HTMLDivElement>(null)
@@ -283,7 +288,7 @@ export const Group = memo(
       lastLook.current = look
       // ao sair, `mounted` continua: remontado pelo React, o movimento segue de onde estava
       return () => stop.current?.()
-    }, [measure, items, look, played])
+    }, [measure, items, look, utc, played])
 
     // a largura ou a letra mudou: o texto pode quebrar em outro lugar
     useEffect(() => {
@@ -315,7 +320,31 @@ export const Group = memo(
               </div>
             ) : (
               <p className="bl-chat-message" key={item.key}>
-                <span>{item.text}</span>
+                <span>
+                  {splitLinks(item.text).map((part, i) =>
+                    part.href ? (
+                      <a
+                        key={i}
+                        className="bl-chat-link"
+                        href={part.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {part.text}
+                      </a>
+                    ) : (
+                      part.text
+                    ),
+                  )}
+                  {item.sentAt !== undefined && (
+                    <>
+                      {' '}
+                      <time className="bl-chat-time" dateTime={new Date(item.sentAt).toISOString()}>
+                        {formatTime(new Date(item.sentAt), utc ? 'UTC' : undefined)}
+                      </time>
+                    </>
+                  )}
+                </span>
               </p>
             ),
           )}
@@ -327,7 +356,8 @@ export const Group = memo(
     a.items.length === b.items.length &&
     a.items.every((item, i) => item === b.items[i]) &&
     a.name === b.name &&
-    a.look === b.look,
+    a.look === b.look &&
+    a.utc === b.utc,
 )
 
 /** O canto do balão em px, já com o valor da marca. */

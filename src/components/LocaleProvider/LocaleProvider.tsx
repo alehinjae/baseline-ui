@@ -19,6 +19,9 @@ export interface BuiltInTexts {
     typing: (contactName: string) => string
     input: string
     send: string
+    time: (sentAt: Date, timeZone?: string) => string
+    /** `day` é a meia-noite do dia em UTC: formate com `timeZone: 'UTC'` */
+    day: (day: Date, daysAgo: number) => string
   }
   chip: { remove: string }
   drawer: { close: string }
@@ -43,6 +46,21 @@ export interface BuiltInTexts {
 
 export type BuiltInTextsOverride = { [K in keyof BuiltInTexts]?: Partial<BuiltInTexts[K]> }
 
+const chatDates = (locale: Locale, today: string, yesterday: string) => ({
+  time: (sentAt: Date, timeZone?: string) =>
+    sentAt.toLocaleTimeString(locale, {
+      hour: locale === 'en' ? 'numeric' : '2-digit',
+      minute: '2-digit',
+      timeZone,
+    }),
+  day: (day: Date, daysAgo: number) =>
+    daysAgo === 0
+      ? today
+      : daysAgo === 1
+        ? yesterday
+        : day.toLocaleDateString(locale, { dateStyle: 'long', timeZone: 'UTC' }),
+})
+
 const builtIn: Record<Locale, BuiltInTexts> = {
   'pt-BR': {
     appShell: { skip: 'Pular para o conteúdo' },
@@ -59,6 +77,7 @@ const builtIn: Record<Locale, BuiltInTexts> = {
       typing: (contactName) => `${contactName} está digitando`,
       input: 'Mensagem',
       send: 'Enviar',
+      ...chatDates('pt-BR', 'Hoje', 'Ontem'),
     },
     chip: { remove: 'Remover' },
     drawer: { close: 'Fechar' },
@@ -95,6 +114,7 @@ const builtIn: Record<Locale, BuiltInTexts> = {
       typing: (contactName) => `${contactName} is typing`,
       input: 'Message',
       send: 'Send',
+      ...chatDates('en', 'Today', 'Yesterday'),
     },
     chip: { remove: 'Remove' },
     drawer: { close: 'Close' },

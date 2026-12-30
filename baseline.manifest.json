@@ -1,7 +1,7 @@
 {
   "$description": "Contrato legível por máquina do baseline-ui. Descreve cada componente — partes, variantes, estados e tokens consumidos — para que uma ferramenta (script, MCP do Figma, plugin) consiga reconstruir a biblioteca como componentes/Variables no Figma sem ler o código-fonte. Mantido à mão junto com cada componente; o build falha se ele divergir do que src/ exporta (scripts/check-manifest.mjs). Ver ADR 0005 e docs/figma/mapeamento-figma.md.",
   "name": "baseline-ui",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "conventions": {
     "cssVarPrefix": "--bl-",
     "cssClassPrefix": "bl-",
@@ -3675,6 +3675,14 @@
           {
             "level": "should",
             "rule": "Se o envio falhar, avise fora da conversa, com Alert, e diga como tentar de novo."
+          },
+          {
+            "level": "should",
+            "rule": "Passe em `sentAt` quando cada mensagem foi enviada: a hora aparece no balão, e o dia, quando muda. Sem ele, nada aparece."
+          },
+          {
+            "level": "should",
+            "rule": "Escreva endereços completos, com `https://`: eles viram link, que abre em outra aba. Sem isso, o endereço fica como texto."
           }
         ],
         "keyboard": [
@@ -3684,7 +3692,7 @@
           },
           {
             "keys": "Tab",
-            "action": "Passa pela conversa, pelo campo e pelo botão de enviar."
+            "action": "Passa pela conversa, pelos links, pelo campo e pelo botão de enviar."
           },
           {
             "keys": "↑ e ↓, Page Up e Page Down, Home e End",
@@ -3736,7 +3744,9 @@
         "color.accent",
         "size.icon-md",
         "size.control-touch",
-        "font-size.lg"
+        "font-size.lg",
+        "font-size.xs",
+        "radius.sm"
       ]
     }
   }

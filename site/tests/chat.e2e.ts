@@ -64,6 +64,37 @@ test('quem lê mensagens antigas não é levado para o fim pela resposta', async
   await expect.poll(distancia).toBeLessThanOrEqual(1)
 })
 
+test('a hora e o link cabem no contorno, e a enviada abre o dia de hoje', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await abrir(page)
+  await expect(conversa(page).locator('.bl-chat-day')).toHaveText(['5 de janeiro de 2026'])
+  await enviar(page, 'Veja https://exemplo.com/a.')
+  await expect(conversa(page).locator('.bl-chat-day').last()).toHaveText('Hoje')
+  await expect.poll(() => massa(page, 'Veja')).toEqual(assentada)
+  const link = conversa(page).getByRole('link', { name: 'https://exemplo.com/a' })
+  await expect(link).toHaveAttribute('target', '_blank')
+  await expect(conversa(page).locator('time').last()).toHaveText(/^\d{2}:\d{2}$/)
+})
+
+test('um endereço comprido não alarga a conversa numa tela estreita', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 })
+  await abrir(page)
+  await enviar(page, 'https://exemplo.com.br/' + 'endereco-muito-comprido'.repeat(4))
+  expect(await conversa(page).evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0)
+})
+
+test.describe('em outro fuso', () => {
+  test.use({ timezoneId: 'Asia/Tokyo' })
+  test('a hora é a de quem lê, sem erro ao assumir o HTML do servidor', async ({ page }) => {
+    const erros: string[] = []
+    page.on('console', (m) => m.type() === 'error' && erros.push(m.text()))
+    page.on('pageerror', (e) => erros.push(String(e)))
+    await abrir(page)
+    await expect(conversa(page).locator('time').first()).toHaveText('22:02')
+    expect(erros).toEqual([])
+  })
+})
+
 test('o canto acompanha a marca', async ({ page }) => {
   await abrir(page)
   const contorno = () => conversa(page).locator('path').first().getAttribute('d')

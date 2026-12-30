@@ -8,6 +8,17 @@ ou, nas versões sem tag, o commit (`#<sha>`).
 
 ## [Não lançado]
 
+## [0.22.0] — 2026-12-30
+
+### Adicionado
+
+- **Spec 0025 (chat-time-links)**: `Chat` mostra a hora de cada mensagem e o dia, com `sentAt`,
+  e o endereço no texto vira link (ADR 0038).
+
+### Atenção ao atualizar
+
+- No `Chat`, endereços com `http://` ou `https://` passam a ser links, mesmo sem `sentAt`.
+
 ## [0.21.0] — 2026-12-30
 
 ### Mudou

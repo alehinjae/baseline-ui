@@ -17,7 +17,8 @@ export default function ChatStress() {
         { id: 1, from: 'them', text: LONG_WORD },
         { id: 2, from: 'them', text: 'Ok' },
         { id: 3, from: 'me', text: LONG_PHRASE },
-        { id: 4, from: 'me', text: LONG_WORD },
+        { id: 4, from: 'me', text: LONG_WORD, sentAt: '2026-01-05T12:00:00Z' },
+        { id: 5, from: 'me', text: `https://exemplo.com/${LONG_WORD}` },
       ]}
       typing
       onSend={() => {}}
