@@ -30,14 +30,16 @@ Conversa entre duas pessoas, com o campo de escrever. Mensagens seguidas da mesm
 
 - Quando a resposta chegar, tire `typing` junto com a mensagem nova, na mesma atualização: o balão que digitava vira a resposta.
 - Se o envio falhar, avise fora da conversa, com Alert, e diga como tentar de novo.
+- Passe em `sentAt` quando cada mensagem foi enviada: a hora aparece no balão, e o dia, quando muda. Sem ele, nada aparece.
+- Escreva endereços completos, com `https://`: eles viram link, que abre em outra aba. Sem isso, o endereço fica como texto.
 
 ## Teclado
 
-| Tecla                                  | O que faz                                               |
-| -------------------------------------- | ------------------------------------------------------- |
-| Enter                                  | No campo, envia a mensagem. O foco continua no campo.   |
-| Tab                                    | Passa pela conversa, pelo campo e pelo botão de enviar. |
-| ↑ e ↓, Page Up e Page Down, Home e End | Com o foco na conversa, rolam as mensagens.             |
+| Tecla                                  | O que faz                                                            |
+| -------------------------------------- | -------------------------------------------------------------------- |
+| Enter                                  | No campo, envia a mensagem. O foco continua no campo.                |
+| Tab                                    | Passa pela conversa, pelos links, pelo campo e pelo botão de enviar. |
+| ↑ e ↓, Page Up e Page Down, Home e End | Com o foco na conversa, rolam as mensagens.                          |
 
 ## Exemplos
 
@@ -48,9 +50,14 @@ import { useState } from 'react'
 import { Chat, Text, type ChatMessage } from 'baseline-ui'
 
 const inicio: ChatMessage[] = [
-  { id: 1, from: 'them', text: 'Oi! O seu pedido saiu para entrega.' },
-  { id: 2, from: 'me', text: 'Que bom!' },
-  { id: 3, from: 'me', text: 'A que horas chega?' },
+  {
+    id: 1,
+    from: 'them',
+    text: 'Oi! O seu pedido saiu para entrega.',
+    sentAt: '2026-01-05T13:02:00Z',
+  },
+  { id: 2, from: 'me', text: 'Que bom!', sentAt: '2026-01-05T13:04:00Z' },
+  { id: 3, from: 'me', text: 'A que horas chega?', sentAt: '2026-01-05T13:04:00Z' },
 ]
 
 export default function Conversa() {
@@ -58,14 +65,22 @@ export default function Conversa() {
   const [digitando, setDigitando] = useState(false)
 
   function enviar(texto: string) {
-    setMensagens((atuais) => [...atuais, { id: crypto.randomUUID(), from: 'me', text: texto }])
+    setMensagens((atuais) => [
+      ...atuais,
+      { id: crypto.randomUUID(), from: 'me', text: texto, sentAt: new Date() },
+    ])
     setDigitando(true)
     // aqui entra a chamada ao seu servidor; a resposta e o fim do “digitando” chegam juntos
     setTimeout(() => {
       setDigitando(false)
       setMensagens((atuais) => [
         ...atuais,
-        { id: crypto.randomUUID(), from: 'them', text: 'Vou conferir e já aviso.' },
+        {
+          id: crypto.randomUUID(),
+          from: 'them',
+          text: 'Vou conferir e já aviso.',
+          sentAt: new Date(),
+        },
       ])
     }, 1500)
   }
@@ -96,7 +111,7 @@ import { Chat, type ChatMessage } from 'baseline-ui'
 
 const mensagens: ChatMessage[] = [
   { id: 1, from: 'them', text: 'O cartão foi recusado. Pode me ajudar?' },
-  { id: 2, from: 'me', text: 'Claro. Tente de novo agora, por favor.' },
+  { id: 2, from: 'me', text: 'Claro. Tente de novo por aqui: https://exemplo.com/pagar' },
   { id: 3, from: 'them', text: 'Funcionou, obrigado!' },
 ]
 
@@ -166,3 +181,5 @@ Arquivo: [`examples/Chat/so-leitura.tsx`](../../examples/Chat/so-leitura.tsx)
 | `size.icon-md`        | `tokens/primitives.json`                            |
 | `size.control-touch`  | `tokens/primitives.json`                            |
 | `font-size.lg`        | `tokens/primitives.json`                            |
+| `font-size.xs`        | `tokens/primitives.json`                            |
+| `radius.sm`           | `tokens/primitives.json`                            |

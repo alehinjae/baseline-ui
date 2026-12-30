@@ -55,8 +55,9 @@ Template em [`_template/`](./_template/).
 | [0022](./0022-project-setup/spec.md)                     | project-setup                     | active | Comando que liga MCP, conferência e aviso de versão nova em cada produto        |
 | [0023](./0023-chat/spec.md)                              | chat                              | active | Conversa entre duas pessoas, com o chat líquido aprovado na área de testes      |
 | [0024](./0024-press/spec.md)                             | press                             | active | Clique que encolhe a peça como foto, sem redesenhar a letra                     |
+| [0025](./0025-chat-time-links/spec.md)                   | chat-time-links                   | active | Hora, dia e link nas mensagens do Chat                                          |
 
-Ordem de execução: 0001 → 0002 → 0003 → 0004 → 0005 → 0006 → 0007 → 0008 → 0009 → 0010 → 0011 → 0012 → 0013 → 0014 → 0015 → 0016 → 0017 → 0018 → 0019 → 0020 → 0021 → 0022 → 0023 → 0024 — cada `spec.md`
+Ordem de execução: 0001 → 0002 → 0003 → 0004 → 0005 → 0006 → 0007 → 0008 → 0009 → 0010 → 0011 → 0012 → 0013 → 0014 → 0015 → 0016 → 0017 → 0018 → 0019 → 0020 → 0021 → 0022 → 0023 → 0024 → 0025 — cada `spec.md`
 explica o porquê da posição na fila na própria seção "Por que essa
 ordem".
 

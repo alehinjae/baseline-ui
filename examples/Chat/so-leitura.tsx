@@ -2,7 +2,7 @@ import { Chat, type ChatMessage } from 'baseline-ui'
 
 const mensagens: ChatMessage[] = [
   { id: 1, from: 'them', text: 'O cartão foi recusado. Pode me ajudar?' },
-  { id: 2, from: 'me', text: 'Claro. Tente de novo agora, por favor.' },
+  { id: 2, from: 'me', text: 'Claro. Tente de novo por aqui: https://exemplo.com/pagar' },
   { id: 3, from: 'them', text: 'Funcionou, obrigado!' },
 ]
 

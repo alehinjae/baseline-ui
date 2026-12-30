@@ -1,4 +1,6 @@
 {
+  "**Spec 0025 (chat-time-links)**: `Chat` mostra a hora de cada mensagem e o dia, com `sentAt`, e o endereço no texto vira link (ADR 0038).": "**Spec 0025 (chat-time-links)**: `Chat` shows the time of each message and the day, with `sentAt`, and addresses in the text become links (ADR 0038).",
+  "No `Chat`, endereços com `http://` ou `https://` passam a ser links, mesmo sem `sentAt`.": "In `Chat`, addresses with `http://` or `https://` are now links, even without `sentAt`.",
   "**Spec 0024 (press)**: `Button`, `ButtonLink`, `Tabs` e `Checkbox` encolhem no clique como uma foto, sem redesenhar a letra. O recuo é parecido em qualquer tamanho (ADR 0037).": "**Spec 0024 (press)**: `Button`, `ButtonLink`, `Tabs`, and `Checkbox` shrink like a photo when pressed, without redrawing the text. They move by about the same amount at any size (ADR 0037).",
   "Atenção ao atualizar": "Before you update",
   "Uma barra fixa do produto precisa de `z-index: var(--bl-layer-header)`: sem ele, os botões podem passar por cima dela ao rolar.": "A sticky bar in your product needs `z-index: var(--bl-layer-header)`: without it, buttons can scroll over it.",

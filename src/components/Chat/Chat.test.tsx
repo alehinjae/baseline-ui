@@ -180,6 +180,79 @@ describe('Chat', () => {
     expect(screen.getByRole('textbox', { name: 'Reply' })).toBeInTheDocument()
   })
 
+  describe('hora, dia e links', () => {
+    const at = (day: number, hour: number) => new Date(2026, 0, day, hour, 5)
+    const dated: ChatMessage[] = [
+      { id: 1, from: 'me', text: 'Antiga', sentAt: at(2, 9) },
+      { id: 2, from: 'me', text: 'De ontem', sentAt: at(4, 23) },
+      { id: 3, from: 'me', text: 'De hoje', sentAt: at(5, 0).toISOString() },
+      { id: 4, from: 'me', text: 'Também', sentAt: at(5, 14).getTime() },
+    ]
+    beforeEach(() => vi.spyOn(Date, 'now').mockReturnValue(at(5, 15).getTime()))
+    afterEach(() => vi.restoreAllMocks())
+
+    it('mostra a hora de quem lê em cada mensagem, e o dia só quando muda', () => {
+      const { container } = render(<Chat contactName="Ana" messages={dated} />)
+      const days = [...container.querySelectorAll('.bl-chat-day')].map((d) => d.textContent)
+      expect(days).toEqual(['2 de janeiro de 2026', 'Ontem', 'Hoje'])
+      expect(screen.getByText('14:05')).toHaveAttribute('datetime', at(5, 14).toISOString())
+      expect(screen.getAllByRole('group')).toHaveLength(3)
+    })
+
+    it('segue o idioma', () => {
+      const { container } = render(
+        <LocaleProvider locale="en">
+          <Chat contactName="Ana" messages={dated} />
+        </LocaleProvider>,
+      )
+      expect(container.querySelector('.bl-chat-day')).toHaveTextContent('January 2, 2026')
+      expect(screen.getByText(/^2:05\sPM$/)).toBeInTheDocument()
+      expect(screen.getByText('Today')).toBeInTheDocument()
+    })
+
+    it('sem data, ou com data inválida, não mostra nada', () => {
+      const { container } = render(
+        <Chat contactName="Ana" messages={[messages[0], { ...messages[1], sentAt: 'x' }]} />,
+      )
+      expect(container.querySelector('time, .bl-chat-day')).toBeNull()
+    })
+
+    it('o endereço vira link, em outra aba e sem dizer de onde veio', () => {
+      render(
+        <Chat
+          contactName="Ana"
+          messages={[{ id: 1, from: 'them', text: 'Veja https://exemplo.com/a.' }]}
+        />,
+      )
+      const link = screen.getByRole('link', { name: 'https://exemplo.com/a' })
+      expect(link).toHaveAttribute('target', '_blank')
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+      expect(link.closest('p')).toHaveTextContent('Veja https://exemplo.com/a.')
+    })
+
+    it('o HTML do servidor não depende do fuso dele', () => {
+      const html = renderToString(
+        <Chat
+          contactName="Ana"
+          messages={[{ id: 1, from: 'me', text: 'a', sentAt: '2026-01-02T23:30:00Z' }]}
+        />,
+      )
+      expect(html).toContain('23:30')
+      expect(html).toContain('2 de janeiro de 2026')
+    })
+
+    it('não tem violações de acessibilidade', async () => {
+      const { container } = render(
+        <Chat
+          contactName="Ana"
+          messages={[...dated, { ...dated[3], id: 5, text: 'https://exemplo.com' }]}
+          onSend={() => {}}
+        />,
+      )
+      await expectNoA11yViolations(container)
+    })
+  })
+
   it('não tem violações de acessibilidade', async () => {
     const { container } = render(
       <Chat header={<h2>Ana</h2>} contactName="Ana" messages={messages} typing onSend={() => {}} />,
