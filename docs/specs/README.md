@@ -53,8 +53,9 @@ Template em [`_template/`](./_template/).
 | [0020](./0020-option-list/spec.md)                       | option-list                       | active | Lista com uma opção por linha, para visões e filtros prontos                    |
 | [0021](./0021-inline-button/spec.md)                     | inline-button                     | active | Botão no meio de uma frase, e borda no Drawer                                   |
 | [0022](./0022-project-setup/spec.md)                     | project-setup                     | active | Comando que liga MCP, conferência e aviso de versão nova em cada produto        |
+| [0023](./0023-chat/spec.md)                              | chat                              | active | Conversa entre duas pessoas, com o chat líquido aprovado na área de testes      |
 
-Ordem de execução: 0001 → 0002 → 0003 → 0004 → 0005 → 0006 → 0007 → 0008 → 0009 → 0010 → 0011 → 0012 → 0013 → 0014 → 0015 → 0016 → 0017 → 0018 → 0019 → 0020 → 0021 → 0022 — cada `spec.md`
+Ordem de execução: 0001 → 0002 → 0003 → 0004 → 0005 → 0006 → 0007 → 0008 → 0009 → 0010 → 0011 → 0012 → 0013 → 0014 → 0015 → 0016 → 0017 → 0018 → 0019 → 0020 → 0021 → 0022 → 0023 — cada `spec.md`
 explica o porquê da posição na fila na própria seção "Por que essa
 ordem".
 

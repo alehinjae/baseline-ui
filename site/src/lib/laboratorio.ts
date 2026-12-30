@@ -78,9 +78,9 @@ const daArea = (area: {
 
 /** Em cada categoria, do mais novo para o mais antigo. */
 export const experimentos: Experimento[] = [
-  { ...daArea(chatLiquido), categoria: 'conversa', estado: 'testando', desde: '2026-12-20' },
-  { ...daArea(cantoDasMensagens), categoria: 'conversa', estado: 'testando', desde: '2026-12-20' },
-  { ...daArea(curvaEntreFormas), categoria: 'efeitos', estado: 'testando', desde: '2026-12-20' },
+  { ...daArea(chatLiquido), categoria: 'conversa', estado: 'aprovado', desde: '2026-12-20' },
+  { ...daArea(cantoDasMensagens), categoria: 'conversa', estado: 'aprovado', desde: '2026-12-20' },
+  { ...daArea(curvaEntreFormas), categoria: 'efeitos', estado: 'aprovado', desde: '2026-12-20' },
   { ...daArea(barraDeRolagem), categoria: 'estrutura', estado: 'aprovado', desde: '2026-12-20' },
 ]
 

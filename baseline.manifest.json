@@ -1,7 +1,7 @@
 {
   "$description": "Contrato legível por máquina do baseline-ui. Descreve cada componente — partes, variantes, estados e tokens consumidos — para que uma ferramenta (script, MCP do Figma, plugin) consiga reconstruir a biblioteca como componentes/Variables no Figma sem ler o código-fonte. Mantido à mão junto com cada componente; o build falha se ele divergir do que src/ exporta (scripts/check-manifest.mjs). Ver ADR 0005 e docs/figma/mapeamento-figma.md.",
   "name": "baseline-ui",
-  "version": "0.19.0",
+  "version": "0.20.0",
   "conventions": {
     "cssVarPrefix": "--bl-",
     "cssClassPrefix": "bl-",
@@ -3624,6 +3624,119 @@
         "focus-ring.width",
         "focus-ring.offset",
         "color.border"
+      ]
+    },
+    "Chat": {
+      "kind": "single",
+      "base": null,
+      "usage": {
+        "summary": "Conversa entre duas pessoas, com o campo de escrever. Mensagens seguidas da mesma pessoa se juntam, e a enviada sai do campo.",
+        "useWhen": [
+          "Atendimento, suporte ou conversa entre duas pessoas.",
+          "Conversa com um assistente que responde em texto curto."
+        ],
+        "avoidWhen": [
+          {
+            "when": "É um histórico de eventos, sem conversa.",
+            "instead": "Use ScrollArea, com uma lista dentro.",
+            "component": "ScrollArea"
+          },
+          {
+            "when": "É um comentário ou uma observação num formulário.",
+            "instead": "Use Field, com `<textarea>`.",
+            "component": "Field"
+          },
+          {
+            "when": "São mais de duas pessoas, ou as mensagens têm imagem, arquivo ou texto formatado.",
+            "instead": "Ainda não há componente para isso: peça no baseline-ui."
+          }
+        ],
+        "rules": [
+          {
+            "level": "must",
+            "rule": "Dê a altura na caixa de fora, por `className` ou `style`: `height` para ocupar um espaço fixo, `max-height` para crescer até um limite."
+          },
+          {
+            "level": "must",
+            "rule": "Quem guarda as mensagens é a sua tela. Ao receber `onSend`, ponha a mensagem na lista na hora, sem esperar o servidor."
+          },
+          {
+            "level": "must",
+            "rule": "O `id` de uma mensagem não muda, nem quando o servidor confirma o envio. Com outro `id`, ela sai e entra de novo."
+          },
+          {
+            "level": "must",
+            "rule": "Passe em `contactName` o nome da pessoa ou do assistente: o leitor de tela diz de quem é cada mensagem."
+          },
+          {
+            "level": "should",
+            "rule": "Quando a resposta chegar, tire `typing` junto com a mensagem nova, na mesma atualização: o balão que digitava vira a resposta."
+          },
+          {
+            "level": "should",
+            "rule": "Se o envio falhar, avise fora da conversa, com Alert, e diga como tentar de novo."
+          }
+        ],
+        "keyboard": [
+          {
+            "keys": "Enter",
+            "action": "No campo, envia a mensagem. O foco continua no campo."
+          },
+          {
+            "keys": "Tab",
+            "action": "Passa pela conversa, pelo campo e pelo botão de enviar."
+          },
+          {
+            "keys": "↑ e ↓, Page Up e Page Down, Home e End",
+            "action": "Com o foco na conversa, rolam as mensagens."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Conversa com resposta",
+            "file": "examples/Chat/conversa.tsx"
+          },
+          {
+            "title": "Só para ler",
+            "file": "examples/Chat/so-leitura.tsx"
+          }
+        ]
+      },
+      "cssClass": "bl-chat",
+      "props": {
+        "typing": {
+          "values": [false, true],
+          "default": false,
+          "guide": {
+            "false": "Ninguém está escrevendo.",
+            "true": "Mostra um balão com três pontos e avisa o leitor de tela."
+          }
+        }
+      },
+      "states": ["typing", "focus-visible"],
+      "tokens": [
+        "color.border",
+        "color.bg-subtle",
+        "size.control-lg",
+        "radius.lg",
+        "color.bg",
+        "color.text",
+        "font.sans",
+        "font-size.md",
+        "line-height.normal",
+        "space.3",
+        "space.5",
+        "space.4",
+        "focus-ring.width",
+        "space.2",
+        "space.1",
+        "radius.full",
+        "color.text-muted",
+        "color.border-strong",
+        "color.accent",
+        "size.icon-md",
+        "size.control-touch",
+        "font-size.lg"
       ]
     }
   }

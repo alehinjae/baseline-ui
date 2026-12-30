@@ -87,6 +87,12 @@ export const laboratorio = {
       en: 'Lab',
       cenario: 'No alto da página de cada categoria.',
     },
+    'decidido-titulo': {
+      tipo: 'titulo',
+      pt: 'O que foi decidido',
+      en: 'What was decided',
+      cenario: 'Na página de um teste aprovado.',
+    },
     'falta-titulo': {
       tipo: 'titulo',
       pt: 'O que falta para virar componente',

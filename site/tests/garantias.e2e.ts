@@ -22,7 +22,7 @@ test('foco visível: todo controle dos exemplos mostra um contorno pelo teclado'
         // com sinal, unidade ou botão dentro do campo, quem mostra o foco é a moldura;
         // no botão de uma linha de tabela, é a linha
         const moldura = el.matches('input')
-          ? '[role="group"][class*="bl-"]'
+          ? '[role="group"][class*="bl-"], .bl-chat-field'
           : el.matches('.bl-table-row-button') && '.bl-table-row'
         const quem = (moldura && el.closest(moldura)) || el
         const { outlineStyle, outlineWidth } = getComputedStyle(quem)
