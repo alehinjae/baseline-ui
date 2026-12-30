@@ -92,7 +92,8 @@
   padding: var(--bl-space-2) var(--bl-space-3);
   border-radius: var(--bl-radius-lg);
   background: var(--chat-me);
-  white-space: pre-wrap;
+  /* guarda a quebra de linha de quem escreveu, sem o espaço que sobra no fim dela */
+  white-space: pre-line;
   overflow-wrap: anywhere;
 }
 .bl-chat-group[data-bl-side='them'] .bl-chat-message {
