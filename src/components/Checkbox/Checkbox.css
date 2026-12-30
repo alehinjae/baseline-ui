@@ -44,9 +44,6 @@
     border-color: var(--bl-color-text);
   }
 }
-.bl-checkbox:not(:has([data-disabled])):active .bl-checkbox-box {
-  transform: scale(0.9);
-}
 
 .bl-checkbox-mark {
   display: flex;

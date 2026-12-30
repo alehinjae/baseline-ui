@@ -1,5 +1,6 @@
 import { Button as BaseButton } from '@base-ui/react/button'
 import type { ComponentProps } from 'react'
+import { withPress } from '../../press'
 
 export type ButtonVariant = 'solid' | 'outline' | 'ghost' | 'danger'
 export type ButtonSize = 'sm' | 'md' | 'lg'
@@ -21,7 +22,7 @@ export function Button({ variant = 'solid', size = 'md', className = '', ...prop
       data-bl-variant={variant}
       data-bl-size={size}
       className={`bl-button ${className}`.trim()}
-      {...props}
+      {...withPress(props)}
     />
   )
 }

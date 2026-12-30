@@ -10,6 +10,7 @@
   border-radius: var(--bl-radius-md);
   box-sizing: border-box;
   cursor: pointer;
+  /* o encolher do clique, igual no mouse e no toque, fica em press.css */
   transition:
     background-color var(--bl-duration-fast) var(--bl-easing-standard),
     border-color var(--bl-duration-fast) var(--bl-easing-standard),
@@ -72,11 +73,6 @@
   .bl-button:is([data-bl-variant='outline'], [data-bl-variant='ghost']):not([data-disabled]):hover {
     background: var(--bl-color-bg-subtle);
   }
-}
-
-/* resposta ao pressionar, igual no mouse e no toque */
-.bl-button:not([data-disabled]):active {
-  transform: scale(0.97);
 }
 
 /* foco visível mesmo quando o botão está desabilitado (focusableWhenDisabled do

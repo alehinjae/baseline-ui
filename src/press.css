@@ -1,0 +1,19 @@
+/* O clique das peças que encolhem (ADR 0037): o navegador guarda a peça como
+   imagem, e é a imagem que se afasta 2px. A letra não é redesenhada, e por isso
+   não treme. `will-change` fica sempre ligado: se ligasse só no clique, a letra
+   mudaria de suavização na hora de apertar. */
+.bl-button,
+.bl-tabs-tab,
+.bl-checkbox-box {
+  will-change: transform;
+}
+/* --press-distance vem de press.ts; sem ela, vale a altura de um controle */
+.bl-button:not([data-disabled]):active,
+.bl-tabs-tab:not([data-disabled]):active,
+.bl-checkbox:not(:has([data-disabled])):active .bl-checkbox-box {
+  transform: perspective(var(--press-distance, var(--bl-size-control-md))) translateZ(-2px);
+}
+/* a caixa tem sempre o mesmo tamanho: não precisa medir */
+.bl-checkbox-box {
+  --press-distance: var(--bl-size-icon-lg);
+}

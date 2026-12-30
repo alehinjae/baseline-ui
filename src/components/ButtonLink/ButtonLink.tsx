@@ -1,5 +1,6 @@
 import { mergeProps } from '@base-ui/react/merge-props'
 import { useRender } from '@base-ui/react/use-render'
+import { withPress } from '../../press'
 import type { ButtonSize, ButtonVariant } from '../Button/Button'
 
 export interface ButtonLinkProps extends Omit<useRender.ComponentProps<'a'>, 'className'> {
@@ -28,7 +29,7 @@ export function ButtonLink({
         'data-bl-size': size,
         className: `bl-button bl-button-link ${className}`.trim(),
       } as useRender.ElementProps<'a'>,
-      props,
+      withPress(props),
     ),
   })
 }

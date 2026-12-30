@@ -19,6 +19,7 @@ export default defineConfig({
   entry: [
     'src/index.ts',
     'src/icons.tsx',
+    'src/press.ts',
     'src/components/*/*.{ts,tsx}',
     '!src/**/*.{test,stress}.{ts,tsx}',
     'src/styles.css',
