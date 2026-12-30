@@ -47,10 +47,6 @@
   }
 }
 
-.bl-tabs-tab:not([data-disabled]):active {
-  transform: scale(0.97);
-}
-
 /* estado ativo vem do motor via data-active — sem prop drilling */
 .bl-tabs-tab[data-active] {
   background: var(--bl-color-bg);

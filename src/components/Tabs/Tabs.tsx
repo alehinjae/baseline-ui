@@ -1,5 +1,6 @@
 import { Tabs as BaseTabs } from '@base-ui/react/tabs'
 import type { ComponentProps } from 'react'
+import { withPress } from '../../press'
 
 // Tabs do Base UI: teclado (setas, Home/End), roving tabindex e ARIA
 // (tablist/tab/tabpanel com aria-controls/labelledby) resolvidos no motor.
@@ -22,7 +23,7 @@ export function List({ className = '', ...props }: TabsListProps) {
 }
 
 export function Tab({ className = '', ...props }: TabsTabProps) {
-  return <BaseTabs.Tab className={`bl-tabs-tab ${className}`.trim()} {...props} />
+  return <BaseTabs.Tab className={`bl-tabs-tab ${className}`.trim()} {...withPress(props)} />
 }
 
 export function Panel({ className = '', ...props }: TabsPanelProps) {

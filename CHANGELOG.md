@@ -8,6 +8,18 @@ ou, nas versões sem tag, o commit (`#<sha>`).
 
 ## [Não lançado]
 
+## [0.21.0] — 2026-12-30
+
+### Mudou
+
+- **Spec 0024 (press)**: `Button`, `ButtonLink`, `Tabs` e `Checkbox` encolhem no clique como
+  uma foto, sem redesenhar a letra. O recuo é parecido em qualquer tamanho (ADR 0037).
+
+### Atenção ao atualizar
+
+- Uma barra fixa do produto precisa de `z-index: var(--bl-layer-header)`: sem ele, os botões
+  podem passar por cima dela ao rolar.
+
 ## [0.20.0] — 2026-12-30
 
 ### Adicionado

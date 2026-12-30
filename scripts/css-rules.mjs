@@ -15,6 +15,7 @@ export const ALLOWED = {
   'Spinner: 2px': 'traço do círculo, proporcional ao tamanho',
   'Spinner: 3px': 'traço do círculo, proporcional ao tamanho',
   'ScrollArea: black': 'máscara de opacidade: só o canal alfa conta, a cor não aparece',
+  'press: -2px': 'o recuo do clique, igual em toda peça e em toda marca (ADR 0037)',
   'Switch: 2px': 'folga entre o botão e o trilho',
 }
 
